@@ -15,13 +15,21 @@
    "label": "berhasil, rilis/revisi baru diterbitkan",
    "ringkas": "belum ada sidik terbitan (jalan pertama); 114748 observasi baru; 0 revisi; 0 peringatan validasi; cache 82 tarikan baru",
    "durasi_detik": 51
+  },
+  {
+   "waktu": "2026-12-17T12:02:43+00:00",
+   "pemicu": "tombol Perbarui Data (pengelola)",
+   "hasil": "berhasil_terbit",
+   "label": "berhasil, rilis/revisi baru diterbitkan",
+   "ringkas": "2 seri berubah sidiknya; 2 observasi baru; 0 revisi; 0 peringatan validasi; cache 35 tarikan baru",
+   "durasi_detik": 90
   }
  ],
  "kegagalan_terbuka": [],
  "gagal_beruntun": 0,
  "jadwal_cron": "17 */3 * * *",
  "batas_terlambat_jam": 4.5,
- "waktu_pemeriksaan_terakhir": "2026-12-17T11:43:58+00:00",
+ "waktu_pemeriksaan_terakhir": "2026-12-17T12:02:43+00:00",
  "hasil_pemeriksaan_terakhir": "berhasil_terbit",
  "label_hasil": "berhasil, rilis/revisi baru diterbitkan",
  "gagal_sejak": null,
@@ -33,9 +41,9 @@
   "baris_di_secret": 1
  },
  "temuan_validasi_terakhir": [],
- "sidik_data": "651640a6fbd029d8",
- "sidik_makro": "fc8556ad4dc37722",
- "waktu_pembaruan_berhasil": "2026-12-17T11:43:58+00:00",
+ "sidik_data": "62f5dc1db638f9e3",
+ "sidik_makro": "692b255eb3d8a7d4",
+ "waktu_pembaruan_berhasil": "2026-12-17T12:02:43+00:00",
  "pemicu_terbit": "tombol Perbarui Data (pengelola)",
  "periode_data_terbaru": {
   "biz_conf": {
@@ -126,7 +134,7 @@
    "nama": "Suku bunga kebijakan",
    "periode": "17 Des 2026",
    "periode_iso": "2026-12-17",
-   "negara_pada_periode_ini": 2,
+   "negara_pada_periode_ini": 3,
    "negara_total": 20
   },
   "ppi_yoy": {
@@ -152,7 +160,7 @@
   },
   "_pasar": {
    "nama": "Harga pasar",
-   "periode": "2026-12-17T11:44:34.080000+00:00"
+   "periode": "2026-12-17T12:02:57.793000+00:00"
   }
  },
  "rilis_terlambat": [
@@ -211,12 +219,6 @@
    "lewat_hari": 2
   },
   {
-   "negara_id": "MEX",
-   "indikator_id": "rs_yoy",
-   "periode_terakhir": "2026-09",
-   "lewat_hari": 2
-  },
-  {
    "negara_id": "SAU",
    "indikator_id": "exp_yoy",
    "periode_terakhir": "2026-09",
@@ -229,9 +231,39 @@
    "lewat_hari": 2
   }
  ],
- "seri_berubah": [],
+ "seri_berubah": [
+  {
+   "negara_id": "GBR",
+   "indikator": "Interest Rate",
+   "jenis": "rilis baru",
+   "periode": "2026-12-17"
+  },
+  {
+   "negara_id": "MEX",
+   "indikator": "Retail Sales YoY",
+   "jenis": "rilis baru",
+   "periode": "2026-10-31"
+  }
+ ],
  "revisi_terdeteksi": 0,
- "observasi_baru": 114748,
+ "observasi_baru": 2,
  "peringatan_sumber": [],
- "waktu_data_makro_berubah": "2026-12-17T11:43:58+00:00"
+ "waktu_data_makro_berubah": "2026-12-17T12:02:43+00:00",
+ "narasi": [
+  {
+   "tab": "siklus",
+   "hasil": "otomatis",
+   "keterangan": "gagal, memakai kalimat otomatis: HTTP 429: {\n    \"error\": {\n        \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n        \"type\": \"in"
+  },
+  {
+   "tab": "inflasi",
+   "hasil": "otomatis",
+   "keterangan": "gagal, memakai kalimat otomatis: HTTP 429: {\n    \"error\": {\n        \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n        \"type\": \"in"
+  },
+  {
+   "tab": "keuangan",
+   "hasil": "otomatis",
+   "keterangan": "gagal, memakai kalimat otomatis: HTTP 429: {\n    \"error\": {\n        \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n        \"type\": \"in"
+  }
+ ]
 }

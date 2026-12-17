@@ -81,7 +81,7 @@ GBR,cpi_yoy,Inflation Rate,True,Office for National Statistics,http://www.ons.go
 GBR,cpi_mtm,Inflation Rate MoM,True,Office for National Statistics,http://www.ons.gov.uk/,percent,Monthly,,UNITEDKININFRATMOM,2026-11-30T00:00:00
 GBR,core_yoy,Core Inflation Rate,True,Office for National Statistics,http://www.ons.gov.uk/,percent,Monthly,,GBRCORECPIRATE,2026-11-30T00:00:00
 GBR,ppi_yoy,Producer Prices Change,True,Office for National Statistics,http://www.ons.gov.uk/,percent,Monthly,,UNITEDKINPROPRICHA,2026-11-30T00:00:00
-GBR,policy,Interest Rate,True,Bank of England,https://www.bankofengland.co.uk,percent,Daily,,UKBRBASE,2026-11-05T00:00:00
+GBR,policy,Interest Rate,True,Bank of England,https://www.bankofengland.co.uk,percent,Daily,,UKBRBASE,2026-12-17T00:00:00
 GBR,debt_gdp,Government Debt to GDP,True,"Office for Budget Responsibility, UK",https://obr.uk,percent of GDP,Yearly,,GBRDebt2GDP,2025-12-31T00:00:00
 GBR,ca_gdp,Current Account to GDP,True,Office for National Statistics,http://www.ons.gov.uk/,percent of GDP,Yearly,,GBRCA2GDP,2025-12-31T00:00:00
 IND,gdp_qoq,GDP Growth Rate,True,OECD,http://stats.oecd.org,percent,Quarterly,SA,INQGGDPY,2026-09-30T00:00:00
@@ -274,7 +274,7 @@ BRA,ca_gdp,Current Account to GDP,True,Banco Central do Brasil,http://www.bcb.go
 MEX,gdp_qoq,GDP Growth Rate,True,Instituto Nacional de Estadística y Geografía (INEGI),https://www.inegi.org.mx,percent,Quarterly,SA,MXGPQTR,2026-09-30T00:00:00
 MEX,gdp_yoy,GDP Annual Growth Rate,True,Instituto Nacional de Estadística y Geografía (INEGI),https://www.inegi.org.mx,percent,Quarterly,NSA,MXGCTOT,2026-09-30T00:00:00
 MEX,ip_yoy,Industrial Production,True,Instituto Nacional de Estadística y Geografía (INEGI),https://www.inegi.org.mx/,percent,Monthly,"2018=100, NSA",MXIPTYOY,2026-10-31T00:00:00
-MEX,rs_yoy,Retail Sales YoY,True,Instituto Nacional de Estadística y Geografía (INEGI),https://www.inegi.org.mx/,percent,Monthly,NSA,MEXRetailSalesYoY,2026-09-30T00:00:00
+MEX,rs_yoy,Retail Sales YoY,True,Instituto Nacional de Estadística y Geografía (INEGI),https://www.inegi.org.mx/,percent,Monthly,NSA,MEXRetailSalesYoY,2026-10-31T00:00:00
 MEX,pmi_mfg,Manufacturing PMI,False,,,,,,,
 MEX,pmi_svc,Services PMI,False,,,,,,,
 MEX,biz_conf,Business Confidence,True,Instituto Nacional de Estadística y Geografía (INEGI),http://en.www.inegi.org.mx/,points,Monthly,SA,MexicoBC,2026-11-30T00:00:00
