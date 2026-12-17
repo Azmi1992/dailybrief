@@ -1,40 +1,40 @@
 {
  "siklus": {
-  "sidik": "88ebbe3baa394065",
+  "sidik": "b140a5305fdee851",
   "model": "gpt-4.1-mini",
   "narasi": {
    "headline": "Pertumbuhan Indonesia menguat; momentum ekonomi pembanding masih beragam",
-   "deck": "PDB riil Indonesia tumbuh 5,47% yoy pada TW3 2026, di atas median 2,9% dari 17 ekonomi pembanding; 7 dari 17 negara menunjukkan penguatan aktivitas ekonomi terbaru.",
+   "deck": "PDB Indonesia tumbuh 5,47% yoy pada TW3 2026, di atas median ekonomi pembanding 2,9% pada periode yang sama.",
    "tiga": [
-    "Penguatan aktivitas ekonomi pembanding belum merata; 7 negara menguat, 6 melemah berdasarkan distribusi 17 negara pada indikator produksi, permintaan, survei, dan tenaga kerja.",
-    "Pertumbuhan PDB Indonesia meningkat 0,18 poin persentase ke 5,47% yoy pada TW3 2026, menguat relatif terhadap median pembanding 2,9% yoy, tetapi keyakinan usaha turun 1,5 poin ke 11,5 pada periode yang sama.",
-    "Tingkat pengangguran Indonesia naik 0,1 poin persentase menjadi 4,8% pada TW3 2026, menandai risiko terhadap kualitas ekspansi di tengah perbaikan produksi industri dan penjualan ritel."
+    "Penguatan aktivitas belum merata antarnegara. Sebanyak 7 dari 17 negara menguat dan 6 melemah menurut ringkasan indikator terakhir.",
+    "Produksi dan keyakinan usaha memberikan sinyal berbeda. Produksi industri (yoy) Indonesia 1,7% pada TW2 2026, naik 7,3 pp dari periode sebelumnya. Kepercayaan bisnis Indonesia 11,5 pada TW3 2026, turun 1,5 poin dari periode sebelumnya.",
+    "Kenaikan pengangguran menjadi catatan bagi kualitas ekspansi ekonomi. Tingkat pengangguran Indonesia 4,8% pada TW3 2026, naik 0,1 pp dari periode sebelumnya."
    ]
   }
  },
  "keuangan": {
-  "sidik": "675aa6fe381cb1c4",
+  "sidik": "bd96ed49c8bf08dc",
   "model": "gpt-4.1-mini",
   "narasi": {
-   "headline": "Kenaikan yield SBN meningkatkan tekanan biaya penerbitan utang baru",
-   "deck": "Yield SBN 10 tahun mencapai 8,13%, naik 53 bps dalam sebulan, sementara yield US Treasury 10 tahun turun 12 bps menjadi 4,96%. Rupiah melemah 1,16% terhadap USD dalam sebulan, posisi di peringkat ke-7 dari 10 mata uang kawasan.",
+   "headline": "Kenaikan yield SBN menambah tekanan pada biaya penerbitan utang baru",
+   "deck": "SBN 10Y 8,13%, naik 53 bps dalam sebulan.",
    "tiga": [
-    "Yield obligasi pemerintah Indonesia 10 tahun naik 53 bps dalam sebulan, mendorong biaya penerbitan utang baru lebih tinggi meski beban bunga utang eksisting belum berubah signifikan.",
-    "Pelemahan rupiah 1,16% terhadap USD menambah risiko biaya bagi pelaku ekonomi dengan kewajiban valas, meskipun pergerakan mata uang kawasan menunjukkan tren yang beragam.",
-    "Kenaikan harga komoditas utama seperti CPO (+5,27%) memberikan variabel tersendiri terhadap pendapatan ekspor dan biaya impor, memperkuat ketidakpastian dalam profil risiko fiskal dan neraca eksternal."
+    "Arah yield SBN berbeda dari US Treasury. Yield naik di 1 dari 17 ekonomi pembanding dalam sebulan. US Treasury 10Y 4,95%, turun 13 bps dalam sebulan.",
+    "Pelemahan rupiah menambah eksposur biaya bagi pelaku dengan kewajiban valuta asing. USD/IDR 18.452; rupiah melemah 1,16% terhadap USD dalam sebulan.",
+    "Pergerakan komoditas memberi eksposur berbeda pada pendapatan ekspor dan biaya input. CPO (Ekspor utama RI) naik 5,27% hari ini; dampaknya bergantung pada posisi ekspor dan kebutuhan impor."
    ]
   }
  },
  "inflasi": {
-  "sidik": "2bcbaa47bdaa5fac",
+  "sidik": "b1f8f11a1e6cf9fd",
   "model": "gpt-4.1-mini",
   "narasi": {
-   "headline": "Tekanan inflasi Indonesia mereda; suku bunga pembanding beragam arah",
-   "deck": "Inflasi IHK Indonesia turun ke 3,01% yoy pada Nov 2026 dari 3,23% bulan sebelumnya, sementara 11 dari 17 bank sentral menaikkan suku bunga dalam enam bulan terakhir.",
+   "headline": "Tekanan inflasi Indonesia mereda; arah suku bunga pembanding beragam",
+   "deck": "Inflasi umum (yoy) Indonesia 3,01% pada Nov 2026, turun 0,22 pp dari periode sebelumnya. Suku bunga kebijakan Indonesia 6,25% pada 16 Des 2026, naik 0,25 pp dari periode sebelumnya.",
    "tiga": [
-    "Inflasi umum Indonesia turun 0,22 pp menjadi 3,01% yoy pada Nov 2026, lebih rendah dari median 3,1% 17 ekonomi pembanding.",
-    "Inflasi inti Indonesia menurun 0,15 pp ke 2,41% yoy, namun harga produsen naik 0,15 pp ke 7,15% yoy pada periode sama.",
-    "Suku bunga kebijakan Indonesia naik 0,25 pp ke 6,25% pada 16 Des 2026, sejalan dominasi kenaikan suku bunga meski arah global masih beragam."
+    "Disinflasi domestik disertai penurunan inflasi inti. Inflasi inti (yoy) Indonesia 2,41% pada Nov 2026, turun 0,15 pp dari periode sebelumnya.",
+    "Tekanan harga di tingkat produsen meningkat. Harga produsen (yoy) Indonesia 7,15% pada Nov 2026, naik 0,15 pp dari periode sebelumnya.",
+    "Kenaikan suku bunga masih dominan pada ekonomi pembanding. Penyesuaian terakhir dalam enam bulan: 2 memangkas, 4 menahan, 11 menaikkan."
    ]
   }
  }
