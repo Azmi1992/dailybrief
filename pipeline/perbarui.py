@@ -118,7 +118,8 @@ def sidik_katalog(katalog: pd.DataFrame) -> pd.DataFrame:
 def sidik_data(D: dict) -> str:
     h = hashlib.sha256()
     o = D["obs"][["negara_id", "indikator_id", "periode", "nilai"]].sort_values(["negara_id", "indikator_id", "periode"])
-    h.update(pd.util.hash_pandas_object(o.round(6), index=False).values.tobytes())
+    o = o.assign(nilai=o["nilai"].astype(float).round(6))
+    h.update(pd.util.hash_pandas_object(o, index=False).values.tobytes())
     p = D.get("pasar")
     if isinstance(p, pd.DataFrame) and not p.empty:
         h.update(pd.util.hash_pandas_object(p[["simbol", "last"]].astype(str), index=False).values.tobytes())
