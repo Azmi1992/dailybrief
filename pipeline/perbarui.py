@@ -355,7 +355,13 @@ def jalankan(demo=False, paksa_sapuan=False, pemicu=None) -> dict:
 
     # 1–2. periksa & tarik, dengan percobaan ulang
     try:
-        kunci = os.environ.get("TE_API_KEY")
+        from src.te_client import bersihkan_kunci
+        mentah = os.environ.get("TE_API_KEY")
+        kunci = bersihkan_kunci(mentah)
+        # diagnosis tanpa membuka nilai kunci
+        st["diagnosis_kunci"] = ({"ada": bool(kunci), "panjang": len(kunci or ""), "format_kunci_rahasia": ":" in (kunci or ""),
+                                  "baris_di_secret": len([b for b in (mentah or "").splitlines() if b.strip()])}
+                                 if not demo else None)
         if not demo and not kunci:
             raise GagalSumber("TE_API_KEY tidak tersedia (atur sebagai GitHub Secret).")
         D = tarik_dengan_ulang(lambda: tarik(kunci, demo, sapuan, sidik_lama, catatan),

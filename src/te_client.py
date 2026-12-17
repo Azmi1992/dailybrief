@@ -38,8 +38,26 @@ class TEError(RuntimeError):
     """Kegagalan akses TE yang harus tampil sebagai status, bukan angka nol."""
 
 
+def bersihkan_kunci(teks: str | None) -> str | None:
+    """Ambil kunci dari teks bebas: abaikan baris komentar/kosong, 'TE_API_KEY=', tanda kutip, dan spasi.
+    Berguna bila isi berkas kunci_te.txt.contoh ditempel utuh ke GitHub Secret."""
+    if not teks:
+        return None
+    calon = []
+    for baris in str(teks).replace("\r", "\n").split("\n"):
+        b = baris.strip().strip('"').strip("'").strip()
+        if not b or b.startswith("#"):
+            continue
+        if b.upper().startswith("TE_API_KEY"):
+            b = b.split("=", 1)[-1].strip().strip('"').strip("'")
+        if b and b != "isi_kunci_anda_di_sini":
+            calon.append(b.replace(" ", ""))
+    berformat = [c for c in calon if ":" in c]
+    return (berformat or calon or [None])[0]
+
+
 def kunci_dari_lingkungan() -> str | None:
-    return os.environ.get("TE_API_KEY") or None
+    return bersihkan_kunci(os.environ.get("TE_API_KEY"))
 
 
 def _sekarang_utc() -> datetime:

@@ -3,13 +3,13 @@
 # sidik katalog /country per seri: (LatestValueDate, LatestValue, PreviousValue, PreviousValueDate).
 # Perubahan LatestValueDate = rilis baru; perubahan PreviousValue = revisi periode sebelumnya.
 
-cron_utc: "17 * * * *"        # setiap jam, menit ke-17 (hindari menit 0 yang padat). Ubah juga di .github/workflows/perbarui.yml
+cron_utc: "17 */3 * * *"      # setiap 3 jam, menit ke-17 UTC (00:17, 03:17, … UTC = 07:17, 10:17, 13:17, 16:17, 19:17, 22:17, 01:17, 04:17 WIB). Samakan dengan .github/workflows/perbarui.yml
 
 pemeriksaan:
   katalog_setiap_jalan: true   # sidik rilis semua seri diperiksa setiap jalan
   pasar_setiap_jalan: true     # harga pasar ditarik setiap jalan
   sapu_revisi_penuh_hari: 6    # 0=Senin … 6=Minggu: tarik ulang SELURUH riwayat semua seri (menangkap revisi lama)
-  sapu_revisi_jam_utc: 20      # jam (UTC) sapuan penuh dijalankan pada hari tersebut
+  sapu_revisi_jam_utc: 21      # jam (UTC) sapuan penuh — harus salah satu jam jadwal (kelipatan 3)
 
 # Perkiraan jeda rilis normal setelah akhir periode (hari) — untuk menandai rilis yang terlambat dari kebiasaan.
 # KANDIDAT; sesuaikan dengan kalender rilis resmi negara prioritas.
@@ -24,7 +24,7 @@ percobaan_ulang:
   jeda_detik: [60, 300]        # jalan ulang di dalam satu job bila sumber gagal sementara (total 3 kali)
 
 penanda_terlambat:
-  pemeriksaan_jam: 3           # banner kuning bila pemeriksaan terakhir lebih tua dari ini (penjadwal macet)
+  pemeriksaan_jam: 4.5         # banner kuning bila pemeriksaan terakhir lebih tua dari ini (jadwal 3 jam + toleransi tunda)
   gagal_beruntun_issue: 3      # buat GitHub Issue bila gagal berturut-turut sebanyak ini
 
 validasi:
