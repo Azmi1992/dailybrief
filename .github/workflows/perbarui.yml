@@ -100,11 +100,14 @@ jobs:
         if: always()
         with:
           path: site
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Terbitkan ke GitHub Pages
         id: terbit
         if: always()
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Buka Issue bila gagal berturut-turut
         if: always() && steps.jalan.outputs.gagal_beruntun >= 3
