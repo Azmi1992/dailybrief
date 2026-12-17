@@ -1,0 +1,341 @@
+negara_id,indikator_id,kategori_te,tersedia,sumber_asal,url_sumber,satuan_te,frekuensi_te,penyesuaian,simbol,tanggal_terakhir
+USA,gdp_qoq,GDP Growth Rate,True,U.S. Bureau of Economic Analysis,http://www.bea.gov,percent,Quarterly,SA,GDP CQOQ,2026-09-30T00:00:00
+USA,gdp_yoy,GDP Annual Growth Rate,True,U.S. Bureau of Economic Analysis,http://www.bea.gov,percent,Quarterly,,GDP CYOY,2026-09-30T00:00:00
+USA,ip_yoy,Industrial Production,True,Federal Reserve,http://www.federalreserve.gov,percent,Monthly,"2022=100, SA",IP YOY,2026-11-30T00:00:00
+USA,rs_yoy,Retail Sales YoY,True,U.S. Census Bureau,http://www.census.gov,percent,Monthly,SA,USARetailSalesYoY,2026-11-30T00:00:00
+USA,pmi_mfg,Manufacturing PMI,False,,,,,,,
+USA,pmi_svc,Services PMI,False,,,,,,,
+USA,biz_conf,Business Confidence,True,Institute for Supply Management,https://www.ismworld.org,points,Monthly,SA,NAPMPMI,2026-11-30T00:00:00
+USA,cons_conf,Consumer Confidence,True,University of Michigan,http://www.sca.isr.umich.edu/,points,Monthly,"1966Q1=100, NSA",CONCCONF,2026-12-31T00:00:00
+USA,unemp,Unemployment Rate,True,U.S. Bureau of Labor Statistics,http://www.bls.gov/,percent,Monthly,,USURTOT,2026-11-30T00:00:00
+USA,exp_yoy,Exports YoY,True,Trading Economics — diolah (yoy dari level),,,M,dihitung dari level Exports (yoy),,
+USA,cpi_yoy,Inflation Rate,True,U.S. Bureau of Labor Statistics,http://www.bls.gov/,percent,Monthly,NSA,CPI YOY,2026-11-30T00:00:00
+USA,cpi_mtm,Inflation Rate MoM,True,U.S. Bureau of Labor Statistics,http://www.bls.gov/,percent,Monthly,SA,UNITEDSTAINFRATMOM,2026-11-30T00:00:00
+USA,core_yoy,Core Inflation Rate,True,U.S. Bureau of Labor Statistics,https://www.bls.gov,percent,Monthly,"1982-1984=100, NSA",USACORECPIRATE,2026-11-30T00:00:00
+USA,ppi_yoy,Producer Prices Change,True,U.S. Bureau of Labor Statistics,https://www.bls.gov,percent,Monthly,NSA,UNITEDSTAPROPRICHA,2026-11-30T00:00:00
+USA,policy,Interest Rate,True,Federal Reserve,http://www.federalreserve.gov/,percent,Daily,,FDTR,2026-12-09T00:00:00
+USA,debt_gdp,Government Debt to GDP,True,"Office of Management and Budget, The White House",https://www.whitehouse.gov,percent of GDP,Yearly,,USADebt2GDP,2025-12-31T00:00:00
+USA,ca_gdp,Current Account to GDP,True,U.S. Bureau of Economic Analysis,http://www.bea.gov,percent of GDP,Yearly,,USACA2GDP,2025-12-31T00:00:00
+EA,gdp_qoq,GDP Growth Rate,True,EUROSTAT,https://ec.europa.eu/eurostat/,percent,Quarterly,SA,EUGNEMUQ,2026-09-30T00:00:00
+EA,gdp_yoy,GDP Annual Growth Rate,True,EUROSTAT,https://ec.europa.eu/eurostat/,percent,Quarterly,SA,EUGNEMUY,2026-09-30T00:00:00
+EA,ip_yoy,Industrial Production,True,EUROSTAT,https://ec.europa.eu/eurostat/,percent,Monthly,WDA,EUIPEMUY,2026-10-31T00:00:00
+EA,rs_yoy,Retail Sales YoY,True,EUROSTAT,https://ec.europa.eu/eurostat/,percent,Monthly,"Constant Prices, WDA",EMURetailSalesYoY,2026-10-31T00:00:00
+EA,pmi_mfg,Manufacturing PMI,False,,,,,,,
+EA,pmi_svc,Services PMI,False,,,,,,,
+EA,biz_conf,Business Confidence,True,European Commission,http://ec.europa.eu,points,Monthly,SA,EUESEMU,2026-11-30T00:00:00
+EA,cons_conf,Consumer Confidence,True,European Commission,http://ec.europa.eu,points,Monthly,SA,EUCCEMU,2026-11-30T00:00:00
+EA,unemp,Unemployment Rate,True,EUROSTAT,https://ec.europa.eu/eurostat/,percent,Monthly,SA,UMRTEMU,2026-10-31T00:00:00
+EA,exp_yoy,Exports YoY,True,Trading Economics — diolah (yoy dari level),,,M,dihitung dari level Exports (yoy),,
+EA,cpi_yoy,Inflation Rate,True,EUROSTAT,https://ec.europa.eu/eurostat/,percent,Monthly,,ECCPEMUY,2026-11-30T00:00:00
+EA,cpi_mtm,Inflation Rate MoM,True,EUROSTAT,https://ec.europa.eu/eurostat/,percent,Monthly,,EUROAREAINFRATMOM,2026-11-30T00:00:00
+EA,core_yoy,Core Inflation Rate,True,EUROSTAT,https://ec.europa.eu/eurostat/,percent,Monthly,2015=100,EUROAREACORINFRAT,2026-11-30T00:00:00
+EA,ppi_yoy,Producer Prices Change,True,EUROSTAT,https://ec.europa.eu/eurostat/,percent,Monthly,NSA,EUROAREAPROPRICHA,2026-10-31T00:00:00
+EA,policy,Interest Rate,True,European Central Bank,https://www.ecb.europa.eu,percent,Daily,,EURR002W,2026-11-30T00:00:00
+EA,debt_gdp,Government Debt to GDP,True,EUROSTAT,https://ec.europa.eu/eurostat/,percent of GDP,Yearly,,EMUDebt2GDP,2025-12-31T00:00:00
+EA,ca_gdp,Current Account to GDP,True,EUROSTAT,https://ec.europa.eu/eurostat/,percent of GDP,Yearly,NSA,EMUCA2GDP,2025-12-31T00:00:00
+CHN,gdp_qoq,GDP Growth Rate,True,National Bureau of Statistics of China,http://www.stats.gov.cn/,percent,Quarterly,SA,CNGDPQOQ,2026-09-30T00:00:00
+CHN,gdp_yoy,GDP Annual Growth Rate,True,National Bureau of Statistics of China,http://www.stats.gov.cn/,percent,Quarterly,,CNGDPYOY,2026-09-30T00:00:00
+CHN,ip_yoy,Industrial Production,True,National Bureau of Statistics of China,http://www.stats.gov.cn/,percent,Monthly,,CHVAIOY,2026-11-30T00:00:00
+CHN,rs_yoy,Retail Sales YoY,True,National Bureau of Statistics of China,http://www.stats.gov.cn/,percent,Monthly,"Current Prices, NSA",CHNRetailSalesYoY,2026-11-30T00:00:00
+CHN,pmi_mfg,Manufacturing PMI,False,,,,,,,
+CHN,pmi_svc,Services PMI,False,,,,,,,
+CHN,biz_conf,Business Confidence,True,National Bureau of Statistics of China,http://www.stats.gov.cn/,points,Monthly,,CHBUBCIN,2026-11-30T00:00:00
+CHN,cons_conf,Consumer Confidence,True,Organisation for Economic Co-operation and Development,https://www.oecd.org/,points,Monthly,,CHCSCONF,2026-09-30T00:00:00
+CHN,unemp,Unemployment Rate,True,National Bureau of Statistics of China,http://www.stats.gov.cn/,percent,Monthly,,CNUERATE,2026-11-30T00:00:00
+CHN,exp_yoy,Exports YoY,True,General Administration of Customs,http://www.customs.gov.cn,percent,Monthly,NSA,CHNEXPYOY,2026-11-30T00:00:00
+CHN,cpi_yoy,Inflation Rate,True,National Bureau of Statistics of China,http://www.stats.gov.cn/,percent,Monthly,,CNCPIYOY,2026-11-30T00:00:00
+CHN,cpi_mtm,Inflation Rate MoM,True,National Bureau of Statistics of China,http://www.stats.gov.cn/,percent,Monthly,,CHINAINFRATMOM,2026-11-30T00:00:00
+CHN,core_yoy,Core Inflation Rate,True,National Bureau of Statistics of China,http://www.stats.gov.cn/,percent,Monthly,NSA,CHINACORINFRAT,2026-11-30T00:00:00
+CHN,ppi_yoy,Producer Prices Change,True,National Bureau of Statistics of China,http://www.stats.gov.cn/,percent,Monthly,NSA,CHINAPROPRICHA,2026-11-30T00:00:00
+CHN,policy,Interest Rate,True,People's Bank of China,http://www.pbc.gov.cn/,percent,Daily,,CHLR12M,2026-11-20T00:00:00
+CHN,debt_gdp,Government Debt to GDP,True,IMF,https://www.imf.org,percent of GDP,Yearly,,CHNDebt2GDP,2025-12-31T00:00:00
+CHN,ca_gdp,Current Account to GDP,True,"State Administration of Foreign Exchange, China",http://www.safe.gov.cn/,percent of GDP,Yearly,,CHNCA2GDP,2025-12-31T00:00:00
+JPN,gdp_qoq,GDP Growth Rate,True,"Cabinet Office, Japan",https://www.cao.go.jp,percent,Quarterly,SA,JGDPAGDP,2026-09-30T00:00:00
+JPN,gdp_yoy,GDP Annual Growth Rate,True,"Cabinet Office, Japan",https://www.cao.go.jp,percent,Quarterly,NSA,JGDPNSAQ,2026-09-30T00:00:00
+JPN,ip_yoy,Industrial Production,True,Ministry of Economy Trade & Industry (METI),http://www.meti.go.jp,percent,Monthly,"2015=100, NSA",JNIPYOY,2026-10-31T00:00:00
+JPN,rs_yoy,Retail Sales YoY,True,Ministry of Economy Trade & Industry (METI),http://www.meti.go.jp,percent,Monthly,"Current Prices, NSA",JPNRetailSalesYoY,2026-10-31T00:00:00
+JPN,pmi_mfg,Manufacturing PMI,False,,,,,,,
+JPN,pmi_svc,Services PMI,False,,,,,,,
+JPN,biz_conf,Business Confidence,True,Bank of Japan,https://www.boj.or.jp,points,Quarterly,,JNSBALLI,2026-12-31T00:00:00
+JPN,cons_conf,Consumer Confidence,True,"Cabinet Office, Japan",https://www.cao.go.jp,points,Monthly,SA,JCOMACF,2026-11-30T00:00:00
+JPN,unemp,Unemployment Rate,True,Ministry of Internal Affairs & Communications,https://www.stat.go.jp,percent,Monthly,SA,JNUE,2026-10-31T00:00:00
+JPN,exp_yoy,Exports YoY,True,"Ministry of Finance, Japan",http://www.mof.go.jp,percent,Monthly,NSA,JPNEXPYOY,2026-11-30T00:00:00
+JPN,cpi_yoy,Inflation Rate,True,Ministry of Internal Affairs & Communications,http://www.stat.go.jp,percent,Monthly,NSA,JNCPIYOY,2026-10-31T00:00:00
+JPN,cpi_mtm,Inflation Rate MoM,True,Statistics Bureau of Japan,https://www.stat.go.jp,percent,Monthly,SA,JAPANINFRATMOM,2026-10-31T00:00:00
+JPN,core_yoy,Core Inflation Rate,True,Statistics Bureau of Japan,https://www.stat.go.jp,percent,Monthly,NSA,JPNCORECPIRATE,2026-10-31T00:00:00
+JPN,ppi_yoy,Producer Prices Change,True,Bank of Japan,https://www.boj.or.jp,percent,Monthly,NSA,JAPANPROPRICHA,2026-11-30T00:00:00
+JPN,policy,Interest Rate,True,Bank of Japan,https://www.boj.or.jp,percent,Daily,,BOJDTR,2026-11-30T00:00:00
+JPN,debt_gdp,Government Debt to GDP,True,"Ministry of Finance, Japan",http://www.mof.go.jp,percent of GDP,Yearly,,JPNDebt2GDP,2025-12-31T00:00:00
+JPN,ca_gdp,Current Account to GDP,True,OECD,https://www.oecd.org/,percent of GDP,Yearly,,JPNCA2GDP,2025-12-31T00:00:00
+GBR,gdp_qoq,GDP Growth Rate,True,Office for National Statistics,http://www.ons.gov.uk/,percent,Quarterly,SA,UKGRYBZQ,2026-09-30T00:00:00
+GBR,gdp_yoy,GDP Annual Growth Rate,True,Office for National Statistics,http://www.ons.gov.uk/,percent,Quarterly,SA,UKGRYBZY,2026-09-30T00:00:00
+GBR,ip_yoy,Industrial Production,True,Office for National Statistics,http://www.ons.gov.uk/,percent,Monthly,"Constant Prices 2016=100, SA",UKIPIYOY,2026-10-31T00:00:00
+GBR,rs_yoy,Retail Sales YoY,True,Office for National Statistics,http://www.ons.gov.uk/,percent,Monthly,"Constant Prices, SA",GBRRetailSalesYoY,2026-10-31T00:00:00
+GBR,pmi_mfg,Manufacturing PMI,False,,,,,,,
+GBR,pmi_svc,Services PMI,False,,,,,,,
+GBR,biz_conf,Business Confidence,True,Confederation of British Industry,https://www.cbi.org.uk,points,Quarterly,,EUR1UK,2026-12-31T00:00:00
+GBR,cons_conf,Consumer Confidence,True,GfK Group,https://www.gfk.com,points,Monthly,,UKCCI,2026-11-30T00:00:00
+GBR,unemp,Unemployment Rate,True,Office for National Statistics,http://www.ons.gov.uk/,percent,Monthly,,UKUEILOR,2026-10-31T00:00:00
+GBR,exp_yoy,Exports YoY,True,Trading Economics — diolah (yoy dari level),,,M,dihitung dari level Exports (yoy),,
+GBR,cpi_yoy,Inflation Rate,True,Office for National Statistics,http://www.ons.gov.uk/,percent,Monthly,,UKRPCJYR,2026-11-30T00:00:00
+GBR,cpi_mtm,Inflation Rate MoM,True,Office for National Statistics,http://www.ons.gov.uk/,percent,Monthly,,UNITEDKININFRATMOM,2026-11-30T00:00:00
+GBR,core_yoy,Core Inflation Rate,True,Office for National Statistics,http://www.ons.gov.uk/,percent,Monthly,,GBRCORECPIRATE,2026-11-30T00:00:00
+GBR,ppi_yoy,Producer Prices Change,True,Office for National Statistics,http://www.ons.gov.uk/,percent,Monthly,,UNITEDKINPROPRICHA,2026-11-30T00:00:00
+GBR,policy,Interest Rate,True,Bank of England,https://www.bankofengland.co.uk,percent,Daily,,UKBRBASE,2026-11-05T00:00:00
+GBR,debt_gdp,Government Debt to GDP,True,"Office for Budget Responsibility, UK",https://obr.uk,percent of GDP,Yearly,,GBRDebt2GDP,2025-12-31T00:00:00
+GBR,ca_gdp,Current Account to GDP,True,Office for National Statistics,http://www.ons.gov.uk/,percent of GDP,Yearly,,GBRCA2GDP,2025-12-31T00:00:00
+IND,gdp_qoq,GDP Growth Rate,True,OECD,http://stats.oecd.org,percent,Quarterly,SA,INQGGDPY,2026-09-30T00:00:00
+IND,gdp_yoy,GDP Annual Growth Rate,True,Ministry of Statistics and Programme Implementation (MOSPI),https://www.mospi.gov.in/,percent,Quarterly,"NSA, 2022-23 Prices",INGDPY,2026-09-30T00:00:00
+IND,ip_yoy,Industrial Production,True,Ministry of Statistics and Programme Implementation (MOSPI),https://www.mospi.gov.in/,percent,Monthly,"2022-23=100, NSA",INPIINDY,2026-10-31T00:00:00
+IND,rs_yoy,Retail Sales YoY,True,Retailers Association of India (RAI),https://rai.net.in/index.php,percent,Monthly,NSA,INDRETAILSALESYOY,2026-09-30T00:00:00
+IND,pmi_mfg,Manufacturing PMI,False,,,,,,,
+IND,pmi_svc,Services PMI,False,,,,,,,
+IND,biz_conf,Business Confidence,True,Reserve Bank of India,https://www.rbi.org.in,points,Quarterly,NSA,INRBC,2026-12-31T00:00:00
+IND,cons_conf,Consumer Confidence,True,Reserve Bank of India,https://www.rbi.org.in,points,Bimonthly,,INRCC,2026-11-30T00:00:00
+IND,unemp,Unemployment Rate,True,Ministry of Statistics and Programme Implementation (MOSPI),https://www.mospi.gov.in/,percent,Monthly,,INURRATE,2026-11-30T00:00:00
+IND,exp_yoy,Exports YoY,True,Trading Economics — diolah (yoy dari level),,,M,dihitung dari level Exports (yoy),,
+IND,cpi_yoy,Inflation Rate,True,Ministry of Statistics and Programme Implementation (MOSPI),https://www.mospi.gov.in/,percent,Monthly,NSA,INCPIINY,2026-11-30T00:00:00
+IND,cpi_mtm,Inflation Rate MoM,True,Ministry of Statistics and Programme Implementation (MOSPI),https://www.mospi.gov.in/,percent,Monthly,NSA,INDIAINFRATMOM,2026-11-30T00:00:00
+IND,core_yoy,Core Inflation Rate,False,,,,,,,
+IND,ppi_yoy,Producer Prices Change,True,"Office of the Economic Advisor, India",https://eaindustry.nic.in/,percent,Monthly,NSA,INDIAPROPRICHA,2026-11-30T00:00:00
+IND,policy,Interest Rate,True,Reserve Bank of India,https://www.rbi.org.in,percent,Daily,,RSPOYLD,2026-12-04T00:00:00
+IND,debt_gdp,Government Debt to GDP,True,Reserve Bank of India,https://www.rbi.org.in,percent of GDP,Yearly,,INDDebt2GDP,2025-12-31T00:00:00
+IND,ca_gdp,Current Account to GDP,True,Reserve Bank of India,https://www.rbi.org.in,percent of GDP,Yearly,,INDCA2GDP,2025-12-31T00:00:00
+IDN,gdp_qoq,GDP Growth Rate,True,Statistics Indonesia,https://www.bps.go.id/,percent,Quarterly,,IDGDQY,2026-09-30T00:00:00
+IDN,gdp_yoy,GDP Annual Growth Rate,True,Statistics Indonesia,https://www.bps.go.id/,percent,Quarterly,,IDGDPY,2026-09-30T00:00:00
+IDN,ip_yoy,Industrial Production,True,Statistics Indonesia,https://www.bps.go.id/,percent,Quarterly,"2010 Constant Prices, NSA",IDMPIYOY,2026-06-30T00:00:00
+IDN,rs_yoy,Retail Sales YoY,True,Bank Indonesia,https://www.bi.go.id,percent,Monthly,NSA,IDNRetailSalesYoY,2026-10-31T00:00:00
+IDN,pmi_mfg,Manufacturing PMI,False,,,,,,,
+IDN,pmi_svc,Services PMI,False,,,,,,,
+IDN,biz_conf,Business Confidence,True,Bank Indonesia,https://www.bi.go.id,points,Quarterly,,INDONESIABC,2026-09-30T00:00:00
+IDN,cons_conf,Consumer Confidence,True,Bank Indonesia,https://www.bi.go.id,points,Monthly,,IDCCI,2026-11-30T00:00:00
+IDN,unemp,Unemployment Rate,True,Statistics Indonesia,https://www.bps.go.id/,percent,Quarterly,,IDEMUNEPCT,2026-09-30T00:00:00
+IDN,exp_yoy,Exports YoY,True,Statistics Indonesia,https://www.bps.go.id/,percent,Monthly,,IDNEXPYOY,2026-10-31T00:00:00
+IDN,cpi_yoy,Inflation Rate,True,Statistics Indonesia,https://www.bps.go.id/,percent,Monthly,"2022=100, NSA",IDCPIY,2026-11-30T00:00:00
+IDN,cpi_mtm,Inflation Rate MoM,True,Statistics Indonesia,https://www.bps.go.id/,percent,Monthly,NSA,INDONESIAINFRATMOM,2026-11-30T00:00:00
+IDN,core_yoy,Core Inflation Rate,True,Statistics Indonesia,https://www.bps.go.id/,percent,Monthly,NSA,INDONESIACORINFRAT,2026-11-30T00:00:00
+IDN,ppi_yoy,Producer Prices Change,True,Statistics Indonesia,https://www.bps.go.id/,percent,Monthly,"2023=100, NSA",INDONESIAPROPRICHA,2026-11-30T00:00:00
+IDN,policy,Interest Rate,True,Bank Indonesia,https://www.bi.go.id,percent,Daily,,IDBIRATE,2026-12-16T00:00:00
+IDN,debt_gdp,Government Debt to GDP,True,IMF,https://www.imf.org,percent of GDP,Yearly,,IDNDebt2GDP,2025-12-31T00:00:00
+IDN,ca_gdp,Current Account to GDP,True,Bank Indonesia,https://www.bi.go.id,percent of GDP,Yearly,,IDNCA2GDP,2025-12-31T00:00:00
+KOR,gdp_qoq,GDP Growth Rate,True,The Bank of Korea,https://www.bok.or.kr,percent,Quarterly,SA,KOGDPQOQ,2026-09-30T00:00:00
+KOR,gdp_yoy,GDP Annual Growth Rate,True,The Bank of Korea,https://www.bok.or.kr,percent,Quarterly,"2020=100, SA",KOGDPYOY,2026-09-30T00:00:00
+KOR,ip_yoy,Industrial Production,True,Statistics Korea,http://kostat.go.kr,percent,Monthly,"2015=100, NSA",KOIPIY,2026-10-31T00:00:00
+KOR,rs_yoy,Retail Sales YoY,True,Statistics Korea,http://kostat.go.kr,percent,Monthly,"2020=100, NSA",KORRetailSalesYoY,2026-10-31T00:00:00
+KOR,pmi_mfg,Manufacturing PMI,False,,,,,,,
+KOR,pmi_svc,Services PMI,False,,,,,,,
+KOR,biz_conf,Business Confidence,True,The Bank of Korea,https://www.bok.or.kr,points,Monthly,NSA,SouthKoreaBC,2026-11-30T00:00:00
+KOR,cons_conf,Consumer Confidence,True,The Bank of Korea,https://www.bok.or.kr,points,Monthly,NSA,SKCOEXPC,2026-11-30T00:00:00
+KOR,unemp,Unemployment Rate,True,Statistics Korea,http://kostat.go.kr,percent,Monthly,SA,KOEAUERS,2026-11-30T00:00:00
+KOR,exp_yoy,Exports YoY,True,"Ministry of Trade, Industry & Energy (MOTIE)",http://english.motie.go.kr,percent,Monthly,,KOREXPYOY,2026-11-30T00:00:00
+KOR,cpi_yoy,Inflation Rate,True,Statistics Korea,http://kostat.go.kr,percent,Monthly,NSA,KOCPIYOY,2026-11-30T00:00:00
+KOR,cpi_mtm,Inflation Rate MoM,True,Statistics Korea,http://kostat.go.kr,percent,Monthly,NSA,SOUTHKOREINFRATMOM,2026-11-30T00:00:00
+KOR,core_yoy,Core Inflation Rate,True,Statistics Korea,http://kostat.go.kr,percent,Monthly,"2015=100, NSA",KORCORECPIRATE,2026-11-30T00:00:00
+KOR,ppi_yoy,Producer Prices Change,True,The Bank of Korea,https://www.bok.or.kr,percent,Monthly,"2020=100, NSA",SOUTHKOREPROPRICHA,2026-10-31T00:00:00
+KOR,policy,Interest Rate,True,The Bank of Korea,https://www.bok.or.kr,percent,Daily,,KORP7DR,2026-11-26T00:00:00
+KOR,debt_gdp,Government Debt to GDP,True,"Ministry of Strategy and Finance, South Korea",http://english.moef.go.kr/,percent of GDP,Yearly,,KORDebt2GDP,2025-12-31T00:00:00
+KOR,ca_gdp,Current Account to GDP,True,The Bank of Korea,https://www.bok.or.kr,percent of GDP,Yearly,,KORCA2GDP,2025-12-31T00:00:00
+MYS,gdp_qoq,GDP Growth Rate,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent,Quarterly,SA,MAGDPQPCT,2026-09-30T00:00:00
+MYS,gdp_yoy,GDP Annual Growth Rate,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent,Quarterly,"Constant 2015=100, NSA",MAGDHIY,2026-09-30T00:00:00
+MYS,ip_yoy,Industrial Production,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent,Monthly,"2015=100, NSA",MAIPINDY,2026-10-31T00:00:00
+MYS,rs_yoy,Retail Sales YoY,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent,Monthly,"Current Prices, NSA",MALAYSIARETSALYOY,2026-10-31T00:00:00
+MYS,pmi_mfg,Manufacturing PMI,False,,,,,,,
+MYS,pmi_svc,Services PMI,False,,,,,,,
+MYS,biz_conf,Business Confidence,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,points,Quarterly,,MIERCSI,2026-12-31T00:00:00
+MYS,cons_conf,Consumer Confidence,True,Oppotus Research,https://www.oppotus.com/,points,Quarterly,,MalaysiaCC,2026-06-30T00:00:00
+MYS,unemp,Unemployment Rate,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent,Monthly,NSA,MAEPRATE,2026-10-31T00:00:00
+MYS,exp_yoy,Exports YoY,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent,Monthly,,MYSEXPYOY,2026-10-31T00:00:00
+MYS,cpi_yoy,Inflation Rate,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent,Monthly,2010=100,MACPIYOY,2026-10-31T00:00:00
+MYS,cpi_mtm,Inflation Rate MoM,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent,Monthly,2010=100,MALAYSIAINFRATMOM,2026-10-31T00:00:00
+MYS,core_yoy,Core Inflation Rate,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent,Monthly,,MALAYSIACORINFRAT,2026-10-31T00:00:00
+MYS,ppi_yoy,Producer Prices Change,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent,Monthly,"2010=100, NSA",MALAYSIAPROPRICHA,2026-10-31T00:00:00
+MYS,policy,Interest Rate,True,Central Bank of Malaysia,http://www.bnm.gov.my,percent,Daily,,MAOPRATE,2026-11-05T00:00:00
+MYS,debt_gdp,Government Debt to GDP,True,"Ministry of Finance, Malaysia",https://www.mof.gov.my/portal/en,percent of GDP,Yearly,,MYSDebt2GDP,2025-12-31T00:00:00
+MYS,ca_gdp,Current Account to GDP,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent of GDP,Yearly,,MYSCA2GDP,2025-12-31T00:00:00
+THA,gdp_qoq,GDP Growth Rate,True,"Nesdb, Thailand",https://www.nesdc.go.th/nesdb_en/main.php?filename=index,percent,Quarterly,,THG PQQ,2026-09-30T00:00:00
+THA,gdp_yoy,GDP Annual Growth Rate,True,"Nesdb, Thailand",https://www.nesdc.go.th/nesdb_en/main.php?filename=index,percent,Quarterly,,THG PQY,2026-09-30T00:00:00
+THA,ip_yoy,Industrial Production,True,"Office of Industrial Economics, Thailand",http://www.oie.go.th,percent,Monthly,2011=100,THMPIYOY,2026-10-31T00:00:00
+THA,rs_yoy,Retail Sales YoY,True,Bank of Thailand,https://www.bot.or.th,percent,Monthly,NSA,ThalandRetsYoY,2026-09-30T00:00:00
+THA,pmi_mfg,Manufacturing PMI,False,,,,,,,
+THA,pmi_svc,Services PMI,False,,,,,,,
+THA,biz_conf,Business Confidence,True,Bank of Thailand,https://www.bot.or.th,points,Monthly,,ThailandBC,2026-11-30T00:00:00
+THA,cons_conf,Consumer Confidence,True,University of the Thai Chamber of Commerce,https://ism.utcc.ac.th/,points,Monthly,,THCCI,2026-11-30T00:00:00
+THA,unemp,Unemployment Rate,True,Bank of Thailand,https://www.bot.or.th,percent,Quarterly,NSA,THLMUERT,2026-09-30T00:00:00
+THA,exp_yoy,Exports YoY,True,"Ministry of Commerce, Thailand",https://www.moc.go.th,percent,Monthly,,THAEXPYOY,2026-10-31T00:00:00
+THA,cpi_yoy,Inflation Rate,True,"Bureau of Trade and Economic Indices, Ministry of Commerce, Thailand",http://www.price.moc.go.th,percent,Monthly,NSA,THCPIYOY,2026-11-30T00:00:00
+THA,cpi_mtm,Inflation Rate MoM,True,"Bureau of Trade and Economic Indices, Ministry of Commerce, Thailand",http://www.price.moc.go.th,percent,Monthly,NSA,THAILANDINFRATMOM,2026-11-30T00:00:00
+THA,core_yoy,Core Inflation Rate,True,"Bureau of Trade and Economic Indices, Thailand",http://www.price.moc.go.th,percent,Monthly,,THACORECPIRATE,2026-11-30T00:00:00
+THA,ppi_yoy,Producer Prices Change,True,"Bureau of Trade and Economic Indices, Ministry of Commerce, Thailand",http://www.price.moc.go.th,percent,Monthly,NSA,THAILANDPROPRICHA,2026-11-30T00:00:00
+THA,policy,Interest Rate,True,Bank of Thailand,https://www.bot.or.th,percent,Daily,,BTRR1DAY,2026-11-30T00:00:00
+THA,debt_gdp,Government Debt to GDP,True,"Ministry of Finance, Thailand",http://www2.mof.go.th/,percent of GDP,Yearly,,THADebt2GDP,2025-12-31T00:00:00
+THA,ca_gdp,Current Account to GDP,True,Bank of Thailand,https://www.bot.or.th,percent of GDP,Yearly,,THACA2GDP,2025-12-31T00:00:00
+PHL,gdp_qoq,GDP Growth Rate,True,Philippine Statistics Authority,https://psa.gov.ph,percent,Quarterly,,PhilippinesGDPQoQ,2026-09-30T00:00:00
+PHL,gdp_yoy,GDP Annual Growth Rate,True,Philippine Statistics Authority,https://psa.gov.ph,percent,Quarterly,2018,PhilippinesGDPYoY,2026-09-30T00:00:00
+PHL,ip_yoy,Industrial Production,True,Philippine Statistics Authority,https://psa.gov.ph,percent,Monthly,,PhiinesIndction,2026-10-31T00:00:00
+PHL,rs_yoy,Retail Sales YoY,False,,,,,,,
+PHL,pmi_mfg,Manufacturing PMI,False,,,,,,,
+PHL,pmi_svc,Services PMI,False,,,,,,,
+PHL,biz_conf,Business Confidence,True,Bangko Sentral ng Pilipinas,http://www.bsp.gov.ph,points,Monthly,,PhilippinesBC,2026-10-31T00:00:00
+PHL,cons_conf,Consumer Confidence,True,Bangko Sentral ng Pilipinas,http://www.bsp.gov.ph,points,Quarterly,,PhilippinesCC,2026-09-30T00:00:00
+PHL,unemp,Unemployment Rate,True,Philippine Statistics Authority,https://psa.gov.ph,percent,Monthly,NSA,PhilippinesUR,2026-10-31T00:00:00
+PHL,exp_yoy,Exports YoY,True,Philippine Statistics Authority,https://psa.gov.ph,percent,Monthly,,PHLEXPYOY,2026-10-31T00:00:00
+PHL,cpi_yoy,Inflation Rate,True,Philippine Statistics Authority,https://psa.gov.ph,percent,Monthly,,PhilippinesIR,2026-11-30T00:00:00
+PHL,cpi_mtm,Inflation Rate MoM,True,Philippine Statistics Authority,https://psa.gov.ph,percent,Monthly,NSA,PHILIPPINEINFRATMOM,2026-11-30T00:00:00
+PHL,core_yoy,Core Inflation Rate,True,Philippine Statistics Authority,https://psa.gov.ph,percent,Monthly,NSA,PHILIPPINECORINFRAT,2026-11-30T00:00:00
+PHL,ppi_yoy,Producer Prices Change,True,Philippine Statistics Authority,https://psa.gov.ph,percent,Monthly,2018=100; NSA,PHILIPPINEPROPRICHA,2026-10-31T00:00:00
+PHL,policy,Interest Rate,True,Bangko Sentral ng Pilipinas,http://www.bsp.gov.ph,percent,Daily,,PhilippinesIntRate,2026-12-17T00:00:00
+PHL,debt_gdp,Government Debt to GDP,True,"Bureau of the Treasury, Philippines",https://www.treasury.gov.ph,percent of GDP,Yearly,,PHLDebt2GDP,2025-12-31T00:00:00
+PHL,ca_gdp,Current Account to GDP,True,Bangko Sentral ng Pilipinas,http://www.bsp.gov.ph,percent of GDP,Yearly,,PHLCA2GDP,2025-12-31T00:00:00
+VNM,gdp_qoq,GDP Growth Rate,False,,,,,,,
+VNM,gdp_yoy,GDP Annual Growth Rate,True,General Statistics Office of Vietnam,https://www.gso.gov.vn,percent,Quarterly,,VietnamGDPYoY,2026-09-30T00:00:00
+VNM,ip_yoy,Industrial Production,True,General Statistics Office of Vietnam,https://www.nso.gov.vn/,percent,Monthly,2015=100,VietnamIP,2026-11-30T00:00:00
+VNM,rs_yoy,Retail Sales YoY,True,National Statistics Office of Vietnam,https://www.nso.gov.vn/,percent,Monthly,NSA,VIETNAMRETSALYOY,2026-11-30T00:00:00
+VNM,pmi_mfg,Manufacturing PMI,False,,,,,,,
+VNM,pmi_svc,Services PMI,False,,,,,,,
+VNM,biz_conf,Business Confidence,False,,,,,,,
+VNM,cons_conf,Consumer Confidence,False,,,,,,,
+VNM,unemp,Unemployment Rate,True,General Statistics Office of Vietnam,https://www.gso.gov.vn,percent,Quarterly,,VietnamUR,2026-09-30T00:00:00
+VNM,exp_yoy,Exports YoY,True,Trading Economics — diolah (yoy dari level),,,M,dihitung dari level Exports (yoy),,
+VNM,cpi_yoy,Inflation Rate,True,General Statistics Office of Vietnam,https://www.nso.gov.vn/,percent,Monthly,,VietnamIR,2026-11-30T00:00:00
+VNM,cpi_mtm,Inflation Rate MoM,True,General Statistics Office of Vietnam,https://www.gso.gov.vn,percent,Monthly,,VIETNAMINFRATMOM,2026-11-30T00:00:00
+VNM,core_yoy,Core Inflation Rate,True,General Statistics Office of Vietnam,https://www.gso.gov.vn,percent,Monthly,,VIETNAMCORINFRAT,2026-10-31T00:00:00
+VNM,ppi_yoy,Producer Prices Change,False,,,,,,,
+VNM,policy,Interest Rate,True,The State Bank of Vietnam,https://www.sbv.gov.vn,percent,Daily,,VietnamIntRate,2026-11-30T00:00:00
+VNM,debt_gdp,Government Debt to GDP,True,The State Bank of Vietnam,https://www.sbv.gov.vn,percent of GDP,Yearly,,VNMDebt2GDP,2025-12-31T00:00:00
+VNM,ca_gdp,Current Account to GDP,True,IMF,https://www.imf.org/en/Home,percent of GDP,Yearly,,VNMCA2GDP,2025-12-31T00:00:00
+SGP,gdp_qoq,GDP Growth Rate,True,Statistics Singapore,https://www.singstat.gov.sg/,percent,Quarterly,SA,SGDPQOQ,2026-09-30T00:00:00
+SGP,gdp_yoy,GDP Annual Growth Rate,True,Statistics Singapore,https://www.singstat.gov.sg/,percent,Quarterly,NSA,SGDPYOY,2026-09-30T00:00:00
+SGP,ip_yoy,Industrial Production,True,Singapore Economic Development Board,https://www.edb.gov.sg/,percent,Monthly,"2015=100, NSA",SIIPYOYPCT,2026-10-31T00:00:00
+SGP,rs_yoy,Retail Sales YoY,True,Statistics Singapore,https://www.singstat.gov.sg/,percent,Monthly,"Current Prices, NSA",SGPRetailSalesYoY,2026-10-31T00:00:00
+SGP,pmi_mfg,Manufacturing PMI,True,"Singapore Institute of Purchasing & Materials Management, SIPMM",https://sipmm.edu.sg/,points,Monthly,,SINGAPOREMANPMI,2026-11-30T00:00:00
+SGP,pmi_svc,Services PMI,False,,,,,,,
+SGP,biz_conf,Business Confidence,True,Statistics Singapore,https://www.singstat.gov.sg/,points,Quarterly,,SINGAPOREBUSCON,2026-09-30T00:00:00
+SGP,cons_conf,Consumer Confidence,True,Ipsos,https://www.ipsos.com,points,Monthly,,SGPCONSCONFIDENCE,2026-11-30T00:00:00
+SGP,unemp,Unemployment Rate,True,Ministry of Manpower Singapore,https://www.mom.gov.sg/,percent,Quarterly,SA,SIQUTOTA,2026-09-30T00:00:00
+SGP,exp_yoy,Exports YoY,True,Trading Economics — diolah (yoy dari level),,,M,dihitung dari level Exports (yoy),,
+SGP,cpi_yoy,Inflation Rate,True,Statistics Singapore,https://www.singstat.gov.sg/,percent,Monthly,"2024=100, NSA",SICPIYOY,2026-10-31T00:00:00
+SGP,cpi_mtm,Inflation Rate MoM,True,Statistics Singapore,https://www.singstat.gov.sg/,percent,Monthly,"2024=100, NSA",SINGAPOREINFRATMOM,2026-10-31T00:00:00
+SGP,core_yoy,Core Inflation Rate,True,Monetary Authority of Singapore,https://www.mas.gov.sg/,percent,Monthly,NSA,SGPCORECPIRATE,2026-10-31T00:00:00
+SGP,ppi_yoy,Producer Prices Change,True,Statistics Singapore,https://www.singstat.gov.sg/,percent,Monthly,"2023=100, NSA",SINGAPOREPROPRICHA,2026-10-31T00:00:00
+SGP,policy,Interest Rate,True,Monetary Authority of Singapore,https://www.mas.gov.sg/,percent,Daily,,SIBCON,2026-12-17T00:00:00
+SGP,debt_gdp,Government Debt to GDP,True,Government of Singapore,https://www.gov.sg/,percent of GDP,Yearly,,SGPDebt2GDP,2025-12-31T00:00:00
+SGP,ca_gdp,Current Account to GDP,True,Statistics Singapore,https://www.singstat.gov.sg/,percent of GDP,Yearly,,SGPCA2GDP,2025-12-31T00:00:00
+AUS,gdp_qoq,GDP Growth Rate,True,Australian Bureau of Statistics,http://www.abs.gov.au,percent,Quarterly,,AUNAGDPC,2026-09-30T00:00:00
+AUS,gdp_yoy,GDP Annual Growth Rate,True,Australian Bureau of Statistics,http://www.abs.gov.au,percent,Quarterly,SA,AUNAGDPY,2026-09-30T00:00:00
+AUS,ip_yoy,Industrial Production,True,Australian Bureau of Statistics,http://www.abs.gov.au,percent,Quarterly,NSA,AUSTRALIAINDPRO,2026-09-30T00:00:00
+AUS,rs_yoy,Retail Sales YoY,False,,,,,,,
+AUS,pmi_mfg,Manufacturing PMI,False,,,,,,,
+AUS,pmi_svc,Services PMI,False,,,,,,,
+AUS,biz_conf,Business Confidence,True,National Australia Bank,http://business.nab.com.au,points,Monthly,SA,NABSCONF,2026-11-30T00:00:00
+AUS,cons_conf,Consumer Confidence,True,"Westpac Banking Corporation, Melbourne Institute",http://www.westpac.com.au,points,Monthly,SA,WMCCCONPCT,2026-12-31T00:00:00
+AUS,unemp,Unemployment Rate,True,Australian Bureau of Statistics,http://www.abs.gov.au/,percent,Monthly,SA,AULFUNEM,2026-11-30T00:00:00
+AUS,exp_yoy,Exports YoY,True,Trading Economics — diolah (yoy dari level),,,M,dihitung dari level Exports (yoy),,
+AUS,cpi_yoy,Inflation Rate,True,Australian Bureau of Statistics,http://www.abs.gov.au/,percent,Monthly,NSA,AUCPIYOY,2026-10-31T00:00:00
+AUS,cpi_mtm,Inflation Rate MoM,True,Australian Bureau of Statistics,http://www.abs.gov.au/,percent,Monthly,NSA,AUSTRALIAINFRATMOM,2026-10-31T00:00:00
+AUS,core_yoy,Core Inflation Rate,True,Australian Bureau of Statistics,http://www.abs.gov.au,percent,Monthly,SA,AUSCORECPIRATE,2026-10-31T00:00:00
+AUS,ppi_yoy,Producer Prices Change,True,Australian Bureau of Statistics,http://www.abs.gov.au,percent,Quarterly,NSA,AUSTRALIAPROPRICHA,2026-09-30T00:00:00
+AUS,policy,Interest Rate,True,Reserve Bank of Australia,http://www.rba.gov.au/,percent,Daily,,RBATCTR,2026-12-08T00:00:00
+AUS,debt_gdp,Government Debt to GDP,True,Australian Office of Financial Management (AOFM),http://www.aofm.gov.au,percent of GDP,Yearly,,AUSDebt2GDP,2025-12-31T00:00:00
+AUS,ca_gdp,Current Account to GDP,True,Reserve Bank of Australia,https://www.rba.gov.au,percent of GDP,Quarterly,SA,AUSCA2GDP,2026-09-30T00:00:00
+CAN,gdp_qoq,GDP Growth Rate,True,Statistics Canada,http://www.statcan.gc.ca,percent,Quarterly,,CGE9QOQ,2026-09-30T00:00:00
+CAN,gdp_yoy,GDP Annual Growth Rate,True,Statistics Canada,http://www.statcan.gc.ca,percent,Quarterly,"Constant Prices 2017, SA",CGE9YOY,2026-09-30T00:00:00
+CAN,ip_yoy,Industrial Production,True,Statistics Canada,https://www150.statcan.gc.ca,percent,Monthly,"Constant Prices, 2017",CAIPYOY,2026-09-30T00:00:00
+CAN,rs_yoy,Retail Sales YoY,True,Statistics Canada,http://www.statcan.gc.ca,percent,Monthly,"Current Prices, SA",CannadaRetsYoY,2026-09-30T00:00:00
+CAN,pmi_mfg,Manufacturing PMI,False,,,,,,,
+CAN,pmi_svc,Services PMI,False,,,,,,,
+CAN,biz_conf,Business Confidence,True,Ivey Business School,http://iveypmi.uwo.ca/,points,Monthly,SA,IVEY,2026-11-30T00:00:00
+CAN,cons_conf,Consumer Confidence,True,Ipsos,https://www.ipsos.com,points,Monthly,,OECAI001,2026-11-30T00:00:00
+CAN,unemp,Unemployment Rate,True,Statistics Canada,http://www.statcan.gc.ca,percent,Monthly,SA,CANLXEMR,2026-11-30T00:00:00
+CAN,exp_yoy,Exports YoY,True,Trading Economics — diolah (yoy dari level),,,M,dihitung dari level Exports (yoy),,
+CAN,cpi_yoy,Inflation Rate,True,Statistics Canada,http://www.statcan.gc.ca,percent,Monthly,2002=100,CACPIYOY,2026-11-30T00:00:00
+CAN,cpi_mtm,Inflation Rate MoM,True,Statistics Canada,https://www.statcan.gc.ca,percent,Monthly,NSA,CANADAINFRATMOM,2026-11-30T00:00:00
+CAN,core_yoy,Core Inflation Rate,True,Statistics Canada,https://www.statcan.gc.ca,percent,Monthly,,CANCORECPIRATE,2026-11-30T00:00:00
+CAN,ppi_yoy,Producer Prices Change,True,Statistics Canada,https://www.statcan.gc.ca,percent,Monthly,2020=100,CANADAPROPRICHA,2026-10-31T00:00:00
+CAN,policy,Interest Rate,True,Bank of Canada,http://www.bankofcanada.ca,percent,Daily,,CCLR,2026-12-09T00:00:00
+CAN,debt_gdp,Government Debt to GDP,True,IMF,https://www.imf.org/en/Home,percent of GDP,Yearly,,CANDebt2GDP,2025-12-31T00:00:00
+CAN,ca_gdp,Current Account to GDP,True,Statistics Canada,https://www.statcan.gc.ca,percent of GDP,Yearly,,CANCA2GDP,2025-12-31T00:00:00
+BRA,gdp_qoq,GDP Growth Rate,True,Instituto Brasileiro de Geografia e Estatística (IBGE),http://www.ibge.gov.br,percent,Quarterly,,BZGDQOQPCT,2026-09-30T00:00:00
+BRA,gdp_yoy,GDP Annual Growth Rate,True,Instituto Brasileiro de Geografia e Estatística (IBGE),http://www.ibge.gov.br,percent,Quarterly,,BZGDYOYPCT,2026-09-30T00:00:00
+BRA,ip_yoy,Industrial Production,True,Instituto Brasileiro de Geografia e Estatística (IBGE),https://www.ibge.gov.br,percent,Monthly,NSA,BZIPYOYPCT,2026-10-31T00:00:00
+BRA,rs_yoy,Retail Sales YoY,True,Instituto Brasileiro de Geografia e Estatística (IBGE),http://www.ibge.gov.br,percent,Monthly,SA,BRARetailSalesYoY,2026-10-31T00:00:00
+BRA,pmi_mfg,Manufacturing PMI,False,,,,,,,
+BRA,pmi_svc,Services PMI,False,,,,,,,
+BRA,biz_conf,Business Confidence,True,Confederacao Nacional da Industria (CNI),http://www.portaldaindustria.com.br,points,Monthly,,BRLBC,2026-12-31T00:00:00
+BRA,cons_conf,Consumer Confidence,True,FGV - Fundaçao Getulio Vargas,https://portal.fgv.br/en,points,Monthly,SA,BZCCI,2026-11-30T00:00:00
+BRA,unemp,Unemployment Rate,True,Instituto Brasileiro de Geografia e Estatística (IBGE),http://www.ibge.gov.br,percent,Monthly,NSA,BZUETOTN,2026-10-31T00:00:00
+BRA,exp_yoy,Exports YoY,True,Trading Economics — diolah (yoy dari level),,,M,dihitung dari level Exports (yoy),,
+BRA,cpi_yoy,Inflation Rate,True,Instituto Brasileiro de Geografia e Estatística (IBGE),https://www.ibge.gov.br,percent,Monthly,,BZPIIPCY,2026-11-30T00:00:00
+BRA,cpi_mtm,Inflation Rate MoM,True,Instituto Brasileiro de Geografia e Estatística (IBGE),https://www.ibge.gov.br,percent,Monthly,,BRAZILINFRATMOM,2026-11-30T00:00:00
+BRA,core_yoy,Core Inflation Rate,True,Banco Central do Brasil,https://www.bcb.gov.br,percent,Monthly,NSA,BRAZILCORINFRAT,2026-08-31T00:00:00
+BRA,ppi_yoy,Producer Prices Change,True,Instituto Brasileiro de Geografia e Estatística (IBGE),https://www.ibge.gov.br/en/home-eng.html,percent,Monthly,2018M12=100,BRAZILPROPRICHA,2026-10-31T00:00:00
+BRA,policy,Interest Rate,True,Banco Central do Brasil,https://www.bcb.gov.br/,percent,Daily,,BZSTSETA,2026-12-09T00:00:00
+BRA,debt_gdp,Government Debt to GDP,True,Banco Central do Brasil,https://www.bcb.gov.br/,percent of GDP,Yearly,,BRADebt2GDP,2025-12-31T00:00:00
+BRA,ca_gdp,Current Account to GDP,True,Banco Central do Brasil,http://www.bcb.gov.br,percent of GDP,Yearly,,BRACA2GDP,2025-12-31T00:00:00
+MEX,gdp_qoq,GDP Growth Rate,True,Instituto Nacional de Estadística y Geografía (INEGI),https://www.inegi.org.mx,percent,Quarterly,SA,MXGPQTR,2026-09-30T00:00:00
+MEX,gdp_yoy,GDP Annual Growth Rate,True,Instituto Nacional de Estadística y Geografía (INEGI),https://www.inegi.org.mx,percent,Quarterly,NSA,MXGCTOT,2026-09-30T00:00:00
+MEX,ip_yoy,Industrial Production,True,Instituto Nacional de Estadística y Geografía (INEGI),https://www.inegi.org.mx/,percent,Monthly,"2018=100, NSA",MXIPTYOY,2026-10-31T00:00:00
+MEX,rs_yoy,Retail Sales YoY,True,Instituto Nacional de Estadística y Geografía (INEGI),https://www.inegi.org.mx/,percent,Monthly,NSA,MEXRetailSalesYoY,2026-09-30T00:00:00
+MEX,pmi_mfg,Manufacturing PMI,False,,,,,,,
+MEX,pmi_svc,Services PMI,False,,,,,,,
+MEX,biz_conf,Business Confidence,True,Instituto Nacional de Estadística y Geografía (INEGI),http://en.www.inegi.org.mx/,points,Monthly,SA,MexicoBC,2026-11-30T00:00:00
+MEX,cons_conf,Consumer Confidence,True,Instituto Nacional de Estadística y Geografía (INEGI),https://www.inegi.org.mx/,points,Monthly,SA,MXCFCONF,2026-11-30T00:00:00
+MEX,unemp,Unemployment Rate,True,Instituto Nacional de Estadística y Geografía (INEGI),http://www.inegi.org.mx/,percent,Monthly,NSA,MXUEUNSA,2026-10-31T00:00:00
+MEX,exp_yoy,Exports YoY,True,Trading Economics — diolah (yoy dari level),,,M,dihitung dari level Exports (yoy),,
+MEX,cpi_yoy,Inflation Rate,True,Instituto Nacional de Estadística y Geografía (INEGI),https://www.inegi.org.mx/,percent,Monthly,2018=100,MXCPYOY,2026-11-30T00:00:00
+MEX,cpi_mtm,Inflation Rate MoM,True,Instituto Nacional de Estadística y Geografía (INEGI),http://www.inegi.org.mx/,percent,Monthly,,MEXICOINFRATMOM,2026-11-30T00:00:00
+MEX,core_yoy,Core Inflation Rate,True,Instituto Nacional de Estadística y Geografía (INEGI),https://www.inegi.org.mx/,percent,Monthly,,MEXCORECPIRATE,2026-11-30T00:00:00
+MEX,ppi_yoy,Producer Prices Change,True,Instituto Nacional de Estadística y Geografía (INEGI),https://www.inegi.org.mx/,percent,Monthly,NSA,MEXICOPROPRICHA,2026-11-30T00:00:00
+MEX,policy,Interest Rate,True,Banco de México,http://www.banxico.org.mx/,percent,Daily,,MXONBR,2026-11-05T00:00:00
+MEX,debt_gdp,Government Debt to GDP,True,Secretaria de Hacienda y Credito Publico,https://www.gob.mx,percent of GDP,Yearly,,MEXDebt2GDP,2025-12-31T00:00:00
+MEX,ca_gdp,Current Account to GDP,True,Banco de México,http://www.banxico.org.mx/,percent of GDP,Yearly,,MEXCA2GDP,2025-12-31T00:00:00
+SAU,gdp_qoq,GDP Growth Rate,True,"General Authority for Statistics, Saudi Arabia",https://www.stats.gov.sa,percent,Quarterly,SA,SRGDPCQOQ,2026-09-30T00:00:00
+SAU,gdp_yoy,GDP Annual Growth Rate,True,"General Authority for Statistics, Saudi Arabia",https://www.stats.gov.sa,percent,Quarterly,"Constant Prices, 2023",SRGDPCYY,2026-09-30T00:00:00
+SAU,ip_yoy,Industrial Production,True,"General Authority for Statistics, Saudi Arabia",https://www.stats.gov.sa,percent,Monthly,,SRIPTY,2026-10-31T00:00:00
+SAU,rs_yoy,Retail Sales YoY,False,,,,,,,
+SAU,pmi_mfg,Manufacturing PMI,False,,,,,,,
+SAU,pmi_svc,Services PMI,False,,,,,,,
+SAU,biz_conf,Business Confidence,True,"General Authority for Statistics, Saudi Arabia",https://www.stats.gov.sa/,points,Monthly,,SAUDIARABBUSCON,2026-11-30T00:00:00
+SAU,cons_conf,Consumer Confidence,True,"General Authority for Statistics, Saudi Arabia",https://www.stats.gov.sa/,points,Monthly,,SAUDIARABCONCON,2026-06-30T00:00:00
+SAU,unemp,Unemployment Rate,True,"General Authority for Statistics, Saudi Arabia",https://www.stats.gov.sa,percent,Quarterly,NSA,SRUERT,2026-06-30T00:00:00
+SAU,exp_yoy,Exports YoY,True,"General Authority for Statistics, Saudi Arabia",https://www.stats.gov.sa,percent,Monthly,NSA,SAUEXPYOY,2026-09-30T00:00:00
+SAU,cpi_yoy,Inflation Rate,True,"General Authority for Statistics, Saudi Arabia",https://www.stats.gov.sa,percent,Monthly,2018=100,SRCPIYOY,2026-11-30T00:00:00
+SAU,cpi_mtm,Inflation Rate MoM,True,"General Authority for Statistics, Saudi Arabia",https://www.stats.gov.sa,percent,Monthly,2018=100,SAUDIARABINFRATMOM,2026-11-30T00:00:00
+SAU,core_yoy,Core Inflation Rate,False,,,,,,,
+SAU,ppi_yoy,Producer Prices Change,True,"General Authority for Statistics, Saudi Arabia",https://www.stats.gov.sa,percent,Monthly,2014=100,SAUDIARABPROPRICHA,2026-11-30T00:00:00
+SAU,policy,Interest Rate,True,Saudi Central Bank,http://www.sama.gov.sa,percent,Daily,,SRREPO,2026-12-09T00:00:00
+SAU,debt_gdp,Government Debt to GDP,True,"National Debt Management Center, Ministry of Finance",https://www.ndmc.gov.sa/en/Pages/default.aspx,percent of GDP,Yearly,NSA,SAUDebt2GDP,2025-12-31T00:00:00
+SAU,ca_gdp,Current Account to GDP,True,Saudi Central Bank,http://www.sama.gov.sa,percent of GDP,Yearly,,SAUCA2GDP,2025-12-31T00:00:00
+ZAF,gdp_qoq,GDP Growth Rate,True,Statistics South Africa,http://www.statssa.gov.za/,percent,Quarterly,"2022=100, SA",SAGDPQOQ,2026-09-30T00:00:00
+ZAF,gdp_yoy,GDP Annual Growth Rate,True,Statistics South Africa,http://www.statssa.gov.za/,percent,Quarterly,"2022=100, NSA",SAGDPYOY,2026-09-30T00:00:00
+ZAF,ip_yoy,Industrial Production,True,Statistics South Africa,http://www.statssa.gov.za/,percent,Monthly,"2019=100, NSA",SouthAfricaIP,2026-10-31T00:00:00
+ZAF,rs_yoy,Retail Sales YoY,True,Statistics South Africa,http://www.statssa.gov.za/,percent,Monthly,Constant Prices 2019,ZAFRetailSalesYoY,2026-10-31T00:00:00
+ZAF,pmi_mfg,Manufacturing PMI,True,Bureau for Economic Research (BER),https://www.ber.ac.za,points,Monthly,,SOUTHAFRIMANPMI,2026-11-30T00:00:00
+ZAF,pmi_svc,Services PMI,False,,,,,,,
+ZAF,biz_conf,Business Confidence,True,Bureau for Economic Research (BER),https://www.ber.ac.za,points,Quarterly,,SABZCONF,2026-12-31T00:00:00
+ZAF,cons_conf,Consumer Confidence,True,Bureau for Economic Research (BER),http://www.ber.ac.za,points,Quarterly,,SACWC,2026-12-31T00:00:00
+ZAF,unemp,Unemployment Rate,True,Statistics South Africa,http://www.statssa.gov.za/,percent,Quarterly,SA,EHUPZA,2026-09-30T00:00:00
+ZAF,exp_yoy,Exports YoY,True,Trading Economics — diolah (yoy dari level),,,M,dihitung dari level Exports (yoy),,
+ZAF,cpi_yoy,Inflation Rate,True,Statistics South Africa,http://www.statssa.gov.za/,percent,Monthly,,SACPIYOY,2026-11-30T00:00:00
+ZAF,cpi_mtm,Inflation Rate MoM,True,Statistics South Africa,http://www.statssa.gov.za/,percent,Monthly,,SOUTHAFRIINFRATMOM,2026-11-30T00:00:00
+ZAF,core_yoy,Core Inflation Rate,True,Statistics South Africa,http://www.statssa.gov.za/,percent,Monthly,,SOUTHAFRICORINFRAT,2026-11-30T00:00:00
+ZAF,ppi_yoy,Producer Prices Change,True,Statistics South Africa,http://www.statssa.gov.za/,percent,Monthly,"Dec 2023=100, NSA",SOUTHAFRIPROPRICHA,2026-11-30T00:00:00
+ZAF,policy,Interest Rate,True,South African Reserve Bank,http://www.resbank.co.za,percent,Daily,,SARPRT,2026-11-19T00:00:00
+ZAF,debt_gdp,Government Debt to GDP,True,South African Reserve Bank,https://www.resbank.co.za,percent of GDP,Yearly,,ZAFDebt2GDP,2025-12-31T00:00:00
+ZAF,ca_gdp,Current Account to GDP,True,South African Reserve Bank,https://www.resbank.co.za,percent of GDP,Yearly,,ZAFCA2GDP,2025-12-31T00:00:00
+TUR,gdp_qoq,GDP Growth Rate,True,Turkish Statistical Institute,https://www.tuik.gov.tr/,percent,Quarterly,"SA, WDA",TUGPCOQS,2026-09-30T00:00:00
+TUR,gdp_yoy,GDP Annual Growth Rate,True,Turkish Statistical Institute,https://www.tuik.gov.tr/,percent,Quarterly,NSA,TUGPCOYR,2026-09-30T00:00:00
+TUR,ip_yoy,Industrial Production,True,Turkish Statistical Institute,https://www.tuik.gov.tr/,percent,Monthly,"2021=100, WDA",TUIPIYOY,2026-10-31T00:00:00
+TUR,rs_yoy,Retail Sales YoY,True,Turkish Statistical Institute,https://www.tuik.gov.tr/,percent,Monthly,"Constant Prices, WDA",TURRetailSalesYoY,2026-10-31T00:00:00
+TUR,pmi_mfg,Manufacturing PMI,False,,,,,,,
+TUR,pmi_svc,Services PMI,False,,,,,,,
+TUR,biz_conf,Business Confidence,True,Central Bank of the Republic of Turkey,https://www.tcmb.gov.tr,points,Monthly,NSA,TurkeyBC,2026-11-30T00:00:00
+TUR,cons_conf,Consumer Confidence,True,Turkish Statistical Institute,https://www.tuik.gov.tr/,points,Monthly,SA,TurkeyCC,2026-11-30T00:00:00
+TUR,unemp,Unemployment Rate,True,Turkish Statistical Institute,https://www.tuik.gov.tr/Home/Index,percent,Monthly,SA,TUUNR,2026-10-31T00:00:00
+TUR,exp_yoy,Exports YoY,True,Trading Economics — diolah (yoy dari level),,,M,dihitung dari level Exports (yoy),,
+TUR,cpi_yoy,Inflation Rate,True,Turkish Statistical Institute,https://www.tuik.gov.tr/,percent,Monthly,"2025 =100, NSA",TUCPIY,2026-11-30T00:00:00
+TUR,cpi_mtm,Inflation Rate MoM,True,Turkish Statistical Institute,https://www.tuik.gov.tr/,percent,Monthly,"2025 =100, NSA",TURKEYINFRATMOM,2026-11-30T00:00:00
+TUR,core_yoy,Core Inflation Rate,True,Turkish Statistical Institute,https://www.tuik.gov.tr/,percent,Monthly,2025=100,TURKEYCORINFRAT,2026-11-30T00:00:00
+TUR,ppi_yoy,Producer Prices Change,True,Turkish Statistical Institute,https://www.tuik.gov.tr/,percent,Monthly,NSA,TURKEYPROPRICHA,2026-11-30T00:00:00
+TUR,policy,Interest Rate,True,Central Bank of the Republic of Turkey,https://www.tcmb.gov.tr,percent,Daily,,TUIBON,2026-12-10T00:00:00
+TUR,debt_gdp,Government Debt to GDP,True,"Undersecretariat of Treasury, Turkey",https://en.hmb.gov.tr/,percent of GDP,Yearly,,TURDebt2GDP,2025-12-31T00:00:00
+TUR,ca_gdp,Current Account to GDP,True,Central Bank of the Republic of Turkey,https://www.tcmb.gov.tr,percent of GDP,Yearly,,TURCA2GDP,2025-12-31T00:00:00

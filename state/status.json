@@ -1,0 +1,237 @@
+{
+ "riwayat": [
+  {
+   "waktu": "2026-12-17T11:26:17+00:00",
+   "pemicu": "tombol Perbarui Data (pengelola)",
+   "hasil": "gagal_sumber",
+   "label": "gagal: sumber tidak dapat diakses",
+   "ringkas": "percobaan 1 gagal: Katalog Amerika Serikat: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan.; Katalog Kawasan Euro: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan.; Katalog Tiongkok: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan.; Katalog Jepang: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan.; Katalog Inggris: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan. | percobaan 2 gagal: Katalog Amerika Serikat: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan.; Katalog Kawasan Euro: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan.; Katalog Tiongkok: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan.; Katalog Jepang: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan.; Katalog Inggris: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan. | percobaan 3 gagal: Katalog Amerika Serikat: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan.; Katalog Kawasan Euro: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan.; Katalog Tiongkok: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan.; Katalog Jepang: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan.; Katalog Inggris: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan.",
+   "durasi_detik": 365
+  },
+  {
+   "waktu": "2026-12-17T11:43:58+00:00",
+   "pemicu": "tombol Perbarui Data (pengelola)",
+   "hasil": "berhasil_terbit",
+   "label": "berhasil, rilis/revisi baru diterbitkan",
+   "ringkas": "belum ada sidik terbitan (jalan pertama); 114748 observasi baru; 0 revisi; 0 peringatan validasi; cache 82 tarikan baru",
+   "durasi_detik": 51
+  }
+ ],
+ "kegagalan_terbuka": [],
+ "gagal_beruntun": 0,
+ "jadwal_cron": "17 */3 * * *",
+ "batas_terlambat_jam": 4.5,
+ "waktu_pemeriksaan_terakhir": "2026-12-17T11:43:58+00:00",
+ "hasil_pemeriksaan_terakhir": "berhasil_terbit",
+ "label_hasil": "berhasil, rilis/revisi baru diterbitkan",
+ "gagal_sejak": null,
+ "pesan_kegagalan": null,
+ "diagnosis_kunci": {
+  "ada": true,
+  "panjang": 31,
+  "format_kunci_rahasia": true,
+  "baris_di_secret": 1
+ },
+ "temuan_validasi_terakhir": [],
+ "sidik_data": "651640a6fbd029d8",
+ "sidik_makro": "fc8556ad4dc37722",
+ "waktu_pembaruan_berhasil": "2026-12-17T11:43:58+00:00",
+ "pemicu_terbit": "tombol Perbarui Data (pengelola)",
+ "periode_data_terbaru": {
+  "biz_conf": {
+   "nama": "Kepercayaan bisnis",
+   "periode": "Nov 2026",
+   "periode_iso": "2026-11-30",
+   "negara_pada_periode_ini": 11,
+   "negara_total": 19
+  },
+  "ca_gdp": {
+   "nama": "Transaksi berjalan (% PDB)",
+   "periode": "2026",
+   "periode_iso": "2026-09-30",
+   "negara_pada_periode_ini": 1,
+   "negara_total": 20
+  },
+  "cons_conf": {
+   "nama": "Kepercayaan konsumen",
+   "periode": "Nov 2026",
+   "periode_iso": "2026-11-30",
+   "negara_pada_periode_ini": 14,
+   "negara_total": 19
+  },
+  "core_yoy": {
+   "nama": "Inflasi inti (yoy)",
+   "periode": "Nov 2026",
+   "periode_iso": "2026-11-30",
+   "negara_pada_periode_ini": 12,
+   "negara_total": 18
+  },
+  "cpi_mtm": {
+   "nama": "Inflasi umum (mtm)",
+   "periode": "Nov 2026",
+   "periode_iso": "2026-11-30",
+   "negara_pada_periode_ini": 16,
+   "negara_total": 20
+  },
+  "cpi_yoy": {
+   "nama": "Inflasi umum (yoy)",
+   "periode": "Nov 2026",
+   "periode_iso": "2026-11-30",
+   "negara_pada_periode_ini": 16,
+   "negara_total": 20
+  },
+  "debt_gdp": {
+   "nama": "Utang pemerintah (% PDB)",
+   "periode": "2025",
+   "periode_iso": "2025-12-31",
+   "negara_pada_periode_ini": 20,
+   "negara_total": 20
+  },
+  "exp_yoy": {
+   "nama": "Ekspor (nilai, yoy)*",
+   "periode": "Nov 2026",
+   "periode_iso": "2026-11-30",
+   "negara_pada_periode_ini": 8,
+   "negara_total": 20
+  },
+  "gdp_qoq": {
+   "nama": "PDB riil (qoq)",
+   "periode": "TW3 2026",
+   "periode_iso": "2026-09-30",
+   "negara_pada_periode_ini": 19,
+   "negara_total": 19
+  },
+  "gdp_yoy": {
+   "nama": "PDB riil (yoy)",
+   "periode": "TW3 2026",
+   "periode_iso": "2026-09-30",
+   "negara_pada_periode_ini": 20,
+   "negara_total": 20
+  },
+  "ip_yoy": {
+   "nama": "Produksi industri (yoy)",
+   "periode": "Nov 2026",
+   "periode_iso": "2026-11-30",
+   "negara_pada_periode_ini": 3,
+   "negara_total": 20
+  },
+  "pmi_mfg": {
+   "nama": "PMI manufaktur",
+   "periode": "Nov 2026",
+   "periode_iso": "2026-11-30",
+   "negara_pada_periode_ini": 2,
+   "negara_total": 2
+  },
+  "policy": {
+   "nama": "Suku bunga kebijakan",
+   "periode": "17 Des 2026",
+   "periode_iso": "2026-12-17",
+   "negara_pada_periode_ini": 2,
+   "negara_total": 20
+  },
+  "ppi_yoy": {
+   "nama": "Harga produsen (yoy)",
+   "periode": "Nov 2026",
+   "periode_iso": "2026-11-30",
+   "negara_pada_periode_ini": 11,
+   "negara_total": 19
+  },
+  "rs_yoy": {
+   "nama": "Penjualan ritel (yoy)",
+   "periode": "Nov 2026",
+   "periode_iso": "2026-11-30",
+   "negara_pada_periode_ini": 3,
+   "negara_total": 17
+  },
+  "unemp": {
+   "nama": "Tingkat pengangguran",
+   "periode": "Nov 2026",
+   "periode_iso": "2026-11-30",
+   "negara_pada_periode_ini": 6,
+   "negara_total": 20
+  },
+  "_pasar": {
+   "nama": "Harga pasar",
+   "periode": "2026-12-17T11:44:34.080000+00:00"
+  }
+ },
+ "rilis_terlambat": [
+  {
+   "negara_id": "SAU",
+   "indikator_id": "cons_conf",
+   "periode_terakhir": "2026-06",
+   "lewat_hari": 94
+  },
+  {
+   "negara_id": "BRA",
+   "indikator_id": "core_yoy",
+   "periode_terakhir": "2026-08",
+   "lewat_hari": 33
+  },
+  {
+   "negara_id": "IDN",
+   "indikator_id": "ip_yoy",
+   "periode_terakhir": "2026-06",
+   "lewat_hari": 3
+  },
+  {
+   "negara_id": "MYS",
+   "indikator_id": "cons_conf",
+   "periode_terakhir": "2026-06",
+   "lewat_hari": 3
+  },
+  {
+   "negara_id": "SAU",
+   "indikator_id": "unemp",
+   "periode_terakhir": "2026-06",
+   "lewat_hari": 3
+  },
+  {
+   "negara_id": "CAN",
+   "indikator_id": "ip_yoy",
+   "periode_terakhir": "2026-09",
+   "lewat_hari": 2
+  },
+  {
+   "negara_id": "CAN",
+   "indikator_id": "rs_yoy",
+   "periode_terakhir": "2026-09",
+   "lewat_hari": 2
+  },
+  {
+   "negara_id": "CHN",
+   "indikator_id": "cons_conf",
+   "periode_terakhir": "2026-09",
+   "lewat_hari": 2
+  },
+  {
+   "negara_id": "IND",
+   "indikator_id": "rs_yoy",
+   "periode_terakhir": "2026-09",
+   "lewat_hari": 2
+  },
+  {
+   "negara_id": "MEX",
+   "indikator_id": "rs_yoy",
+   "periode_terakhir": "2026-09",
+   "lewat_hari": 2
+  },
+  {
+   "negara_id": "SAU",
+   "indikator_id": "exp_yoy",
+   "periode_terakhir": "2026-09",
+   "lewat_hari": 2
+  },
+  {
+   "negara_id": "THA",
+   "indikator_id": "rs_yoy",
+   "periode_terakhir": "2026-09",
+   "lewat_hari": 2
+  }
+ ],
+ "seri_berubah": [],
+ "revisi_terdeteksi": 0,
+ "observasi_baru": 114748,
+ "peringatan_sumber": [],
+ "waktu_data_makro_berubah": "2026-12-17T11:43:58+00:00"
+}
