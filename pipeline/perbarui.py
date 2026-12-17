@@ -248,7 +248,7 @@ def pita_status(repo: str | None) -> str:
   [['gdp_yoy','PDB'],['cpi_yoy','Inflasi'],['policy','Suku bunga']].forEach(function(x){if(p[x[0]])a.push(x[1]+' '+p[x[0]].periode)});
   if(p._pasar&&p._pasar.periode)a.push('Pasar '+wib(p._pasar.periode));
   document.getElementById('sb-per').textContent=a.join(' · ')||'—';
-  var t=document.getElementById('sb-telat'),jam=(Date.now()-new Date(st.waktu_pemeriksaan_terakhir))/3600e3;
+  var t=document.getElementById('sb-telat');t.className='';t.textContent='';var jam=(Date.now()-new Date(st.waktu_pemeriksaan_terakhir))/3600e3;
   if(st.hasil_pemeriksaan_terakhir&&st.hasil_pemeriksaan_terakhir.indexOf('gagal')===0){
    t.className='merah';t.textContent='Pembaruan gagal sejak '+wib(st.gagal_sejak||st.waktu_pemeriksaan_terakhir)+
    ' — halaman menampilkan hasil valid terakhir ('+wib(st.waktu_pembaruan_berhasil)+'). Penyebab: '+(st.pesan_kegagalan||'lihat halaman status').replace(/\.+$/,'')+'.';}
@@ -402,7 +402,9 @@ def jalankan(demo=False, paksa_sapuan=False, pemicu=None) -> dict:
         tmp = Path(tempfile.mkdtemp(prefix="site_"))
         st_baru = dict(st)
         st_baru.update({"waktu_pemeriksaan_terakhir": iso(mulai), "waktu_pembaruan_berhasil": iso(mulai),
-                        "periode_data_terbaru": periode_terbaru(D["obs"], pasar_per)})
+                        "periode_data_terbaru": periode_terbaru(D["obs"], pasar_per),
+                        "hasil_pemeriksaan_terakhir": "berhasil_terbit", "label_hasil": "berhasil, diterbitkan",
+                        "gagal_beruntun": 0, "gagal_sejak": None, "pesan_kegagalan": None})
         for nama, fn in [("index.html", lambda: bangun_dailybrief(D)), ("infografis.html", lambda: bangun_infografis(D)),
                          ("dashboard.html", lambda: bangun(D, plotly_cdn=True))]:
             (tmp / nama).write_text(sisipkan_pita(fn(), st_baru, repo), encoding="utf-8")
