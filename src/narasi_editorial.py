@@ -33,16 +33,16 @@ def susun(kode: str, t: dict) -> dict:
         campur = it.get("Campuran", 0)
         total = kuat + lemah + campur
         if kuat and lemah:
-            global_judul = "Momentum ekonomi pembanding masih beragam"
+            global_judul = "Divergensi siklus ekonomi masih berlangsung"
             global_pesan = "Penguatan aktivitas belum merata antarnegara."
         elif kuat and not lemah:
-            global_judul = "Penguatan aktivitas meluas di ekonomi pembanding"
+            global_judul = "Penguatan aktivitas meluas lintas negara"
             global_pesan = "Sinyal siklus cenderung menguat pada negara yang terpantau."
         elif lemah:
-            global_judul = "Momentum ekonomi pembanding masih tertahan"
-            global_pesan = "Pelemahan aktivitas masih terlihat pada ekonomi pembanding."
+            global_judul = "Momentum aktivitas lintas negara masih tertahan"
+            global_pesan = "Pelemahan aktivitas masih terlihat pada negara dan kawasan yang dipantau."
         else:
-            global_judul = "Arah siklus ekonomi pembanding belum cukup jelas"
+            global_judul = "Arah siklus ekonomi belum cukup jelas"
             global_pesan = "Cakupan data belum menunjukkan penguatan siklus yang tegas."
         if total:
             global_pesan += f" Sebanyak {kuat} dari {total} negara menguat dan {lemah} melemah menurut ringkasan indikator terakhir."
@@ -57,7 +57,8 @@ def susun(kode: str, t: dict) -> dict:
                 inti = "Pertumbuhan Indonesia tertahan"
             else:
                 inti = f"Pertumbuhan Indonesia {arah}"
-            judul = inti + "; " + global_judul[0].lower() + global_judul[1:]
+            judul = (inti + " di tengah divergensi siklus ekonomi" if kuat and lemah
+                     else inti + "; " + global_judul[0].lower() + global_judul[1:])
             deck = pdb.get("teks", "")
         usaha, produksi, kerja = (_node(t, x) for x in ("Keyakinan bisnis", "Produksi industri", "Pengangguran"))
         a, b = usaha.get("delta"), produksi.get("delta")
@@ -88,7 +89,7 @@ def susun(kode: str, t: dict) -> dict:
         keb = t.get("kebijakan", {})
         aktif = sum(v > 0 for v in keb.values())
         if aktif > 1:
-            judul += "; arah suku bunga pembanding beragam"
+            judul += "; arah suku bunga lintas negara beragam"
         deck = _bukti(umum) + " " + _bukti(bi)
         di = inti.get("delta")
         if delta is not None and di is not None and delta < 0 and di < 0 and umum.get("raw", -1) > 0:
@@ -112,15 +113,15 @@ def susun(kode: str, t: dict) -> dict:
         # bulan, bukan rekaman seluruh keputusan rapat bank sentral.
         if keb:
             terbanyak = max(keb, key=keb.get)
-            pesan = {"Menaikkan": "Kenaikan suku bunga masih dominan pada ekonomi pembanding.",
-                     "Memangkas": "Pemangkasan suku bunga lebih banyak terlihat pada ekonomi pembanding.",
-                     "Menahan": "Banyak ekonomi pembanding tidak mencatat perubahan suku bunga dalam jendela pengamatan."}[terbanyak]
+            pesan = {"Menaikkan": "Kenaikan suku bunga masih dominan pada negara dan kawasan yang dipantau.",
+                     "Memangkas": "Pemangkasan suku bunga lebih banyak terlihat pada negara dan kawasan yang dipantau.",
+                     "Menahan": "Banyak negara dan kawasan yang dipantau tidak mencatat perubahan suku bunga dalam jendela pengamatan."}[terbanyak]
             if sum(v == keb[terbanyak] for v in keb.values()) > 1:
-                pesan = "Arah penyesuaian suku bunga pembanding belum didominasi satu kelompok."
+                pesan = "Arah penyesuaian suku bunga lintas negara belum didominasi satu kelompok."
             ketiga = (pesan + " Penyesuaian terakhir dalam enam bulan: "
                       + ", ".join(f"{v} {l.lower()}" for l, v in keb.items()) + ".")
         else:
-            ketiga = "Cakupan data belum cukup untuk menilai arah suku bunga ekonomi pembanding."
+            ketiga = "Cakupan data belum cukup untuk menilai arah suku bunga negara dan kawasan yang dipantau."
         return {"headline": judul, "deck": deck, "tiga": [pertama, kedua, ketiga]}
 
     sbn, ust, rupiah = (_node(t, x) for x in ("SBN 10Y", "US Treasury 10Y", "Rupiah (USD/IDR)"))
@@ -134,11 +135,11 @@ def susun(kode: str, t: dict) -> dict:
     if ds is not None and du is not None and ds * du < 0:
         pertama = "Arah yield SBN berbeda dari US Treasury."
     else:
-        pertama = "Pergerakan obligasi pemerintah pembanding memberi konteks bagi pembiayaan domestik."
+        pertama = "Pergerakan obligasi pemerintah lintas negara memberi konteks bagi pembiayaan domestik."
     it = _hitung(t)
     total = sum(it.values())
     if total:
-        pertama += f" Yield naik di {it.get('Yield naik', 0)} dari {total} ekonomi pembanding dalam sebulan."
+        pertama += f" Yield naik di {it.get('Yield naik', 0)} dari {total} negara dan kawasan yang dipantau dalam sebulan."
     pertama += " " + _bukti(ust)
     if dk is None:
         kedua = "Pergerakan rupiah belum cukup terpantau."
