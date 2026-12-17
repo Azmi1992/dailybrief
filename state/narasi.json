@@ -1,10 +1,10 @@
 {
  "siklus": {
-  "sidik": "b140a5305fdee851",
+  "sidik": "150ab04d673531c7",
   "model": "gpt-4.1-mini",
   "narasi": {
-   "headline": "Pertumbuhan Indonesia menguat; momentum ekonomi pembanding masih beragam",
-   "deck": "PDB Indonesia tumbuh 5,47% yoy pada TW3 2026, di atas median ekonomi pembanding 2,9% pada periode yang sama.",
+   "headline": "Pertumbuhan Indonesia menguat di tengah divergensi siklus ekonomi",
+   "deck": "PDB Indonesia tumbuh 5,47% yoy pada TW3 2026, di atas median negara dan kawasan yang dipantau 2,9% pada periode yang sama.",
    "tiga": [
     "Penguatan aktivitas belum merata antarnegara. Sebanyak 7 dari 17 negara menguat dan 6 melemah menurut ringkasan indikator terakhir.",
     "Produksi dan keyakinan usaha memberikan sinyal berbeda. Produksi industri (yoy) Indonesia 1,7% pada TW2 2026, naik 7,3 pp dari periode sebelumnya. Kepercayaan bisnis Indonesia 11,5 pada TW3 2026, turun 1,5 poin dari periode sebelumnya.",
@@ -13,28 +13,28 @@
   }
  },
  "keuangan": {
-  "sidik": "bd96ed49c8bf08dc",
+  "sidik": "098070dd5dacf230",
   "model": "gpt-4.1-mini",
   "narasi": {
    "headline": "Kenaikan yield SBN menambah tekanan pada biaya penerbitan utang baru",
    "deck": "SBN 10Y 8,13%, naik 53 bps dalam sebulan.",
    "tiga": [
-    "Arah yield SBN berbeda dari US Treasury. Yield naik di 1 dari 17 ekonomi pembanding dalam sebulan. US Treasury 10Y 4,95%, turun 13 bps dalam sebulan.",
+    "Arah yield SBN berbeda dari US Treasury. Yield naik di 1 dari 17 negara dan kawasan yang dipantau dalam sebulan. US Treasury 10Y 4,95%, turun 13 bps dalam sebulan.",
     "Pelemahan rupiah menambah eksposur biaya bagi pelaku dengan kewajiban valuta asing. USD/IDR 18.452; rupiah melemah 1,16% terhadap USD dalam sebulan.",
     "Pergerakan komoditas memberi eksposur berbeda pada pendapatan ekspor dan biaya input. CPO (Ekspor utama RI) naik 5,27% hari ini; dampaknya bergantung pada posisi ekspor dan kebutuhan impor."
    ]
   }
  },
  "inflasi": {
-  "sidik": "b1f8f11a1e6cf9fd",
+  "sidik": "b94123a199f51864",
   "model": "gpt-4.1-mini",
   "narasi": {
-   "headline": "Tekanan inflasi Indonesia mereda; arah suku bunga pembanding beragam",
+   "headline": "Tekanan inflasi Indonesia mereda; arah suku bunga lintas negara beragam",
    "deck": "Inflasi umum (yoy) Indonesia 3,01% pada Nov 2026, turun 0,22 pp dari periode sebelumnya. Suku bunga kebijakan Indonesia 6,25% pada 16 Des 2026, naik 0,25 pp dari periode sebelumnya.",
    "tiga": [
     "Disinflasi domestik disertai penurunan inflasi inti. Inflasi inti (yoy) Indonesia 2,41% pada Nov 2026, turun 0,15 pp dari periode sebelumnya.",
     "Tekanan harga di tingkat produsen meningkat. Harga produsen (yoy) Indonesia 7,15% pada Nov 2026, naik 0,15 pp dari periode sebelumnya.",
-    "Kenaikan suku bunga masih dominan pada ekonomi pembanding. Penyesuaian terakhir dalam enam bulan: 2 memangkas, 4 menahan, 11 menaikkan."
+    "Kenaikan suku bunga masih dominan pada negara dan kawasan yang dipantau. Penyesuaian terakhir dalam enam bulan: 2 memangkas, 4 menahan, 11 menaikkan."
    ]
   }
  }
