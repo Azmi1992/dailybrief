@@ -1,0 +1,69 @@
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src import narasi_ai as N
+from src.sumber import muat_demo
+
+
+class Resp:
+    def __init__(self, kode, data):
+        self.status_code, self._d = kode, data
+        self.text = json.dumps(data)
+
+    def json(self):
+        return self._d
+
+
+def _palsu(monkeypatch, pembuat):
+    monkeypatch.setattr(N.requests, "get", lambda *a, **k: Resp(200, {"data": [{"id": "gpt-4o-mini"}]}))
+    terkirim = []
+
+    def post(url, headers=None, json=None, timeout=None):
+        terkirim.append(json)
+        fakta = json["messages"][1]["content"]
+        return Resp(200, {"choices": [{"message": {"content": __import__("json").dumps(pembuat(fakta))}}]})
+    monkeypatch.setattr(N.requests, "post", post)
+    return terkirim
+
+
+def test_periksa_angka_asing_ditolak():
+    f = "- PDB Indonesia 5,47% yoy; median 2,9%"
+    ok = {"headline": "PDB Indonesia tumbuh 5,47% di atas median 2,9%", "deck": "x", "tiga": ["a", "b", "c"]}
+    assert N.periksa(ok, f) == []
+    buruk = dict(ok, headline="PDB Indonesia tumbuh 5,6% tahun depan")
+    assert any("angka" in m for m in N.periksa(buruk, f))
+    assert any("terlarang" in m for m in N.periksa(dict(ok, deck="pangsa industri"), f))
+
+
+def test_narasi_ai_masuk_halaman_dan_tersimpan(monkeypatch, tmp_path):
+    def buat(fakta):
+        a = sorted(N.angka_di(fakta))[0]
+        return {"headline": f"Ringkasan uji {a}", "deck": "Deck uji tanpa angka baru.", "tiga": ["satu", "dua", "tiga"]}
+    kirim = _palsu(monkeypatch, buat)
+    from src.dailybrief import bangun_dailybrief
+    p = N.PenulisNarasi("sk-uji", tmp_path / "narasi.json")
+    h = bangun_dailybrief(muat_demo(), penulis=p)
+    assert "Ringkasan uji" in h and "Narasi disusun AI" in h and "sk-uji" not in h
+    assert len(kirim) == 3 and "pangsa" in kirim[0]["messages"][0]["content"]
+    p.simpan()
+    # panggilan kedua: fakta sama -> tanpa API
+    p2 = N.PenulisNarasi("sk-uji", tmp_path / "narasi.json")
+    bangun_dailybrief(muat_demo(), penulis=p2)
+    assert len(kirim) == 3 and all(x["hasil"] == "ai" for x in p2.log)
+
+
+def test_cadangan_bila_angka_karangan(monkeypatch, tmp_path):
+    _palsu(monkeypatch, lambda f: {"headline": "Pertumbuhan 987,65% luar biasa", "deck": "d", "tiga": ["a", "b", "c"]})
+    from src.dailybrief import bangun_dailybrief
+    p = N.PenulisNarasi("sk-uji", tmp_path / "n.json")
+    h = bangun_dailybrief(muat_demo(), penulis=p)
+    assert "987,65" not in h and all(x["hasil"] == "otomatis" for x in p.log)
+
+
+def test_tanpa_kunci_otomatis(tmp_path):
+    from src.dailybrief import bangun_dailybrief
+    p = N.PenulisNarasi(None, tmp_path / "n.json")
+    h = bangun_dailybrief(muat_demo(), penulis=p)
+    assert "Narasi disusun AI" not in h and "belum dipasang" in p.log[0]["keterangan"]

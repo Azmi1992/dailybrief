@@ -1,0 +1,14 @@
+# Narasi AI untuk DAILYBRIEF (judul, deck, dan "3 Hal yang Perlu Dibaca").
+# Kunci API dibaca dari GitHub Secret OPENAI_API_KEY (tidak pernah ditulis di berkas).
+aktif: true
+penyedia: openai
+# Model dicoba berurutan; bila tidak tersedia di akun, program memilih model "mini" yang tersedia.
+model: ["gpt-5-mini", "gpt-4.1-mini", "gpt-4o-mini"]
+batas_waktu_detik: 90
+percobaan: 2
+# Narasi hanya ditulis ulang bila fakta tab berubah (hemat biaya); selain itu memakai narasi tersimpan.
+pedoman_gaya: config/gaya_narasi.md
+panjang:
+  headline_kata: 18
+  deck_kata: 45
+  butir_kata: 40

@@ -415,10 +415,10 @@ def _blok_tab(kode: str, t: dict, aktif: bool) -> str:
 </div>"""
 
 
-def bangun_dailybrief(D: dict, kelompok=None, cohort=True) -> str:
+def bangun_dailybrief(D: dict, kelompok=None, cohort=True, penulis=None) -> str:
     """Tampilan baku: Signal Edition (bento gelap). Versi kertas lama: bangun_dailybrief_klasik."""
     from .signalbrief import bangun_signal
-    return bangun_signal(D, kelompok, cohort)
+    return bangun_signal(D, kelompok, cohort, penulis)
 
 
 def bangun_dailybrief_klasik(D: dict, kelompok=None, cohort=True) -> str:

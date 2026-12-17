@@ -315,7 +315,9 @@ def bangun_ulang_dari_terbit(repo: str | None, st: dict) -> bool:
     from src.infografis import bangun_infografis
     from src.laporan_html import bangun
     SITE.mkdir(exist_ok=True)
-    for nama, fn in [("index.html", lambda: bangun_dailybrief(D)), ("infografis.html", lambda: bangun_infografis(D)),
+    from src.narasi_ai import PenulisNarasi
+    penulis = PenulisNarasi(None, AKAR / "state" / "narasi.json")  # hanya narasi tersimpan
+    for nama, fn in [("index.html", lambda: bangun_dailybrief(D, penulis=penulis)), ("infografis.html", lambda: bangun_infografis(D)),
                      ("dashboard.html", lambda: bangun(D, plotly_cdn=True))]:
         (SITE / nama).write_text(sisipkan_pita(fn(), st, repo), encoding="utf-8")
     return True
@@ -405,7 +407,9 @@ def jalankan(demo=False, paksa_sapuan=False, pemicu=None) -> dict:
                         "periode_data_terbaru": periode_terbaru(D["obs"], pasar_per),
                         "hasil_pemeriksaan_terakhir": "berhasil_terbit", "label_hasil": "berhasil, diterbitkan",
                         "gagal_beruntun": 0, "gagal_sejak": None, "pesan_kegagalan": None})
-        for nama, fn in [("index.html", lambda: bangun_dailybrief(D)), ("infografis.html", lambda: bangun_infografis(D)),
+        from src.narasi_ai import PenulisNarasi
+        penulis = PenulisNarasi(os.environ.get("OPENAI_API_KEY"), AKAR / "state" / "narasi.json")
+        for nama, fn in [("index.html", lambda: bangun_dailybrief(D, penulis=penulis)), ("infografis.html", lambda: bangun_infografis(D)),
                          ("dashboard.html", lambda: bangun(D, plotly_cdn=True))]:
             (tmp / nama).write_text(sisipkan_pita(fn(), st_baru, repo), encoding="utf-8")
     except Exception as e:  # noqa: BLE001
@@ -417,6 +421,8 @@ def jalankan(demo=False, paksa_sapuan=False, pemicu=None) -> dict:
         shutil.copy2(f, SITE / f.name)
     shutil.rmtree(tmp, ignore_errors=True)
     simpan_terbit(D, sidik_katalog(D.get("katalog")))
+    penulis.simpan()
+    st["narasi"] = penulis.log
     if len(revisi):
         (AKAR / "data" / "revisi").mkdir(parents=True, exist_ok=True)
         revisi.assign(terdeteksi=iso(mulai)).to_csv(AKAR / "data" / "revisi" / f"revisi_{mulai:%Y%m%dT%H%M}.csv", index=False)

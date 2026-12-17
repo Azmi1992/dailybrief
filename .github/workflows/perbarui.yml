@@ -53,6 +53,7 @@ jobs:
         id: jalan
         env:
           TE_API_KEY: ${{ secrets.TE_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           SAPUAN_PENUH: ${{ inputs.sapuan_penuh }}
         run: python pipeline/perbarui.py
 

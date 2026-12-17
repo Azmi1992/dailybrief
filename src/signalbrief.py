@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from datetime import datetime
 
 import numpy as np
@@ -306,8 +307,12 @@ def kartu_pulse(tag: str, nilai: str, ubah: str, warna_ubah: str, titik, ket: st
             f"<div class='pl-n'><b>{nilai}</b><span style='color:{warna_ubah}'>{ubah}</span></div>{spark(titik, warna)}</div>")
 
 
+_NODE_TERAKHIR: list[dict] = []
+
+
 def alur(node: list[dict], landasan: str, catatan: str) -> str:
     node = [n for n in node if n]
+    _NODE_TERAKHIR[:] = node
     if len(node) < 2:
         return "<div class='na'>Data tidak tersedia.</div>"
     out = ["<div class='fl'>"]
@@ -399,7 +404,7 @@ def _blok(kode: str, t: dict, aktif: bool) -> str:
     <div class="hero-txt">
      <div class="badges"><span class="badge">{e(t['kicker'])}</span><span class="per">{e(t['hero_periode'])}</span></div>
      <h2>{t['headline']}</h2>
-     <p class="deck">{e(t['sub'])}</p>
+     <p class="deck">{e(t.get('deck') or t['sub'])}</p>{"<p class='ai'>" + e(t['label_ai']) + "</p>" if t.get('label_ai') else ""}
     </div>
     <div class="metric"><p class="m-l">{e(t['m_label'])}</p><p class="m-v" style="color:{t['m_warna']}">{t['m_nilai']}</p>
      <p class="m-d">{t['m_delta']}</p></div>
@@ -436,7 +441,13 @@ def _blok(kode: str, t: dict, aktif: bool) -> str:
 </div>"""
 
 
-def bangun_signal(D: dict, kelompok=None, cohort=True) -> str:
+def _sorot(teks: str) -> str:
+    """Sorot angka pertama di judul (gaya hero)."""
+    teks = e(teks)
+    return re.sub(r"(\d[\d.,]*\s?(?:%|bps|pp)?(?:\s?yoy)?)", r"<span class='hl'>\1</span>", teks, count=1)
+
+
+def bangun_signal(D: dict, kelompok=None, cohort=True, penulis=None) -> str:
     k = Konteks(D, kelompok, cohort, 0)
     cfg = kfg_infografis()
     pas = Pasar(D.get("pasar"))
@@ -482,6 +493,7 @@ def bangun_signal(D: dict, kelompok=None, cohort=True) -> str:
                         "(Burns & Mitchell 1946; Stock & Watson 1999).",
                         "Urutan menggambarkan jalur yang lazim; panah tidak mengukur kausalitas pada data ini."))
     it = {l: int(v) for l, v, _ in t1["donut"]["items"]}
+    t1["alur_node"] = list(_NODE_TERAKHIR)
     t1["tiga"] = [t1["one"]["makna"] if t1.get("one") else None,
                   (f"Ringkasan momentum lintas kelompok data: {it.get('Menguat', 0)} negara menguat, {it.get('Campuran', 0)} campuran, "
                    f"{it.get('Melemah', 0)} melemah — bobot sama, bukan probabilitas resesi."), t1["sub"]]
@@ -528,6 +540,7 @@ def bangun_signal(D: dict, kelompok=None, cohort=True) -> str:
                         "penerusan biaya produsen ke harga konsumen (Clark 1995) dan respons suku bunga kebijakan "
                         "terhadap inflasi (aturan Taylor, Taylor 1993).",
                         "Urutan menggambarkan jalur yang lazim; panah tidak mengukur kausalitas pada data ini."))
+    t2["alur_node"] = list(_NODE_TERAKHIR)
     t2["donut_netral"] = True
     t2["tiga"] = [(f"Inflasi IHK Indonesia {angka(c_idn[-1][1], 2)}% yoy; " + t2["one"]["makna"][0].lower() + t2["one"]["makna"][1:])
                   if t2.get("one") and c_idn else None,
@@ -584,6 +597,7 @@ def bangun_signal(D: dict, kelompok=None, cohort=True) -> str:
                         "siklus keuangan global — imbal hasil dan dolar AS memengaruhi arus modal, kurs, dan yield "
                         "negara berkembang (Rey 2013; paritas suku bunga).",
                         "Urutan menggambarkan jalur yang lazim; panah tidak mengukur kausalitas pada data ini."))
+    t3["alur_node"] = list(_NODE_TERAKHIR)
     kom_top = sorted([m for m in t3["mv_data"] if pd.notna(m["nilai"])], key=lambda m: abs(m["nilai"]), reverse=True)
     t3["tiga"] = [t3["one"]["makna"] if t3.get("one") else None, t3["sub"],
                   (f"Pergerakan komoditas terbesar hari ini: {kom_top[0]['label']} {angka(kom_top[0]['nilai'], 2, True)}%."
@@ -604,6 +618,19 @@ def bangun_signal(D: dict, kelompok=None, cohort=True) -> str:
                                        AMBER if jenis == "kom" else CYAN))
 
     tabs = [("siklus", "Siklus Ekonomi", t1), ("inflasi", "Inflasi & Kebijakan", t2), ("keuangan", "Keuangan & Risiko", t3)]
+    # ---------------- narasi AI (opsional; angka diverifikasi, cadangan = kalimat otomatis)
+    if penulis is not None:
+        from .narasi_ai import fakta_tab
+        for kode, _, t in tabs:
+            try:
+                nar, ket = penulis.tulis(kode, fakta_tab(t))
+            except Exception as ex:  # noqa: BLE001
+                nar, ket = None, f"gagal: {type(ex).__name__}"
+            penulis.log.append({"tab": kode, "hasil": "ai" if nar else "otomatis", "keterangan": ket})
+            if nar:
+                t["headline"], t["deck"], t["tiga"] = _sorot(nar["headline"]), nar["deck"], nar["tiga"]
+                t["label_ai"] = ("Narasi disusun AI (" + ket.split("(")[-1].rstrip(")") + ") dari data di halaman ini; "
+                                 "angka diverifikasi otomatis.")
     tombol = "".join(f"<button class='tb{' on' if i == 0 else ''}' data-t='{c}'>{e(n)}</button>" for i, (c, n, _) in enumerate(tabs))
     isi = "".join(_blok(c, t, i == 0) for i, (c, _, t) in enumerate(tabs))
 
@@ -674,6 +701,7 @@ main{{max-width:1440px;margin:0 auto;padding:22px 28px}} section{{margin-bottom:
 .badge{{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:3px 9px;border-radius:4px;background:rgba(56,189,248,.14);color:{CYAN};border:1px solid rgba(56,189,248,.3)}}
 .per{{font-size:11px;color:{REDUP}}}
 h2{{font-size:30px;line-height:1.2;margin:0;font-weight:700;letter-spacing:-.01em}} .hl{{color:{CYAN};font-style:italic}}
+.ai{{font:10.5px 'JetBrains Mono',monospace;color:{REDUP2};margin:8px 0 0}} .ai::before{{content:'✦ ';color:{VIOLET}}}
 .deck{{font-size:13.5px;color:{REDUP};line-height:1.55;margin:10px 0 0}}
 .metric{{flex-shrink:0;background:rgba(9,12,18,.6);border:1px solid {GARIS};border-radius:12px;padding:12px 16px;min-width:170px;text-align:right;align-self:flex-start}}
 .m-l{{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:{REDUP};margin:0}} .m-v{{font-size:44px;font-weight:700;margin:4px 0 0;line-height:1;font-variant-numeric:tabular-nums}}
