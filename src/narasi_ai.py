@@ -25,7 +25,7 @@ from . import konfigurasi as K
 API = "https://api.openai.com/v1"
 POLA_ANGKA = re.compile(r"\d[\d.]*(?:,\d+)?")
 TERLARANG = re.compile(r"\b(pangsa|porsi|proporsi|andil|proyeksi|diproyeksikan|diperkirakan akan|akan mencapai|rata-rata dunia)\b", re.I)
-VERSI_NARASI = "azmi-asesmen-20261217-1"
+VERSI_NARASI = "azmi-asesmen-20261217-2"
 
 
 def kfg() -> dict:
@@ -80,6 +80,23 @@ def periksa(hasil: dict, fakta: str) -> list[str]:
         masalah.append(f"angka tidak ada di fakta: {', '.join(asing[:6])}")
     if TERLARANG.search(semua):
         masalah.append(f"kata terlarang: {TERLARANG.search(semua).group(0)}")
+    # Asesmen inti sudah diturunkan dari data. Model boleh merapikan bukti,
+    # tetapi tidak boleh mengganti diagnosis dengan peringkat atau dugaan baru.
+    for baris in fakta.splitlines():
+        if baris.startswith("ACUAN_EDITORIAL_JSON="):
+            acuan = json.loads(baris.split("=", 1)[1])
+            if h != acuan["headline"]:
+                masalah.append("pertahankan headline asesmen acuan")
+            for i, (baru, dasar) in enumerate(zip(t, acuan["tiga"])):
+                inti = re.split(r"(?<=[.!?])\s+", dasar, maxsplit=1)[0]
+                if not baru.startswith(inti):
+                    masalah.append(f"pertahankan kalimat inti asesmen {i + 1}")
+            if re.search(r"poin persentase|poin persen", semua, re.I):
+                masalah.append("singkat poin persentase menjadi pp")
+            for pola in (r"risiko fiskal", r"ketidakpastian", r"belum berubah signifikan",
+                         r"arus modal keluar", r"risk.off", r"volatilitas"):
+                if re.search(pola, semua, re.I) and not re.search(pola, fakta, re.I):
+                    masalah.append("konsep atau penilaian tambahan tidak didukung fakta")
     return masalah
 
 
@@ -154,6 +171,9 @@ class PenulisNarasi:
             "Jangan menulis tahun atau angka lain. Jangan menyebut nilai yoy sebagai momentum.\n"
             "- Jika bukti tidak cukup untuk mekanisme, persempit asesmen. Jangan menambah sebab dari dugaan.\n"
             "- Pertahankan JSON tiga string; jangan gunakan objek atau judul terpisah di dalam array tiga.")
+        sistem += ("\n- Jika ada ACUAN_EDITORIAL_JSON, salin headline dan kalimat pertama setiap butir "
+                   "tepat seperti acuan. Kalimat bukti boleh dipadatkan tanpa menambah diagnosis, risiko, "
+                   "atau hubungan baru. Gunakan pp, bukan poin persentase. Jangan menambah peringkat pada deck.")
         pesan = [{"role": "system", "content": sistem},
                  {"role": "user", "content": f"Tab: {kode}\n\nFAKTA:\n{fakta}"}]
         models = self.model and [self.model] or self._pilih_model()
@@ -219,4 +239,6 @@ def fakta_tab(t: dict) -> str:
         top = sorted([m for m in t["mv_data"] if m.get("nilai") == m.get("nilai")], key=lambda m: abs(m["nilai"]), reverse=True)[:5]
         b.append(f"{t.get('mv_judul', 'Pergerakan')}: " + "; ".join(
             f"{m['label']} {m['nilai']:+.2f}{t.get('mv_satuan', '')}".replace(".", ",") for m in top))
-    return "\n".join(f"- {x}" for x in b if x)
+    acuan = {"headline": _bersih(t.get("headline", "")), "deck": t.get("deck", ""),
+             "tiga": t.get("tiga") or []}
+    return "\n".join(f"- {x}" for x in b if x) + "\nACUAN_EDITORIAL_JSON=" + json.dumps(acuan, ensure_ascii=False)
