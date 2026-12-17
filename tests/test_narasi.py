@@ -39,13 +39,13 @@ def test_periksa_angka_asing_ditolak():
 
 def test_narasi_ai_masuk_halaman_dan_tersimpan(monkeypatch, tmp_path):
     def buat(fakta):
-        a = sorted(N.angka_di(fakta))[0]
-        return {"headline": f"Ringkasan uji {a}", "deck": "Deck uji tanpa angka baru.", "tiga": ["satu", "dua", "tiga"]}
+        acuan = next(b.split("=", 1)[1] for b in fakta.splitlines() if b.startswith("ACUAN_EDITORIAL_JSON="))
+        return json.loads(acuan)
     kirim = _palsu(monkeypatch, buat)
     from src.dailybrief import bangun_dailybrief
     p = N.PenulisNarasi("sk-uji", tmp_path / "narasi.json")
     h = bangun_dailybrief(muat_demo(), penulis=p)
-    assert "Ringkasan uji" in h and "Narasi disusun AI" in h and "sk-uji" not in h
+    assert "Asesmen Utama" in h and "Narasi disusun AI" in h and "sk-uji" not in h
     assert len(kirim) == 3 and "pangsa" in kirim[0]["messages"][0]["content"]
     p.simpan()
     # panggilan kedua: fakta sama -> tanpa API
@@ -112,3 +112,14 @@ def test_pesan_berubah_bersama_arah_data():
     assert "Kenaikan yield" in susun("keuangan", dana)["headline"]
     dana["alur_node"][0]["delta"] = -10
     assert "Penurunan yield" in susun("keuangan", dana)["headline"]
+
+
+def test_inti_asesmen_tidak_boleh_diganti_model():
+    dasar = {"headline": "Tekanan inflasi mereda", "deck": "Inflasi 3,01% yoy.",
+             "tiga": ["Inflasi inti turun. Bukti 2,41% yoy.", "Harga produsen naik.", "Arah suku bunga beragam."]}
+    fakta = "Inflasi 3,01% yoy; inti 2,41% yoy.\nACUAN_EDITORIAL_JSON=" + json.dumps(dasar)
+    assert N.periksa(dasar, fakta) == []
+    salah = dict(dasar, headline="Pertumbuhan sangat tinggi")
+    assert "pertahankan headline asesmen acuan" in N.periksa(salah, fakta)
+    salah = dict(dasar, tiga=["Risiko fiskal meningkat."] + dasar["tiga"][1:])
+    assert any("kalimat inti" in m for m in N.periksa(salah, fakta))
