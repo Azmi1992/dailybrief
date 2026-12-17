@@ -246,7 +246,7 @@ def tab_siklus(k: Konteks, pas: Pasar) -> dict:
             "sub": _kalimat_peringkat(baris, med), "hero": batang_peringkat(baris, med, f"Median {angka(med, 1)}%" if med is not None else ""),
             "sumber_hero": f"Sumber: badan statistik nasional via Trading Economics; periode {', '.join(periode)}",
             "legend": ("Tertinggi", "Indonesia", "Lainnya"), "one": one, "donut": dn,
-            "mv_judul": "Top Movers • Momentum produksi industri",
+            "mv_judul": "Perubahan Terbesar pada Momentum Produksi Industri",
             "mv_sub": "Rata-rata 3 bulan terakhir vs 3 bulan sebelumnya, poin persen (+ = membaik)",
             "movers": movers(mv, 2, " pp"),
             "mini": _kartu_indonesia(k, [("rs_yoy", "area", "Konsumsi"), ("cons_conf", "bar", "Keyakinan konsumen"),
@@ -282,7 +282,7 @@ def tab_inflasi(k: Konteks, pas: Pasar) -> dict:
     tot = sum(hitung.values())
     dom = max(hitung, key=hitung.get) if tot else "–"
     dn = {"judul": "Arah suku bunga kebijakan, 6 bulan terakhir",
-          "sub": f"Distribusi {tot} bank sentral menurut keputusan terakhirnya",
+          "sub": f"Distribusi {tot} bank sentral menurut penyesuaian terakhir teramati dalam enam bulan",
           "items": [("Memangkas", hitung["Memangkas"], TEAL), ("Menahan", hitung["Menahan"], "#94A3B8"),
                     ("Menaikkan", hitung["Menaikkan"], VERM)],
           "tengah": (f"{hitung.get(dom, 0)}/{tot}", dom.lower()),
@@ -300,7 +300,7 @@ def tab_inflasi(k: Konteks, pas: Pasar) -> dict:
             "sumber_hero": f"Sumber: badan statistik nasional via Trading Economics; periode {', '.join(periode)}. "
                            "Definisi IHK berbeda antarnegara; warna bukan penilaian baik/buruk",
             "legend": ("Tertinggi", "Indonesia", "Lainnya"), "one": one, "donut": dn,
-            "mv_judul": "Top Movers • Perubahan inflasi",
+            "mv_judul": "Perubahan Tekanan Inflasi Antarnegara",
             "mv_sub": "Rata-rata 3 bulan terakhir vs 3 bulan sebelumnya (poin persen)",
             "movers": movers(mv, 2, " pp"),
             "mini": _kartu_indonesia(k, [("core_yoy", "area", "Inflasi inti"), ("ppi_yoy", "bar", "Harga produsen"),
@@ -335,7 +335,8 @@ def tab_keuangan(k: Konteks, pas: Pasar, cfg: dict, t_akhir) -> dict:
                "delta": f"{'▲' if bps > 0 else '▼'} {angka(bps, 0, True)} bps hari ini", "warna_delta": "#F87171" if bps > 0 else "#34D399",
                "label": "Yield SBN tenor 10 tahun", "rentang": "Setahun lalu → terakhir", "spark": titik_pasar(sbn, t_akhir),
                "makna": (f"Yield {_naik_turun(sbn['ch_m'])} {angka(abs(100 * sbn['ch_m']), 0)} bps dalam sebulan{selisih}. "
-                         "Yield lebih tinggi berarti biaya utang baru pemerintah lebih mahal."),
+                         "Yield lebih tinggi menjadi acuan kenaikan biaya penerbitan utang baru; "
+                         "bukan kenaikan langsung beban bunga seluruh utang eksisting."),
                "sumber": "Sumber: Trading Economics"}
     b = pas.P[(pas.P["kelompok"] == "biaya_pendanaan") & pas.P["negara_id"].isin(k.NEG)] if not pas.P.empty else pd.DataFrame()
     if len(b):
@@ -368,7 +369,7 @@ def tab_keuangan(k: Konteks, pas: Pasar, cfg: dict, t_akhir) -> dict:
             "judul": "Pembiayaan melonggar atau mengetat — dan dari mana tekanannya?", "sub": sub,
             "hero": batang_peringkat(baris, 0.0, "0%", "%", 2), "sumber_hero": "Sumber: Trading Economics; diolah",
             "legend": ("Terkuat", "Rupiah", "Lainnya"), "one": one, "donut": dn,
-            "mv_judul": "Top Movers • Komoditas relevan RI hari ini",
+            "mv_judul": "Pergerakan Harga Komoditas Utama Indonesia",
             "mv_sub": "Perubahan harga harian (%) — makna berbeda bagi eksportir dan importir, tanpa warna baik/buruk",
             "movers": movers(kom, 2), "mini": "".join(kartu)}
 
@@ -561,7 +562,7 @@ document.querySelectorAll('.tb').forEach(b=>b.addEventListener('click',()=>{
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
 <style>{css}</style></head><body><div class="wrap">
 <header><div><div class="tab-v"></div><h1>DAILYBRIEF<em class="serif"><i>{edisi}</i></em></h1>
-<div class="meta"><b>{hari}, {bln(sekarang, '%d %b %Y')}</b><i>|</i>Pokja Pertumbuhan · DJSEF-BKF<i>|</i>Data pasar per {e(t_pasar_txt)}</div></div>
+<div class="meta"><b>{hari}, {bln(sekarang, '%d %b %Y')}</b><i>|</i>Pokja Pertumbuhan · DJSEF<i>|</i>Data pasar per {e(t_pasar_txt)}</div></div>
 <nav>{tombol}</nav></header>{demo}
 {isi}
 <section class="ticker" aria-label="Indikator harian kunci">{''.join(items)}</section>

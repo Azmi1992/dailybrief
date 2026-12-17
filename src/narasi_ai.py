@@ -24,7 +24,8 @@ from . import konfigurasi as K
 
 API = "https://api.openai.com/v1"
 POLA_ANGKA = re.compile(r"\d[\d.]*(?:,\d+)?")
-TERLARANG = re.compile(r"\b(pangsa|proyeksi|diproyeksikan|diperkirakan akan|akan mencapai|rata-rata dunia|angka dunia)\b", re.I)
+TERLARANG = re.compile(r"\b(pangsa|porsi|proporsi|andil|proyeksi|diproyeksikan|diperkirakan akan|akan mencapai|rata-rata dunia)\b", re.I)
+VERSI_NARASI = "azmi-asesmen-20261217-1"
 
 
 def kfg() -> dict:
@@ -48,7 +49,8 @@ def angka_di(teks: str) -> set[str]:
 
 
 def sidik(fakta: str) -> str:
-    return hashlib.sha256((pedoman() + fakta).encode("utf-8")).hexdigest()[:16]
+    aturan = json.dumps(kfg(), ensure_ascii=False, sort_keys=True)
+    return hashlib.sha256((VERSI_NARASI + pedoman() + aturan + fakta).encode("utf-8")).hexdigest()[:16]
 
 
 def periksa(hasil: dict, fakta: str) -> list[str]:
@@ -63,10 +65,16 @@ def periksa(hasil: dict, fakta: str) -> list[str]:
         masalah.append("'tiga' harus 3 kalimat")
         t = []
     c = kfg().get("panjang", {})
-    if isinstance(h, str) and len(h.split()) > c.get("headline_kata", 18) + 4:
-        masalah.append("headline terlalu panjang")
-    semua = " ".join([h or "", d or ""] + list(t))
-    boleh = angka_di(fakta) | {str(y) for y in range(1990, 2101)} | {"1", "2", "3", "10"}
+    for nama, teks, batas in [("headline", h, c.get("headline_kata", 16)),
+                              ("deck", d, c.get("deck_kata", 42))]:
+        if isinstance(teks, str) and len(teks.split()) > batas:
+            masalah.append(f"{nama} terlalu panjang")
+    if any(len(x.split()) > c.get("butir_kata", 48) for x in t):
+        masalah.append("butir asesmen terlalu panjang")
+    semua = " ".join([x for x in [h, d] + list(t) if isinstance(x, str)])
+    # Tahun dan angka kecil juga harus ada di fakta. Angka yang kebetulan
+    # tersedia tetap belum membuktikan hubungan negara/indikator yang benar.
+    boleh = angka_di(fakta)
     asing = sorted(angka_di(semua) - boleh)
     if asing:
         masalah.append(f"angka tidak ada di fakta: {', '.join(asing[:6])}")
@@ -129,18 +137,23 @@ class PenulisNarasi:
         s = sidik(fakta)
         lama = self.cache.get(kode)
         if lama and lama.get("sidik") == s:
-            return lama["narasi"], f"tersimpan ({lama.get('model')})"
+            if not periksa(lama.get("narasi"), fakta):
+                return lama["narasi"], f"tersimpan ({lama.get('model')})"
         if not self.aktif:
             return None, "kunci OPENAI_API_KEY belum dipasang" if self.c.get("aktif") else "narasi AI dinonaktifkan"
         p = self.c.get("panjang", {})
         sistem = pedoman() + (
             "\n\n## Format keluaran\nBalas HANYA objek JSON: "
             '{"headline": "...", "deck": "...", "tiga": ["...", "...", "..."]}.\n'
-            f"- headline: kesimpulan utama tab, ≤ {p.get('headline_kata', 18)} kata, berangka.\n"
+            f"- headline: asesmen utama tab, ≤ {p.get('headline_kata', 16)} kata; angka tidak wajib.\n"
             f"- deck: 1–2 kalimat ≤ {p.get('deck_kata', 45)} kata: bukti dan pembanding pendukung headline.\n"
-            f"- tiga: tepat 3 butir 'Hal yang Perlu Dibaca', masing-masing 1–2 kalimat ≤ {p.get('butir_kata', 40)} kata; "
-            "tiap butir = fakta + kenapa penting; jangan mengulang headline.\n"
-            "- Semua angka WAJIB disalin persis dari FAKTA. Jangan menulis angka lain.")
+            f"- tiga: tepat 3 string asesmen, masing-masing 1–2 kalimat ≤ {p.get('butir_kata', 48)} kata; "
+            "setiap butir berawal inti analitis, lalu bukti terpilih; jangan mengulang deck.\n"
+            "- Gunakan nol sampai dua besaran per butir. Tidak perlu memasukkan seluruh indikator.\n"
+            "- Semua angka WAJIB disalin persis dari FAKTA beserta objek, satuan, periode, dan basisnya. "
+            "Jangan menulis tahun atau angka lain. Jangan menyebut nilai yoy sebagai momentum.\n"
+            "- Jika bukti tidak cukup untuk mekanisme, persempit asesmen. Jangan menambah sebab dari dugaan.\n"
+            "- Pertahankan JSON tiga string; jangan gunakan objek atau judul terpisah di dalam array tiga.")
         pesan = [{"role": "system", "content": sistem},
                  {"role": "user", "content": f"Tab: {kode}\n\nFAKTA:\n{fakta}"}]
         models = self.model and [self.model] or self._pilih_model()
@@ -182,19 +195,24 @@ def fakta_tab(t: dict) -> str:
     """Susun FAKTA dari isi tab yang sudah dihitung program (bukan dari model)."""
     b = [f"Pertanyaan tab: {t.get('judul', '')}",
          f"Angka utama: {t.get('m_label', '')} = {t.get('m_nilai', '')} ({_bersih(t.get('m_delta', ''))})",
-         f"Judul otomatis: {_bersih(t.get('headline', ''))}",
-         f"Peringkat/ringkasan: {t.get('sub', '')}"]
+         f"Asesmen dasar dari aturan data: {_bersih(t.get('headline', ''))}",
+         f"Bukti utama: {t.get('deck', '')}",
+         f"Peringkat rilis terakhir (periode dapat berbeda; bukan angka dunia): {t.get('sub', '')}"]
     if t.get("one"):
         b.append(f"Catatan utama: {t['one'].get('label', '')} {t['one'].get('angka', '')}{t['one'].get('satuan', '')}; {t['one'].get('makna', '')}")
     dn = t.get("donut", {})
     if dn:
         b.append(f"{dn.get('judul', '')}: " + ", ".join(f"{l} {int(v)}" for l, v, _ in dn.get("items", [])) + f" (dari {dn.get('sub', '')})")
     if t.get("baris"):
-        b.append(f"{t.get('rk_judul', 'Peringkat')}: " + "; ".join(
-            f"{x['label']} {x['nilai']:.2f}".replace(".", ",") for x in t["baris"][:12]))
+        b.append(f"{t.get('rk_judul', 'Peringkat')} [{t.get('unit', '')}]: " + "; ".join(
+            f"{x['label']} {x['nilai']:.2f} ({x.get('ket', 'periode tidak tersedia')})".replace(".", ",")
+            for x in t["baris"][:12]))
+    for x in t.get("fakta_asal") or []:
+        if x:
+            b.append(f"Data/ringkasan terhitung: {x}")
     for x in t.get("tiga") or []:
         if x:
-            b.append(f"Kalimat otomatis: {x}")
+            b.append(f"Asesmen dasar (boleh dipadatkan, jangan naikkan kepastian): {x}")
     for n in t.get("alur_node") or []:
         b.append(f"Alur: {n['detail']}")
     if t.get("mv_data"):

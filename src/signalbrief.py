@@ -339,6 +339,8 @@ def _node_indikator(k: Konteks, iid: str, label: str, d=1) -> dict | None:
     dlt = float(v - s["nilai"].iloc[-2]) if len(s) == 2 else np.nan
     ubah = f"{_tanda(dlt)} {angka(dlt, d, True)} {'poin' if sat == '' else 'pp'}" if pd.notna(dlt) else "–"
     return {"label": label, "nilai": f"{angka(v, d)}{sat}", "ubah": ubah,
+            "raw": v, "delta": dlt if pd.notna(dlt) else None,
+            "periode": per(s["periode"].iloc[-1], f_), "satuan": sat or "poin",
             "detail": (f"{k.INFO.loc[iid, 'nama']} Indonesia {angka(v, d)}{sat} pada {per(s['periode'].iloc[-1], f_)}"
                        + (f", {_naik_turun(dlt)} {angka(abs(dlt), d)} {'poin' if sat == '' else 'pp'} dari periode sebelumnya."
                           if pd.notna(dlt) else "."))}
@@ -351,13 +353,16 @@ def _node_pasar(pas: Pasar, simbol: str, label: str, jenis: str) -> dict | None:
     if jenis == "yield":
         bps = 100 * r["ch_m"] if pd.notna(r.get("ch_m")) else np.nan
         return {"label": label, "nilai": f"{angka(r['last'], 2)}%", "ubah": f"{_tanda(bps)} {angka(bps, 0, True)} bps/bln",
+                "raw": r["last"], "delta": bps if pd.notna(bps) else None,
                 "detail": f"{label} {angka(r['last'], 2)}%, {_naik_turun(bps)} {angka(abs(bps), 0)} bps dalam sebulan."}
     if jenis == "kurs":
         v = nilai_vs_usd(simbol, r["pct_m"])
         return {"label": label, "nilai": angka(r["last"], 0), "ubah": f"{'Rp menguat' if v > 0 else 'Rp melemah'} {angka(abs(v), 2)}%/bln",
+                "raw": r["last"], "delta": v if pd.notna(v) else None,
                 "warna": EMERALD if v > 0 else CORAL,
                 "detail": f"USD/IDR {angka(r['last'], 0)}; rupiah {'menguat' if v > 0 else 'melemah'} {angka(abs(v), 2)}% terhadap USD dalam sebulan."}
     return {"label": label, "nilai": angka(r["last"], 2), "ubah": f"{_tanda(r['pct_m'])} {angka(r['pct_m'], 2, True)}%/bln",
+            "raw": r["last"], "delta": r["pct_m"] if pd.notna(r["pct_m"]) else None,
             "detail": f"{label} {angka(r['last'], 2)}, {_naik_turun(r['pct_m'])} {angka(abs(r['pct_m']), 2)}% dalam sebulan."}
 
 
@@ -417,7 +422,7 @@ def _blok(kode: str, t: dict, aktif: bool) -> str:
     <h3>{e(dn['judul'])}</h3><p class="msub">{e(dn['sub'])}</p>
     <div class="dn-w">{donat(dn['items'])}<div class="dn-c"><b>{e(dn['tengah'][0])}</b><span>{e(dn['tengah'][1])}</span></div></div>
     <ul class="dleg">{leg}</ul></div>
-   <div class="hal"><h4 class="kick cyan">3 Hal yang Perlu Dibaca</h4><ul>{hal}</ul></div>
+   <div class="hal"><h4 class="kick cyan">Asesmen Utama</h4><ul>{hal}</ul></div>
   </aside>
  </section>
  <section class="g12">
@@ -433,7 +438,7 @@ def _blok(kode: str, t: dict, aktif: bool) -> str:
    <h3>{e(t['fl_judul'])}</h3>{t['alur']}</div>
  </section>
  <section>
-  <div class="sec-h"><h3>Pulse Hari Ini</h3><span>Indonesia — nilai terakhir, perubahan, dan tren</span></div>
+  <div class="sec-h"><h3>Indikator Domestik Terkini</h3><span>Indonesia — rilis terakhir, perubahan, dan tren</span></div>
   <div class="g4">{pulse}</div>
  </section>
  <section class="bento"><div class="kh"><span class="kick coral">Pergerakan Terbesar</span><span class="unit">{e(t['mv_sub'])}</span></div>
@@ -475,6 +480,14 @@ def bangun_signal(D: dict, kelompok=None, cohort=True, penulis=None) -> str:
                   m_label="PDB riil Indonesia, yoy", m_nilai=f"{angka(v, 2)}%", m_warna=CYAN,
                   m_delta=(f"<span style='color:{EMERALD if v - v0 > 0 else CORAL}'>{_tanda(v - v0)} {angka(v - v0, 2, True)} pp</span> vs triwulan lalu"
                            if pd.notna(v0) else ""))
+        # Gunakan median pada periode PDB Indonesia yang sama, bukan rilis
+        # terbaru negara lain. Cakupan median tetap tercantum pada grafik.
+        p_idn = s_idn[-1][0].to_period("Q").start_time
+        m_sama = med.get(p_idn, np.nan)
+        pembanding = (f", {'di atas' if v > m_sama else 'di bawah' if v < m_sama else 'sama dengan'} median "
+                      f"ekonomi pembanding {angka(m_sama, 1)}% pada periode yang sama" if pd.notna(m_sama) else "")
+        t1["bukti_utama"] = {"nilai": v, "delta": v - v0 if pd.notna(v0) else None,
+                             "teks": f"PDB Indonesia tumbuh {angka(v, 2)}% yoy pada {per(s_idn[-1][0], 'Q')}{pembanding}."}
     else:
         t1.update(headline="PDB Indonesia belum tersedia", hero_periode="", m_label="PDB riil Indonesia, yoy",
                   m_nilai="n.a.", m_warna=REDUP, m_delta="")
@@ -618,6 +631,13 @@ def bangun_signal(D: dict, kelompok=None, cohort=True, penulis=None) -> str:
                                        AMBER if jenis == "kom" else CYAN))
 
     tabs = [("siklus", "Siklus Ekonomi", t1), ("inflasi", "Inflasi & Kebijakan", t2), ("keuangan", "Keuangan & Risiko", t3)]
+    from .narasi_editorial import susun
+    for kode, _, t in tabs:
+        # Simpan fakta asal sebelum menyusun asesmen. Cadangan mengikuti gaya
+        # yang sama dan tetap berubah bila arah data berbalik.
+        t["fakta_asal"] = list(t.get("tiga") or [])
+        dasar = susun(kode, t)
+        t["headline"], t["deck"], t["tiga"] = _sorot(dasar["headline"]), dasar["deck"], dasar["tiga"]
     # ---------------- narasi AI (opsional; angka diverifikasi, cadangan = kalimat otomatis)
     if penulis is not None:
         from .narasi_ai import fakta_tab
@@ -629,8 +649,7 @@ def bangun_signal(D: dict, kelompok=None, cohort=True, penulis=None) -> str:
             penulis.log.append({"tab": kode, "hasil": "ai" if nar else "otomatis", "keterangan": ket})
             if nar:
                 t["headline"], t["deck"], t["tiga"] = _sorot(nar["headline"]), nar["deck"], nar["tiga"]
-                t["label_ai"] = ("Narasi disusun AI (" + ket.split("(")[-1].rstrip(")") + ") dari data di halaman ini; "
-                                 "angka diverifikasi otomatis.")
+                t["label_ai"] = ("Narasi disusun AI (" + ket.split("(")[-1].rstrip(")") + "); angka dicocokkan dengan data masukan.")
     tombol = "".join(f"<button class='tb{' on' if i == 0 else ''}' data-t='{c}'>{e(n)}</button>" for i, (c, n, _) in enumerate(tabs))
     isi = "".join(_blok(c, t, i == 0) for i, (c, _, t) in enumerate(tabs))
 
@@ -798,6 +817,6 @@ HALAMAN = """<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta na
   <div class="meta"><span class="dot">●</span> Global &amp; Indonesia<i>|</i>{hari}, {tgl}<i>|</i>Pasar per {t_pasar}</div></div></div>
  <nav>{tombol}</nav></div></header>
 <main>{demo}{isi}</main>
-<footer><span>DAILYBRIEF — data Trading Economics, diolah DJSEF-BKF. {n} ekonomi pembanding; median berbobot sama, bukan angka dunia.</span>
+<footer><span>DAILYBRIEF — data Trading Economics, diolah DJSEF. {n} ekonomi pembanding; median berbobot sama, bukan angka dunia.</span>
 <span><a href="dashboard.html">Dasbor rinci</a> · <a href="infografis.html">Infografis A4</a> · <a href="status.html">Status pembaruan</a></span></footer>
 <script>{js}</script></body></html>"""

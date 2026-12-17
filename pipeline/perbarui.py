@@ -58,6 +58,17 @@ def iso(t: datetime | None) -> str | None:
     return t.isoformat() if t else None
 
 
+def sidik_editorial() -> str:
+    """Perubahan bahasa harus terbit meskipun observasi sumber tetap sama."""
+    akar = Path(__file__).resolve().parents[1]
+    h = hashlib.sha256()
+    for nama in ("config/gaya_narasi.md", "config/narasi.yaml", "src/narasi_ai.py",
+                 "src/narasi_editorial.py", "src/signalbrief.py", "src/dailybrief.py"):
+        h.update(nama.encode())
+        h.update((akar / nama).read_bytes())
+    return h.hexdigest()[:20]
+
+
 def jadwal() -> dict:
     with open(K.CONFIG / "jadwal.yaml", encoding="utf-8") as f:
         return yaml.safe_load(f)
@@ -281,6 +292,9 @@ def halaman_status(st: dict) -> str:
                     f"lewat {t['lewat_hari']} hari dari jeda rilis normal</li>" for t in st.get("rilis_terlambat", [])[:25]) or "<li>Tidak ada.</li>"
     temuan = "".join(f"<li><b>{H.escape(t['level'])}</b> [{H.escape(t['cek'])}] {H.escape(t['pesan'])}</li>"
                      for t in st.get("temuan_validasi_terakhir", [])) or "<li>Tidak ada.</li>"
+    narasi = "".join(f"<tr><td>{H.escape(n.get('tab', ''))}</td>"
+                     f"<td>{'AI' if n.get('hasil') == 'ai' else 'Asesmen otomatis dari data'}</td>"
+                     f"<td>{H.escape(n.get('keterangan', ''))}</td></tr>" for n in st.get("narasi", []))
     return f"""<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Status pembaruan DAILYBRIEF</title>
 <style>body{{font:14px 'Segoe UI',Arial,sans-serif;margin:0;background:#f7f6f2;color:#111827}} main{{max-width:1100px;margin:0 auto;padding:20px}}
 h1{{font-family:Georgia,serif}} table{{border-collapse:collapse;width:100%;background:#fff;font-size:13px;margin:8px 0 20px}}
@@ -293,6 +307,7 @@ td,th{{border-bottom:1px solid #e2e0d8;padding:6px 8px;text-align:left}} th{{bac
 <div>Pembaruan berhasil terakhir<b>{H.escape(str(st.get('waktu_pembaruan_berhasil')))}</b>{H.escape(st.get('pemicu_terbit', '') or '')}</div>
 <div>Gagal berturut-turut<b>{st.get('gagal_beruntun', 0)}</b>{H.escape(st.get('pesan_kegagalan', '') or '')}</div></div>
 <p>Waktu dalam UTC (WIB = UTC+7). Jadwal: <code>{H.escape(st.get('jadwal_cron', ''))}</code> UTC melalui GitHub Actions.</p>
+<h2>Status narasi per tab</h2><table><tr><th>Tab</th><th>Penulisan</th><th>Keterangan</th></tr>{narasi}</table>
 <h2>Periode data terbaru yang tampil</h2><table><tr><th>Indikator</th><th>Periode terbaru</th><th>Negara pada periode itu / total</th></tr>{per}</table>
 <h2>Kegagalan yang belum terselesaikan</h2><ul>{gagal}</ul>
 <h2>Temuan validasi terakhir</h2><ul>{temuan}</ul>
@@ -392,7 +407,9 @@ def jalankan(demo=False, paksa_sapuan=False, pemicu=None) -> dict:
     pasar_per = t_pasar.isoformat() if t_pasar is not None and pd.notna(t_pasar) else None
     sidik_makro = sidik_data({"obs": D["obs"]})
 
-    if sidik == st.get("sidik_data") and (SITE / "index.html").exists():
+    versi_editorial = sidik_editorial()
+    if (sidik == st.get("sidik_data") and versi_editorial == st.get("sidik_editorial")
+            and (SITE / "index.html").exists()):
         return selesai("berhasil_tanpa_perubahan", "berhasil, tidak ada rilis atau harga baru",
                        "Sumber diperiksa; data identik dengan terbitan terakhir — label periode tidak berubah.")
 
@@ -409,9 +426,11 @@ def jalankan(demo=False, paksa_sapuan=False, pemicu=None) -> dict:
                         "gagal_beruntun": 0, "gagal_sejak": None, "pesan_kegagalan": None})
         from src.narasi_ai import PenulisNarasi
         penulis = PenulisNarasi(os.environ.get("OPENAI_API_KEY"), AKAR / "state" / "narasi.json")
-        for nama, fn in [("index.html", lambda: bangun_dailybrief(D, penulis=penulis)), ("infografis.html", lambda: bangun_infografis(D)),
-                         ("dashboard.html", lambda: bangun(D, plotly_cdn=True))]:
-            (tmp / nama).write_text(sisipkan_pita(fn(), st_baru, repo), encoding="utf-8")
+        halaman = {"index.html": bangun_dailybrief(D, penulis=penulis), "infografis.html": bangun_infografis(D),
+                   "dashboard.html": bangun(D, plotly_cdn=True)}
+        st_baru["narasi"] = penulis.log
+        for nama, isi in halaman.items():
+            (tmp / nama).write_text(sisipkan_pita(isi, st_baru, repo), encoding="utf-8")
     except Exception as e:  # noqa: BLE001
         return selesai("gagal_olah", "gagal: pengolahan/visualisasi", f"{type(e).__name__}: {e}")
 
@@ -427,7 +446,8 @@ def jalankan(demo=False, paksa_sapuan=False, pemicu=None) -> dict:
         (AKAR / "data" / "revisi").mkdir(parents=True, exist_ok=True)
         revisi.assign(terdeteksi=iso(mulai)).to_csv(AKAR / "data" / "revisi" / f"revisi_{mulai:%Y%m%dT%H%M}.csv", index=False)
     ada_makro = sidik_makro != st.get("sidik_makro")
-    st.update({"sidik_data": sidik, "sidik_makro": sidik_makro, "waktu_pembaruan_berhasil": iso(mulai),
+    st.update({"sidik_data": sidik, "sidik_makro": sidik_makro, "sidik_editorial": versi_editorial,
+               "waktu_pembaruan_berhasil": iso(mulai),
                "pemicu_terbit": pemicu, "periode_data_terbaru": periode_terbaru(D["obs"], pasar_per),
                "rilis_terlambat": rilis_terlambat(D["obs"], jd, pd.Timestamp(mulai).tz_localize(None)),
                "seri_berubah": catatan.get("sidik_berubah", [])[:50], "revisi_terdeteksi": int(len(revisi)),

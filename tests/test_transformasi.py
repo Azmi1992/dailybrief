@@ -89,7 +89,7 @@ def test_infografis_demo():
 def test_dailybrief_demo_tiga_tab_konsep():
     from src.dailybrief import bangun_dailybrief
     h = bangun_dailybrief(muat_demo())
-    for t in ["Siklus Ekonomi", "Inflasi &amp; Kebijakan", "Keuangan &amp; Risiko", "3 Hal yang Perlu Dibaca", "Pulse Hari Ini", "Alur Transmisi", "MODE DEMO"]:
+    for t in ["Siklus Ekonomi", "Inflasi &amp; Kebijakan", "Keuangan &amp; Risiko", "Asesmen Utama", "Indikator Domestik Terkini", "Alur Transmisi", "MODE DEMO"]:
         assert t in h
     assert "cdn.tailwindcss" not in h and "chart.js" not in h.lower()
 

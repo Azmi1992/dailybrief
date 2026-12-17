@@ -46,3 +46,17 @@ def test_alur_lengkap(lokasi, monkeypatch):
     monkeypatch.delenv("DEMO_SEED")
     st = P.jalankan(demo=False, pemicu="schedule")
     assert (lokasi / "site" / "index.html").exists() and st["hasil_pemeriksaan_terakhir"] == "gagal_sumber"
+
+
+def test_perubahan_editorial_terbit_meski_data_tetap(lokasi, monkeypatch):
+    monkeypatch.setattr(P, "sidik_editorial", lambda: "gaya-awal")
+    st = P.jalankan(demo=True)
+    assert st["sidik_editorial"] == "gaya-awal"
+    st = P.jalankan(demo=True)
+    assert st["hasil_pemeriksaan_terakhir"] == "berhasil_tanpa_perubahan"
+    monkeypatch.setattr(P, "sidik_editorial", lambda: "gaya-baru")
+    st = P.jalankan(demo=True)
+    assert st["hasil_pemeriksaan_terakhir"] == "berhasil_terbit"
+    assert st["sidik_editorial"] == "gaya-baru"
+    halaman = (lokasi / "site" / "status.html").read_text(encoding="utf-8")
+    assert "Status narasi per tab" in halaman and "Asesmen otomatis dari data" in halaman

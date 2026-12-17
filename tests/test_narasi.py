@@ -67,3 +67,48 @@ def test_tanpa_kunci_otomatis(tmp_path):
     p = N.PenulisNarasi(None, tmp_path / "n.json")
     h = bangun_dailybrief(muat_demo(), penulis=p)
     assert "Narasi disusun AI" not in h and "belum dipasang" in p.log[0]["keterangan"]
+
+
+def test_judul_asesmen_tanpa_angka_dan_batas_bukti():
+    fakta = "PDB Indonesia 5,47% yoy pada TW3 2026; median 2,9% pada periode sama."
+    hasil = {"headline": "Pertumbuhan Indonesia menguat di tengah momentum pembanding yang beragam",
+             "deck": "PDB Indonesia 5,47% yoy pada TW3 2026.",
+             "tiga": ["Sinyal pertumbuhan berbeda antarnegara.", "Data domestik memberi gambaran ekspansi.",
+                      "Perkembangan produksi perlu dibaca menurut periode rilisnya."]}
+    assert N.periksa(hasil, fakta) == []
+    assert any("angka" in m for m in N.periksa(dict(hasil, deck="Pertumbuhan pada 2029."), fakta))
+    for kata in ("porsi", "proporsi", "andil"):
+        assert any("terlarang" in m for m in N.periksa(dict(hasil, deck=kata), fakta))
+    assert any("deck" in m for m in N.periksa(dict(hasil, deck="kata " * 80), fakta))
+    assert N.periksa(dict(hasil, tiga=[{"inti": "a"}, "b", "c"]), fakta)
+
+
+def test_sidik_mencakup_perubahan_gaya_dan_konfigurasi(monkeypatch):
+    monkeypatch.setattr(N, "pedoman", lambda: "asesmen awal")
+    s1 = N.sidik("fakta tetap")
+    monkeypatch.setattr(N, "pedoman", lambda: "asesmen diperbaiki")
+    assert N.sidik("fakta tetap") != s1
+    s2 = N.sidik("fakta tetap")
+    monkeypatch.setattr(N, "kfg", lambda: {"panjang": {"headline_kata": 12}})
+    assert N.sidik("fakta tetap") != s2
+
+
+def test_pesan_berubah_bersama_arah_data():
+    from src.narasi_editorial import susun
+    def node(label, raw, delta):
+        return {"label": label, "raw": raw, "delta": delta, "detail": f"{label}: bukti uji."}
+    tab = {"bukti_utama": {"nilai": 5, "delta": 1, "teks": "Bukti PDB uji."},
+           "donut": {"items": [("Menguat", 6, ""), ("Campuran", 5, ""), ("Melemah", 6, "")]},
+           "alur_node": [node("Pengangguran", 5, 0.1)]}
+    assert "menguat" in susun("siklus", tab)["headline"]
+    tab["bukti_utama"]["nilai"] = -1
+    assert "terkontraksi" in susun("siklus", tab)["headline"]
+    inflasi = {"alur_node": [node("Inflasi umum", 3, -0.2)]}
+    assert "mereda" in susun("inflasi", inflasi)["headline"]
+    inflasi["alur_node"][0].update(raw=-0.1, delta=-0.3)
+    hasil = susun("inflasi", inflasi)
+    assert "turun secara tahunan" in hasil["headline"] and "Disinflasi" not in hasil["tiga"][0]
+    dana = {"alur_node": [node("SBN 10Y", 8, 53), node("US Treasury 10Y", 5, -12)]}
+    assert "Kenaikan yield" in susun("keuangan", dana)["headline"]
+    dana["alur_node"][0]["delta"] = -10
+    assert "Penurunan yield" in susun("keuangan", dana)["headline"]

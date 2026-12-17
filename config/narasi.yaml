@@ -6,9 +6,9 @@ penyedia: openai
 model: ["gpt-5-mini", "gpt-4.1-mini", "gpt-4o-mini"]
 batas_waktu_detik: 90
 percobaan: 2
-# Narasi hanya ditulis ulang bila fakta tab berubah (hemat biaya); selain itu memakai narasi tersimpan.
+# Narasi diperbarui bila fakta, pedoman gaya, konfigurasi, atau versi editorial berubah.
 pedoman_gaya: config/gaya_narasi.md
 panjang:
-  headline_kata: 18
-  deck_kata: 45
-  butir_kata: 40
+  headline_kata: 16
+  deck_kata: 42
+  butir_kata: 48
