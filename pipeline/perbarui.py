@@ -104,6 +104,8 @@ def simpan_terbit(D: dict, sidik: pd.DataFrame) -> None:
     D["meta"].to_csv(TERBIT / "meta.csv", index=False)
     if isinstance(D.get("pasar"), pd.DataFrame):
         D["pasar"].to_csv(TERBIT / "pasar.csv", index=False)
+    if isinstance(D.get("pasar_hist"), pd.DataFrame) and len(D["pasar_hist"]):
+        D["pasar_hist"].to_csv(TERBIT / "pasar_hist.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
     sidik.to_csv(TERBIT / "katalog_sidik.csv", index=False)
 
 
@@ -219,13 +221,13 @@ def pita_status(repo: str | None) -> str:
               "title='Khusus pengelola: buka halaman GitHub Actions lalu klik Run workflow'>Perbarui Data</a>") if repo else ""
     return """
 <style>
-#sb{font:12px 'Segoe UI',Arial,sans-serif;background:#eef1f5;color:#334;border-bottom:1px solid #d5dbe6;padding:6px 18px;
+#sb{font:11.5px 'JetBrains Mono',Consolas,monospace;background:#0B0F17;color:#94A3B8;border-bottom:1px solid #1E293B;padding:6px 18px;
  display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
-#sb b{color:#0B2A5B} #sb a{color:#1757ac} #sb .sb-btn{margin-left:auto;border:1px solid #8a94a6;border-radius:3px;padding:2px 9px;
- text-decoration:none;color:#334;font-size:11px;background:#fff}
-#sb-telat{display:none;font:600 13px 'Segoe UI',Arial,sans-serif;padding:8px 18px;border-bottom:1px solid}
-#sb-telat.kuning{display:block;background:#fff4e5;color:#7a4a00;border-color:#f2a600}
-#sb-telat.merah{display:block;background:#fdecea;color:#8a1c1c;border-color:#d64545}
+#sb b{color:#E2E8F0;font-weight:600} #sb a{color:#38BDF8} #sb .sb-btn{margin-left:auto;border:1px solid #334155;border-radius:99px;padding:2px 11px;
+ text-decoration:none;color:#CBD5E1;font-size:11px;background:#111827}
+#sb-telat{display:none;font:600 12.5px 'Inter','Segoe UI',Arial,sans-serif;padding:8px 18px;border-bottom:1px solid}
+#sb-telat.kuning{display:block;background:#2A1E05;color:#FCD34D;border-color:#B45309}
+#sb-telat.merah{display:block;background:#2A0E0E;color:#FCA5A5;border-color:#B91C1C}
 @media print{#sb .sb-btn{display:none}}
 </style>
 <div id="sb-telat"></div>
@@ -240,7 +242,7 @@ def pita_status(repo: str | None) -> str:
   var w=new Date(d.getTime()+7*3600e3);function p(n){return(n<10?'0':'')+n}
   return w.getUTCDate()+' '+b[w.getUTCMonth()]+' '+w.getUTCFullYear()+' '+p(w.getUTCHours())+':'+p(w.getUTCMinutes())+' WIB';}
  function isi(st){
-  document.getElementById('sb-cek').textContent=wib(st.waktu_pemeriksaan_terakhir)+' ('+(st.label_hasil||st.hasil_pemeriksaan_terakhir||'')+')';
+  document.getElementById('sb-cek').textContent=wib(st.waktu_pemeriksaan_terakhir)+((st.label_hasil||st.hasil_pemeriksaan_terakhir)?' ('+(st.label_hasil||st.hasil_pemeriksaan_terakhir)+')':'');
   document.getElementById('sb-ok').textContent=wib(st.waktu_pembaruan_berhasil);
   var p=st.periode_data_terbaru||{},a=[];
   [['gdp_yoy','PDB'],['cpi_yoy','Inflasi'],['policy','Suku bunga']].forEach(function(x){if(p[x[0]])a.push(x[1]+' '+p[x[0]].periode)});
@@ -305,8 +307,10 @@ def bangun_ulang_dari_terbit(repo: str | None, st: dict) -> bool:
     if obs is None or (SITE / "index.html").exists():
         return False
     pas = pd.read_csv(TERBIT / "pasar.csv") if (TERBIT / "pasar.csv").exists() else pd.DataFrame()
+    ph = (pd.read_csv(TERBIT / "pasar_hist.csv.gz", parse_dates=["tanggal"]) if (TERBIT / "pasar_hist.csv.gz").exists()
+          else pd.DataFrame(columns=["simbol", "tanggal", "close"]))
     D = {"obs": obs, "meta": meta if meta is not None else pd.DataFrame(), "kalender": pd.DataFrame(), "pasar": pas,
-         "status": [], "mode": "te", "label": "Trading Economics API (terbitan valid terakhir)"}
+         "pasar_hist": ph, "status": [], "mode": "te", "label": "Trading Economics API (terbitan valid terakhir)"}
     from src.dailybrief import bangun_dailybrief
     from src.infografis import bangun_infografis
     from src.laporan_html import bangun

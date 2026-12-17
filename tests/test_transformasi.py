@@ -89,6 +89,13 @@ def test_infografis_demo():
 def test_dailybrief_demo_tiga_tab_konsep():
     from src.dailybrief import bangun_dailybrief
     h = bangun_dailybrief(muat_demo())
-    for t in ["Siklus Ekonomi", "Inflasi &amp; Kebijakan", "Keuangan &amp; Risiko", "The One Number", "MODE DEMO"]:
+    for t in ["Siklus Ekonomi", "Inflasi &amp; Kebijakan", "Keuangan &amp; Risiko", "3 Hal yang Perlu Dibaca", "Pulse Hari Ini", "Alur Transmisi", "MODE DEMO"]:
         assert t in h
     assert "cdn.tailwindcss" not in h and "chart.js" not in h.lower()
+
+
+def test_bersihkan_kunci():
+    from src.te_client import bersihkan_kunci
+    assert bersihkan_kunci("# komentar\n\nabc:def\n") == "abc:def"
+    assert bersihkan_kunci('TE_API_KEY = "x:y"') == "x:y"
+    assert bersihkan_kunci("isi_kunci_anda_di_sini") is None

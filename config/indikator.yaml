@@ -87,6 +87,7 @@ infografis:
     - {simbol: SX5E:IND,     label: "Euro Stoxx 50", jenis: harga}
     - {simbol: NKY:IND,      label: "Nikkei 225", jenis: harga}
     - {simbol: SHCOMP:IND,   label: "Shanghai Composite", jenis: harga}
+  riwayat_pasar: [GIDN10YR:GOV, USGG10YR:IND, USDIDR:CUR, JCI:IND, DXY:CUR]   # riwayat 2 tahun untuk grafik utama
   mata_uang_kawasan: [USDIDR:CUR, USDMYR:CUR, USDTHB:CUR, USDPHP:CUR, USDSGD:CUR, USDVND:CUR, USDINR:CUR, USDKRW:CUR, USDCNY:CUR, USDJPY:CUR]
   komoditas:
     - {simbol: XAL1:COM,   label: "Batu bara",   peran: "Ekspor utama RI"}

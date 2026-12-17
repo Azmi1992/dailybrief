@@ -296,12 +296,32 @@ def muat_te(kunci: str | None, tahun_mulai: int | None = None, kelompok_negara: 
             "satuan": df.get("Unit"), "diambil_utc": df.get("diambil_utc")}))
     pas = pd.concat(pas, ignore_index=True) if pas else pd.DataFrame()
 
+    # 5) Riwayat harga pasar terpilih (2 tahun) untuk grafik utama
+    import yaml as _y
+    with open(K.CONFIG / "indikator.yaml", encoding="utf-8") as _f:
+        _rw = (_y.safe_load(_f).get("infografis", {}) or {}).get("riwayat_pasar", [])
+    hist = []
+    d1p = (hari_ini - timedelta(days=760)).isoformat()
+    for simbol in _rw:
+        try:
+            h = te.pasar_historis(simbol, d1p)
+        except TEError as e:
+            status.append({"komponen": f"Riwayat pasar {simbol}", "status": "gagal", "pesan": str(e)[:160]})
+            continue
+        if h.empty or "Close" not in h:
+            continue
+        hist.append(pd.DataFrame({"simbol": simbol,
+                                  "tanggal": pd.to_datetime(h["Date"], dayfirst=True, errors="coerce"),
+                                  "close": pd.to_numeric(h["Close"], errors="coerce")}).dropna())
+    pas_hist = pd.concat(hist, ignore_index=True) if hist else pd.DataFrame(columns=["simbol", "tanggal", "close"])
+
     if te.tamu:
         status.insert(0, {"komponen": "Akses", "status": "terbatas",
                           "pesan": "Memakai kunci tamu TE: cakupan negara/indikator sangat terbatas. "
                                    "Isi TE_API_KEY untuk akses sesuai langganan."})
     cache = {"n_cache": te.n_cache, "n_baru": te.n_baru, "cache_tertua": te.cache_tertua, "segarkan": sorted(segarkan)}
     return {"obs": obs, "meta": meta, "kalender": kal, "pasar": pas, "status": status, "cache": cache, "katalog": katalog,
+            "pasar_hist": pas_hist,
             "mode": "te", "label": "Trading Economics API" + (" (kunci tamu)" if te.tamu else "")}
 
 
@@ -456,7 +476,13 @@ def muat_demo(seed: int = 7) -> dict:
     pas["satuan"] = ""
     pas["diambil_utc"] = ""
 
-    return {"obs": obs, "meta": pd.DataFrame(meta), "kalender": kal, "pasar": pas,
+    ph = []
+    for _, r in pas[pas["simbol"].isin(_inf.get("riwayat_pasar", []))].iterrows():
+        t = pd.bdate_range(pd.Timestamp.today().normalize() - pd.Timedelta(days=730), pd.Timestamp.today().normalize())
+        jalan = np.cumsum(rng.normal(0, 0.006, len(t)))
+        ph.append(pd.DataFrame({"simbol": r["simbol"], "tanggal": t, "close": r["last"] * np.exp(jalan - jalan[-1])}))
+    pas_hist = pd.concat(ph, ignore_index=True) if ph else pd.DataFrame(columns=["simbol", "tanggal", "close"])
+    return {"obs": obs, "meta": pd.DataFrame(meta), "kalender": kal, "pasar": pas, "pasar_hist": pas_hist,
             "status": [{"komponen": "Mode demo", "status": "demo",
                         "pesan": "Seluruh angka adalah DATA SINTETIS untuk menguji tampilan dan metode — "
                                  "bukan kondisi ekonomi sebenarnya."}],

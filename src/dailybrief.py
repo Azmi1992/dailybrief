@@ -240,7 +240,8 @@ def tab_siklus(k: Konteks, pas: Pasar) -> dict:
         k.RINGKAS[["negara_id", "indikator_id", "freshness"]], on=["negara_id", "indikator_id"])
     m = m[m["freshness"] == "terkini"]  # seri usang tidak ikut peringkat harian
     mv = [{"label": f"Produksi industri {k.NAMA[r.negara_id]}", "nilai": r.skor_arah} for r in m.itertuples()]
-    return {"kicker": "Tab 1 • Siklus Ekonomi", "unit": "PDB riil, % yoy (rilis terakhir)",
+    return {"baris": baris, "acuan": med, "mv_data": mv, "mv_satuan": " pp",
+            "kicker": "Tab 1 • Siklus Ekonomi", "unit": "PDB riil, % yoy (rilis terakhir)",
             "judul": "Ekonomi mana yang menguat, dan seberapa luas?",
             "sub": _kalimat_peringkat(baris, med), "hero": batang_peringkat(baris, med, f"Median {angka(med, 1)}%" if med is not None else ""),
             "sumber_hero": f"Sumber: badan statistik nasional via Trading Economics; periode {', '.join(periode)}",
@@ -292,7 +293,8 @@ def tab_inflasi(k: Konteks, pas: Pasar) -> dict:
     mv = [{"label": f"Inflasi {k.NAMA[r.negara_id]}", "nilai": r.momentum, "netral": True} for r in cm.itertuples()]
     turun = int((cm["momentum"] < 0).sum())
     sub = _kalimat_peringkat(baris, med) + (f" Inflasi mereda di {turun} dari {len(cm)} ekonomi." if len(cm) else "")
-    return {"kicker": "Tab 2 • Inflasi dan Kebijakan", "unit": "Inflasi umum, % yoy (rilis terakhir)",
+    return {"baris": baris, "acuan": med, "mv_data": mv, "mv_satuan": " pp", "kebijakan": hitung,
+            "kicker": "Tab 2 • Inflasi dan Kebijakan", "unit": "Inflasi umum, % yoy (rilis terakhir)",
             "judul": "Apakah tekanan harga mereda, dan ke mana arah suku bunga?", "sub": sub,
             "hero": batang_peringkat(baris, med, f"Median {angka(med, 1)}%" if med is not None else ""),
             "sumber_hero": f"Sumber: badan statistik nasional via Trading Economics; periode {', '.join(periode)}. "
@@ -361,7 +363,8 @@ def tab_keuangan(k: Konteks, pas: Pasar, cfg: dict, t_akhir) -> dict:
         kartu.append(kartu_mini(tag, angka(r["last"], 2 if r["last"] < 1000 else 0), svg,
                                 f"{nama} {_naik_turun(r['pct_m'])} {angka(abs(r['pct_m']), 1)}% sebulan dan "
                                 f"{_naik_turun(r['pct_y'])} {angka(abs(r['pct_y']), 1)}% setahun."))
-    return {"kicker": "Tab 3 • Kondisi Keuangan dan Risiko", "unit": "Nilai tukar terhadap USD, perubahan sebulan (%)",
+    return {"baris": baris, "acuan": 0.0, "mv_data": kom, "mv_satuan": "%", "posisi_rupiah": pos,
+            "kicker": "Tab 3 • Kondisi Keuangan dan Risiko", "unit": "Nilai tukar terhadap USD, perubahan sebulan (%)",
             "judul": "Pembiayaan melonggar atau mengetat — dan dari mana tekanannya?", "sub": sub,
             "hero": batang_peringkat(baris, 0.0, "0%", "%", 2), "sumber_hero": "Sumber: Trading Economics; diolah",
             "legend": ("Terkuat", "Rupiah", "Lainnya"), "one": one, "donut": dn,
@@ -413,6 +416,12 @@ def _blok_tab(kode: str, t: dict, aktif: bool) -> str:
 
 
 def bangun_dailybrief(D: dict, kelompok=None, cohort=True) -> str:
+    """Tampilan baku: Signal Edition (bento gelap). Versi kertas lama: bangun_dailybrief_klasik."""
+    from .signalbrief import bangun_signal
+    return bangun_signal(D, kelompok, cohort)
+
+
+def bangun_dailybrief_klasik(D: dict, kelompok=None, cohort=True) -> str:
     k = Konteks(D, kelompok, cohort, 0)
     cfg = kfg_infografis()
     pas = Pasar(D.get("pasar"))
