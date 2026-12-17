@@ -39,13 +39,21 @@
    "label": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
    "ringkas": "sapuan revisi penuh terjadwal; 0 observasi baru; 0 revisi; 0 peringatan validasi; cache 80 tarikan baru",
    "durasi_detik": 73
+  },
+  {
+   "waktu": "2026-12-17T12:32:44+00:00",
+   "pemicu": "push",
+   "hasil": "berhasil_terbit",
+   "label": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
+   "ringkas": "0 seri berubah sidiknya; 0 observasi baru; 0 revisi; 0 peringatan validasi; cache 20 tarikan baru",
+   "durasi_detik": 35
   }
  ],
  "kegagalan_terbuka": [],
  "gagal_beruntun": 0,
  "jadwal_cron": "17 */3 * * *",
  "batas_terlambat_jam": 4.5,
- "waktu_pemeriksaan_terakhir": "2026-12-17T12:18:09+00:00",
+ "waktu_pemeriksaan_terakhir": "2026-12-17T12:32:44+00:00",
  "hasil_pemeriksaan_terakhir": "berhasil_terbit",
  "label_hasil": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
  "gagal_sejak": null,
@@ -59,8 +67,8 @@
  "temuan_validasi_terakhir": [],
  "sidik_data": "aef0bd597b2348a3",
  "sidik_makro": "692b255eb3d8a7d4",
- "waktu_pembaruan_berhasil": "2026-12-17T12:18:09+00:00",
- "pemicu_terbit": "tombol Perbarui Data (pengelola)",
+ "waktu_pembaruan_berhasil": "2026-12-17T12:32:44+00:00",
+ "pemicu_terbit": "push",
  "periode_data_terbaru": {
   "biz_conf": {
    "nama": "Kepercayaan bisnis",
@@ -260,13 +268,14 @@
   },
   {
    "tab": "inflasi",
-   "hasil": "otomatis",
-   "keterangan": "gagal, memakai kalimat otomatis: 'tiga' harus 3 kalimat; angka tidak ada di fakta: 6,00"
+   "hasil": "ai",
+   "keterangan": "baru (gpt-4.1-mini)"
   },
   {
    "tab": "keuangan",
    "hasil": "ai",
    "keterangan": "baru (gpt-4.1-mini)"
   }
- ]
+ ],
+ "sidik_editorial": "67c6af09d45bec5c969b"
 }
