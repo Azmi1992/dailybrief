@@ -23,15 +23,23 @@
    "label": "berhasil, rilis/revisi baru diterbitkan",
    "ringkas": "2 seri berubah sidiknya; 2 observasi baru; 0 revisi; 0 peringatan validasi; cache 35 tarikan baru",
    "durasi_detik": 90
+  },
+  {
+   "waktu": "2026-12-17T12:15:59+00:00",
+   "pemicu": "tombol Perbarui Data (pengelola)",
+   "hasil": "berhasil_tanpa_perubahan",
+   "label": "berhasil, tidak ada rilis atau harga baru",
+   "ringkas": "Sumber diperiksa; data identik dengan terbitan terakhir — label periode tidak berubah.",
+   "durasi_detik": 16
   }
  ],
  "kegagalan_terbuka": [],
  "gagal_beruntun": 0,
  "jadwal_cron": "17 */3 * * *",
  "batas_terlambat_jam": 4.5,
- "waktu_pemeriksaan_terakhir": "2026-12-17T12:02:43+00:00",
- "hasil_pemeriksaan_terakhir": "berhasil_terbit",
- "label_hasil": "berhasil, rilis/revisi baru diterbitkan",
+ "waktu_pemeriksaan_terakhir": "2026-12-17T12:15:59+00:00",
+ "hasil_pemeriksaan_terakhir": "berhasil_tanpa_perubahan",
+ "label_hasil": "berhasil, tidak ada rilis atau harga baru",
  "gagal_sejak": null,
  "pesan_kegagalan": null,
  "diagnosis_kunci": {
