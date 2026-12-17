@@ -64,7 +64,7 @@ def _skala_bagus(lo, hi, n=5):
 
 
 def _median_kohort(k: Konteks, iid: str, frek: str) -> pd.Series:
-    """Median per periode antarekonomi pembanding; hanya periode yang dilaporkan ≥ separuh ekonomi."""
+    """Median per periode antarnegara dan kawasan yang dipantau; hanya periode yang dilaporkan ≥ separuh ekonomi."""
     o = k.obs[(k.obs["indikator_id"] == iid) & k.obs["negara_id"].isin(k.NEG)].copy()
     if o.empty:
         return pd.Series(dtype=float)
@@ -430,7 +430,7 @@ def _blok(kode: str, t: dict, aktif: bool) -> str:
    <h3>{e(t['rk_judul'])}</h3><p class="msub">{e(t['rk_sub'])}</p>{t['batang']}
    <p class="src">{e(t['sumber_hero'])}</p></div>
   <div class="bento c3"><div class="kh"><span class="kick emerald">Posisi Relatif Indonesia</span></div>
-   <h3>{e(t['rd_judul'])}</h3><p class="msub">Persentil Indonesia di antara ekonomi pembanding (0 = terendah, 100 = tertinggi).
+   <h3>{e(t['rd_judul'])}</h3><p class="msub">Persentil Indonesia di antara negara dan kawasan yang dipantau (0 = terendah, 100 = tertinggi).
    Luar = nilai lebih tinggi, bukan penilaian baik/buruk.</p>
    {t['radar']}<div class="lg mini"><span class="lgi"><i style="background:{CYAN};height:2px"></i>Indonesia</span>
    <span class="lgi"><i style="border-top:2px dashed {AMBER};height:0"></i>Median (persentil 50)</span></div></div>
@@ -469,13 +469,13 @@ def bangun_signal(D: dict, kelompok=None, cohort=True, penulis=None) -> str:
     med = _median_kohort(k, "gdp_yoy", "Q")
     s_med = [(_ts(p), float(v)) for p, v in med.items() if s_idn and _ts(p) >= s_idn[0][0]]
     sl = [{"nama": "Indonesia", "titik": s_idn, "warna": CYAN, "gaya": "area"},
-          {"nama": f"Median ekonomi pembanding", "titik": s_med, "warna": AMBER, "gaya": "putus"}]
+          {"nama": f"Median lintas negara", "titik": s_med, "warna": AMBER, "gaya": "putus"}]
     if s_idn:
         v, v0 = s_idn[-1][1], (s_idn[-2][1] if len(s_idn) > 1 else np.nan)
         m_last = med.iloc[-1] if len(med) else np.nan
         posisi = ("di atas" if v > m_last else "di bawah") if pd.notna(m_last) else None
         t1.update(headline=(f"Ekonomi Indonesia tumbuh <span class='hl'>{angka(v, 2)}% yoy</span>"
-                            + (f", {posisi} median {n_neg} ekonomi pembanding ({angka(m_last, 1)}%)" if posisi else "")),
+                            + (f", {posisi} median {n_neg} negara dan kawasan yang dipantau ({angka(m_last, 1)}%)" if posisi else "")),
                   hero_periode=f"{per(s_idn[0][0], 'Q')} – {per(s_idn[-1][0], 'Q')}",
                   m_label="PDB riil Indonesia, yoy", m_nilai=f"{angka(v, 2)}%", m_warna=CYAN,
                   m_delta=(f"<span style='color:{EMERALD if v - v0 > 0 else CORAL}'>{_tanda(v - v0)} {angka(v - v0, 2, True)} pp</span> vs triwulan lalu"
@@ -485,7 +485,7 @@ def bangun_signal(D: dict, kelompok=None, cohort=True, penulis=None) -> str:
         p_idn = s_idn[-1][0].to_period("Q").start_time
         m_sama = med.get(p_idn, np.nan)
         pembanding = (f", {'di atas' if v > m_sama else 'di bawah' if v < m_sama else 'sama dengan'} median "
-                      f"ekonomi pembanding {angka(m_sama, 1)}% pada periode yang sama" if pd.notna(m_sama) else "")
+                      f"negara dan kawasan yang dipantau {angka(m_sama, 1)}% pada periode yang sama" if pd.notna(m_sama) else "")
         t1["bukti_utama"] = {"nilai": v, "delta": v - v0 if pd.notna(v0) else None,
                              "teks": f"PDB Indonesia tumbuh {angka(v, 2)}% yoy pada {per(s_idn[-1][0], 'Q')}{pembanding}."}
     else:
@@ -527,7 +527,7 @@ def bangun_signal(D: dict, kelompok=None, cohort=True, penulis=None) -> str:
     if c_idn and bi_t and bi_t[-1][0] < c_idn[-1][0]:
         bi_t.append((c_idn[-1][0], bi_t[-1][1]))
     sl2 = [{"nama": "Inflasi IHK Indonesia", "titik": c_idn, "warna": CYAN, "gaya": "area"},
-           {"nama": "Median inflasi pembanding", "titik": c_med, "warna": AMBER, "gaya": "putus"},
+           {"nama": "Median inflasi lintas negara", "titik": c_med, "warna": AMBER, "gaya": "putus"},
            {"nama": "BI-Rate", "titik": bi_t, "warna": VIOLET, "gaya": "tangga"}]
     if c_idn:
         v, v0 = c_idn[-1][1], (c_idn[-2][1] if len(c_idn) > 1 else np.nan)
@@ -817,6 +817,6 @@ HALAMAN = """<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta na
   <div class="meta"><span class="dot">●</span> Global &amp; Indonesia<i>|</i>{hari}, {tgl}<i>|</i>Pasar per {t_pasar}</div></div></div>
  <nav>{tombol}</nav></div></header>
 <main>{demo}{isi}</main>
-<footer><span>DAILYBRIEF — data Trading Economics, diolah DJSEF. {n} ekonomi pembanding; median berbobot sama, bukan angka dunia.</span>
+<footer><span>DAILYBRIEF — data Trading Economics, diolah DJSEF. {n} negara dan kawasan yang dipantau; median berbobot sama, bukan angka dunia.</span>
 <span><a href="dashboard.html">Dasbor rinci</a> · <a href="infografis.html">Infografis A4</a> · <a href="status.html">Status pembaruan</a></span></footer>
 <script>{js}</script></body></html>"""
