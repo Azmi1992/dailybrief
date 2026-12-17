@@ -1,1 +1,28 @@
-{}
+{
+ "siklus": {
+  "sidik": "d9b6558b6c04411c",
+  "model": "gpt-4.1-mini",
+  "narasi": {
+   "headline": "PDB Indonesia tumbuh 5,47% yoy, di atas median 17 ekonomi pembanding 2,9%",
+   "deck": "Indonesia menempati peringkat ke-5 dari 17 negara dengan PDB 5,47% yoy, melampaui median 2,9% dan naik 0,18 pp dari triwulan sebelumnya, dengan momentum produksi industri dan penjualan ritel yang membaik.",
+   "tiga": [
+    "Momentum produksi industri Indonesia tumbuh 1,7% yoy pada TW2 2026, naik 7,3 pp dari periode sebelumnya, yang menunjukkan pemulihan produksi sejalan dengan peningkatan permintaan.",
+    "Kepercayaan bisnis Indonesia turun 1,5 poin menjadi 11,5 pada TW3 2026, mengindikasikan sentimen pasar yang lebih berhati-hati meski pertumbuhan tetap kuat.",
+    "Tingkat pengangguran Indonesia naik 0,1 pp menjadi 4,8% pada TW3 2026, menandakan pasar tenaga kerja sedikit melemah meski penjualan ritel meningkat 1,5% yoy pada Oktober 2026."
+   ]
+  }
+ },
+ "keuangan": {
+  "sidik": "c4e5757f51b802b1",
+  "model": "gpt-4.1-mini",
+  "narasi": {
+   "headline": "Yield SBN 10 tahun naik 53 bps sebulan ke 8,13%, biaya utang pemerintah lebih mahal",
+   "deck": "Yield SBN 10 tahun naik 53 bps bulan lalu menjadi 8,13% dengan selisih 318 bps dari US Treasury 10Y yang turun 12 bps ke 4,96%. Kenaikan yield menunjukkan pengetatan biaya pendanaan pemerintah.",
+   "tiga": [
+    "Yield SBN 10 tahun naik 53 bps sebulan, tertinggi di antara 17 pasar obligasi pemerintah yang didominasi tren turun; ini mengindikasikan tekanan kenaikan biaya utang baru pemerintah.",
+    "Rupiah melemah 1,16% terhadap USD dalam sebulan, berada di posisi ke-7 dari 10 mata uang Asia Tenggara, sementara INR menguat 1,24% dan VND melemah 1,63%, mencerminkan volatilitas nilai tukar domestik.",
+    "Indeks dolar naik 2,39% menjadi 106,34 selama sebulan disertai penurunan yield US Treasury 10Y 12 bps ke 4,96%, menekan rupiah dan memperlebar spread yield SBN domestik terhadap Treasury AS."
+   ]
+  }
+ }
+}
