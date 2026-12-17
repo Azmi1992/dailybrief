@@ -30,7 +30,7 @@ EA,cpi_yoy,Inflation Rate,True,EUROSTAT,https://ec.europa.eu/eurostat/,percent,M
 EA,cpi_mtm,Inflation Rate MoM,True,EUROSTAT,https://ec.europa.eu/eurostat/,percent,Monthly,,EUROAREAINFRATMOM,2026-11-30T00:00:00
 EA,core_yoy,Core Inflation Rate,True,EUROSTAT,https://ec.europa.eu/eurostat/,percent,Monthly,2015=100,EUROAREACORINFRAT,2026-11-30T00:00:00
 EA,ppi_yoy,Producer Prices Change,True,EUROSTAT,https://ec.europa.eu/eurostat/,percent,Monthly,NSA,EUROAREAPROPRICHA,2026-10-31T00:00:00
-EA,policy,Interest Rate,True,European Central Bank,https://www.ecb.europa.eu,percent,Daily,,EURR002W,2026-11-30T00:00:00
+EA,policy,Interest Rate,True,European Central Bank,https://www.ecb.europa.eu,percent,Daily,,EURR002W,2026-12-17T00:00:00
 EA,debt_gdp,Government Debt to GDP,True,EUROSTAT,https://ec.europa.eu/eurostat/,percent of GDP,Yearly,,EMUDebt2GDP,2025-12-31T00:00:00
 EA,ca_gdp,Current Account to GDP,True,EUROSTAT,https://ec.europa.eu/eurostat/,percent of GDP,Yearly,NSA,EMUCA2GDP,2025-12-31T00:00:00
 CHN,gdp_qoq,GDP Growth Rate,True,National Bureau of Statistics of China,http://www.stats.gov.cn/,percent,Quarterly,SA,CNGDPQOQ,2026-09-30T00:00:00
@@ -250,7 +250,7 @@ CAN,exp_yoy,Exports YoY,True,Trading Economics — diolah (yoy dari level),,,M,d
 CAN,cpi_yoy,Inflation Rate,True,Statistics Canada,http://www.statcan.gc.ca,percent,Monthly,2002=100,CACPIYOY,2026-11-30T00:00:00
 CAN,cpi_mtm,Inflation Rate MoM,True,Statistics Canada,https://www.statcan.gc.ca,percent,Monthly,NSA,CANADAINFRATMOM,2026-11-30T00:00:00
 CAN,core_yoy,Core Inflation Rate,True,Statistics Canada,https://www.statcan.gc.ca,percent,Monthly,,CANCORECPIRATE,2026-11-30T00:00:00
-CAN,ppi_yoy,Producer Prices Change,True,Statistics Canada,https://www.statcan.gc.ca,percent,Monthly,2020=100,CANADAPROPRICHA,2026-10-31T00:00:00
+CAN,ppi_yoy,Producer Prices Change,True,Statistics Canada,https://www.statcan.gc.ca,percent,Monthly,2020=100,CANADAPROPRICHA,2026-11-30T00:00:00
 CAN,policy,Interest Rate,True,Bank of Canada,http://www.bankofcanada.ca,percent,Daily,,CCLR,2026-12-09T00:00:00
 CAN,debt_gdp,Government Debt to GDP,True,IMF,https://www.imf.org/en/Home,percent of GDP,Yearly,,CANDebt2GDP,2025-12-31T00:00:00
 CAN,ca_gdp,Current Account to GDP,True,Statistics Canada,https://www.statcan.gc.ca,percent of GDP,Yearly,,CANCA2GDP,2025-12-31T00:00:00

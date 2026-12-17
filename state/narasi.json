@@ -1,6 +1,6 @@
 {
  "siklus": {
-  "sidik": "150ab04d673531c7",
+  "sidik": "df4fa29a3128fa82",
   "model": "gpt-4.1-mini",
   "narasi": {
    "headline": "Pertumbuhan Indonesia menguat di tengah divergensi siklus ekonomi",
@@ -13,20 +13,20 @@
   }
  },
  "keuangan": {
-  "sidik": "098070dd5dacf230",
+  "sidik": "7ce5a09d4a9db8ee",
   "model": "gpt-4.1-mini",
   "narasi": {
    "headline": "Kenaikan yield SBN menambah tekanan pada biaya penerbitan utang baru",
    "deck": "SBN 10Y 8,13%, naik 53 bps dalam sebulan.",
    "tiga": [
-    "Arah yield SBN berbeda dari US Treasury. Yield naik di 1 dari 17 negara dan kawasan yang dipantau dalam sebulan. US Treasury 10Y 4,95%, turun 13 bps dalam sebulan.",
-    "Pelemahan rupiah menambah eksposur biaya bagi pelaku dengan kewajiban valuta asing. USD/IDR 18.452; rupiah melemah 1,16% terhadap USD dalam sebulan.",
+    "Arah yield SBN berbeda dari US Treasury. Yield naik di 1 dari 17 negara dan kawasan yang dipantau dalam sebulan. US Treasury 10Y 4,98%, turun 10 bps dalam sebulan.",
+    "Pelemahan rupiah menambah eksposur biaya bagi pelaku dengan kewajiban valuta asing. USD/IDR 18.435; rupiah melemah 1,06% terhadap USD dalam sebulan.",
     "Pergerakan komoditas memberi eksposur berbeda pada pendapatan ekspor dan biaya input. CPO (Ekspor utama RI) naik 5,27% hari ini; dampaknya bergantung pada posisi ekspor dan kebutuhan impor."
    ]
   }
  },
  "inflasi": {
-  "sidik": "b94123a199f51864",
+  "sidik": "90e9368ff9583dd5",
   "model": "gpt-4.1-mini",
   "narasi": {
    "headline": "Tekanan inflasi Indonesia mereda; arah suku bunga lintas negara beragam",
