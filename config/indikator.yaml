@@ -1,0 +1,99 @@
+# Kamus indikator — KANDIDAT (Matriks_Kandidat_Indikator.md).
+# te_kategori adalah nama kategori indikator di Trading Economics yang DIDUGA cocok;
+# harus diverifikasi per negara lewat scripts/audit_katalog.py sebelum dipakai untuk skor.
+#
+# konsep menentukan transformasi yang sah (src/transformasi.py):
+#   laju_qoq   : pertumbuhan qoq (cek SAAR vs qoq biasa per negara!)
+#   laju_yoy   : pertumbuhan tahunan (%)
+#   laju_mtm   : perubahan bulanan (%)
+#   indeks_sa  : level indeks riil positif, sudah SA -> momentum 3m/3m
+#   difusi     : indeks difusi survei (acuan 50)
+#   tingkat    : rasio/tingkat (%), mis. pengangguran, suku bunga
+# arah: +1 = kenaikan berarti aktivitas menguat (hanya untuk tab Siklus).
+#       -1 = kenaikan berarti melemah (mis. pengangguran). 0 = tidak dinilai.
+# kelompok_breadth: produksi / permintaan / survei / tenaga_kerja (Rancangan §5).
+# masuk_skor: false = tampil sebagai informasi, tidak masuk ringkasan momentum.
+
+indikator:
+  # ---------------- Tab 1: Siklus Ekonomi ----------------
+  - {id: gdp_qoq,  tab: siklus,  nama: PDB riil (qoq),             te_kategori: GDP Growth Rate,           konsep: laju_qoq,  frekuensi: Q, satuan: "%",       arah: 1,  kelompok_breadth: produksi,     masuk_skor: false, acuan: 0,
+     catatan: "Sebagian negara melapor qoq annualised (SAAR), mis. AS. Jangan dibandingkan langsung sebelum basis disetarakan (Rancangan §4.6)."}
+  - {id: gdp_yoy,  tab: siklus,  nama: PDB riil (yoy),             te_kategori: GDP Annual Growth Rate,    konsep: laju_yoy,  frekuensi: Q, satuan: "%",       arah: 1,  kelompok_breadth: produksi,     masuk_skor: false, acuan: 0,
+     catatan: "Jangkar triwulanan; konteks, bukan ukuran momentum jangka pendek."}
+  - {id: ip_yoy,   tab: siklus,  nama: Produksi industri (yoy),    te_kategori: Industrial Production,     konsep: laju_yoy,  frekuensi: M, satuan: "%",       arah: 1,  kelompok_breadth: produksi,     masuk_skor: true,  acuan: 0,
+     catatan: "Industri total vs manufaktur berbeda antarnegara; tidak mewakili jasa."}
+  - {id: rs_yoy,   tab: siklus,  nama: Penjualan ritel (yoy),      te_kategori: Retail Sales YoY,          konsep: laju_yoy,  frekuensi: M, satuan: "%",       arah: 1,  kelompok_breadth: permintaan,   masuk_skor: true,  acuan: 0,
+     catatan: "Riil vs nominal berbeda antarnegara — verifikasi di kamus data sebelum dibandingkan."}
+  - {id: pmi_mfg,  tab: siklus,  nama: PMI manufaktur,             te_kategori: Manufacturing PMI,         konsep: difusi,    frekuensi: M, satuan: indeks,    arah: 1,  kelompok_breadth: survei,       masuk_skor: true,  acuan: 50,
+     catatan: "Indeks difusi; >50 = persepsi ekspansi menurut desain survei, bukan laju produksi."}
+  - {id: pmi_svc,  tab: siklus,  nama: PMI jasa,                   te_kategori: Services PMI,              konsep: difusi,    frekuensi: M, satuan: indeks,    arah: 1,  kelompok_breadth: survei,       masuk_skor: true,  acuan: 50,
+     catatan: "Cakupan negara lebih sempit dari PMI manufaktur."}
+  - {id: biz_conf, tab: siklus,  nama: Kepercayaan bisnis,         te_kategori: Business Confidence,       konsep: survei,    frekuensi: M, satuan: poin,      arah: 1,  kelompok_breadth: survei,       masuk_skor: true,  acuan: null,
+     catatan: "Survei nasional dengan skala berbeda-beda (indeks difusi, saldo bersih, indeks 100). Hanya ARAH perubahan yang dibandingkan lintas negara, bukan levelnya. Bukan pengganti PMI."}
+  - {id: cons_conf, tab: siklus, nama: Kepercayaan konsumen,       te_kategori: Consumer Confidence,       konsep: survei,    frekuensi: M, satuan: poin,      arah: 1,  kelompok_breadth: permintaan,   masuk_skor: false, acuan: null,
+     catatan: "Survei rumah tangga nasional; skala berbeda antarnegara — hanya arah perubahan yang dibandingkan. Informasi, tidak masuk skor."}
+  - {id: unemp,    tab: siklus,  nama: Tingkat pengangguran,       te_kategori: Unemployment Rate,         konsep: tingkat,   frekuensi: M, satuan: "%",       arah: -1, kelompok_breadth: tenaga_kerja, masuk_skor: true,  acuan: null,
+     catatan: "Frekuensi berbeda (bulanan/triwulanan/semesteran); partisipasi memengaruhi tafsir."}
+  - {id: exp_yoy,  tab: siklus,  nama: "Ekspor (nilai, yoy)*",       te_kategori: Exports YoY,               cadangan: Exports, konsep: laju_yoy,  frekuensi: M, satuan: "%",       arah: 0,  kelompok_breadth: permintaan,   masuk_skor: false, acuan: 0,
+     catatan: "*Nilai nominal: dipengaruhi harga dan kurs, bukan volume. Ditampilkan sebagai informasi terpisah."}
+
+  # ---------------- Tab 2: Inflasi dan Kebijakan ----------------
+  - {id: cpi_yoy,  tab: inflasi, nama: Inflasi umum (yoy),         te_kategori: Inflation Rate,            konsep: laju_yoy,  frekuensi: M, satuan: "%",       arah: 0,  masuk_skor: false, acuan: null,
+     catatan: "CPI/HICP/PCE, bobot, dan cakupan berbeda antarnegara."}
+  - {id: cpi_mtm,  tab: inflasi, nama: Inflasi umum (mtm),         te_kategori: Inflation Rate MoM,        konsep: laju_mtm,  frekuensi: M, satuan: "%",       arah: 0,  masuk_skor: false, acuan: null,
+     catatan: "Status SA/NSA perlu diverifikasi per negara; NSA mengandung pola musiman."}
+  - {id: core_yoy, tab: inflasi, nama: Inflasi inti (yoy),         te_kategori: Core Inflation Rate,       konsep: laju_yoy,  frekuensi: M, satuan: "%",       arah: 0,  masuk_skor: false, acuan: null,
+     catatan: "Definisi inti berbeda (food/energy/administered prices)."}
+  - {id: ppi_yoy,  tab: inflasi, nama: Harga produsen (yoy),       te_kategori: Producer Prices Change,    konsep: laju_yoy,  frekuensi: M, satuan: "%",       arah: 0,  masuk_skor: false, acuan: null,
+     catatan: "Tekanan biaya; tidak otomatis diteruskan penuh ke CPI."}
+  - {id: policy,   tab: inflasi, nama: Suku bunga kebijakan,       te_kategori: Interest Rate,             konsep: tingkat,   frekuensi: D, satuan: "%",       arah: 0,  masuk_skor: false, acuan: null,
+     catatan: "Instrumen dan rezim berbeda; level bukan ukuran stance universal."}
+
+  # ---------------- Tab 3: Kondisi Keuangan dan Risiko (konteks berfrekuensi rendah) ----------------
+  - {id: debt_gdp, tab: keuangan, nama: Utang pemerintah (% PDB),  te_kategori: Government Debt to GDP,    konsep: tingkat,   frekuensi: A, satuan: "% PDB",   arah: 0,  masuk_skor: false, acuan: null,
+     catatan: "Kerentanan, bukan bukti stres harian."}
+  - {id: ca_gdp,   tab: keuangan, nama: Transaksi berjalan (% PDB), te_kategori: Current Account to GDP,   konsep: tingkat,   frekuensi: A, satuan: "% PDB",   arah: 0,  masuk_skor: false, acuan: null,
+     catatan: "Kerentanan eksternal; konteks berfrekuensi rendah."}
+
+# cadangan: kategori TE berupa LEVEL yang dipakai bila kategori utama tidak tersedia untuk suatu negara;
+#           pertumbuhan yoy dihitung sendiri = 100 × (x_t / x_{t−12 bulan atau t−4 triwulan} − 1)
+#           dan ditandai di metadata ("dihitung dari level ...").
+
+# Instrumen pasar untuk Tab 3 dibaca dari endpoint /markets/* Trading Economics.
+# Simbol final perlu diverifikasi dari daftar pasar yang diakses (scripts/audit_katalog.py).
+pasar:
+  kelompok:
+    biaya_pendanaan: {judul: Biaya pendanaan (yield 10 tahun), endpoint: bonds,       filter_nama: "10Y", satuan_perubahan: bps}
+    nilai_tukar:     {judul: Nilai tukar terhadap USD,          endpoint: currency,    filter_nama: "USD",  satuan_perubahan: "%"}
+    aset_risiko:     {judul: Indeks saham utama,                endpoint: index,       filter_nama: "",     satuan_perubahan: "%"}
+    komoditas:       {judul: Komoditas,                         endpoint: commodities, filter_nama: "",     satuan_perubahan: "%"}
+  komoditas_pilihan:
+    energi: [Crude Oil, Brent, Natural gas, Coal]
+    logam:  [Gold, Copper, Nickel, Aluminum, Iron Ore]
+    pangan: [Palm Oil, Wheat, Rice, Soybeans, Sugar]
+  volatilitas: [VIX]
+
+# Instrumen untuk infografis harian (simbol Trading Economics, diverifikasi dari snapshot 17 Des 2026).
+infografis:
+  indonesia:
+    rupiah: USDIDR:CUR
+    sbn10: GIDN10YR:GOV
+    ihsg: JCI:IND
+  global:
+    - {simbol: USGG10YR:IND, label: "US Treasury 10Y", jenis: yield}
+    - {simbol: DXY:CUR,      label: "Indeks dolar (DXY)", jenis: harga}
+    - {simbol: SPX:IND,      label: "S&P 500", jenis: harga}
+    - {simbol: VIX:IND,      label: "VIX (volatilitas)", jenis: harga}
+    - {simbol: SX5E:IND,     label: "Euro Stoxx 50", jenis: harga}
+    - {simbol: NKY:IND,      label: "Nikkei 225", jenis: harga}
+    - {simbol: SHCOMP:IND,   label: "Shanghai Composite", jenis: harga}
+  mata_uang_kawasan: [USDIDR:CUR, USDMYR:CUR, USDTHB:CUR, USDPHP:CUR, USDSGD:CUR, USDVND:CUR, USDINR:CUR, USDKRW:CUR, USDCNY:CUR, USDJPY:CUR]
+  komoditas:
+    - {simbol: XAL1:COM,   label: "Batu bara",   peran: "Ekspor utama RI"}
+    - {simbol: PLO:COM,    label: "CPO",         peran: "Ekspor utama RI"}
+    - {simbol: LN1:COM,    label: "Nikel",       peran: "Hilirisasi"}
+    - {simbol: LMSNDS03:COM, label: "Timah",     peran: "Ekspor RI"}
+    - {simbol: JN1:COM,    label: "Karet",       peran: "Ekspor RI"}
+    - {simbol: CO1:COM,    label: "Minyak Brent", peran: "Impor migas & subsidi"}
+    - {simbol: XAUUSD:CUR, label: "Emas",        peran: "Aset lindung nilai"}
+    - {simbol: W 1:COM,    label: "Gandum",      peran: "Impor pangan"}

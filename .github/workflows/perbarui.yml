@@ -1,0 +1,103 @@
+# Pembaruan otomatis DAILYBRIEF di cloud GitHub — berjalan sesuai jadwal tanpa laptop menyala
+# dan tanpa web dibuka. Tombol "Run workflow" (workflow_dispatch) hanya fasilitas tambahan pengelola.
+name: Perbarui DAILYBRIEF
+
+on:
+  schedule:
+    - cron: "17 * * * *"          # setiap jam menit ke-17 UTC (= menit 17 WIB); samakan dengan config/jadwal.yaml
+  workflow_dispatch:
+    inputs:
+      sapuan_penuh:
+        description: "Tarik ulang seluruh riwayat (menangkap revisi lama)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write                 # menyimpan data terbitan & status ke repositori
+  pages: write                    # menerbitkan web
+  id-token: write
+  issues: write                   # membuka Issue bila gagal berturut-turut
+
+concurrency:
+  group: perbarui-dailybrief
+  cancel-in-progress: false       # jalan berikutnya menunggu, tidak membatalkan yang sedang berjalan
+
+jobs:
+  perbarui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: ${{ steps.terbit.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Pasang pustaka
+        run: pip install -r requirements.txt
+
+      - name: Pulihkan cache data mentah & halaman terakhir
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/raw
+            site
+          key: dailybrief-${{ github.run_id }}
+          restore-keys: dailybrief-
+
+      - name: Periksa sumber, tarik, validasi, olah, terbitkan
+        id: jalan
+        env:
+          TE_API_KEY: ${{ secrets.TE_API_KEY }}
+          SAPUAN_PENUH: ${{ inputs.sapuan_penuh }}
+        run: python pipeline/perbarui.py
+
+      - name: Simpan cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/raw
+            site
+          key: dailybrief-${{ github.run_id }}
+
+      - name: Simpan data terbitan & status ke repositori
+        if: always()
+        run: |
+          git config user.name "dailybrief-bot"
+          git config user.email "dailybrief-bot@users.noreply.github.com"
+          git add data/terbit data/revisi state 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Tidak ada perubahan untuk disimpan."; exit 0; fi
+          git commit -m "Pembaruan otomatis: ${{ steps.jalan.outputs.hasil }} ($(date -u +%Y-%m-%dT%H:%MZ))"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+
+      - name: Siapkan artefak web
+        if: always()
+        run: touch site/.nojekyll && ls -la site
+
+      - uses: actions/configure-pages@v5
+        if: always()
+
+      - uses: actions/upload-pages-artifact@v3
+        if: always()
+        with:
+          path: site
+
+      - name: Terbitkan ke GitHub Pages
+        id: terbit
+        if: always()
+        uses: actions/deploy-pages@v4
+
+      - name: Buka Issue bila gagal berturut-turut
+        if: always() && steps.jalan.outputs.gagal_beruntun >= 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          JUDUL="DAILYBRIEF: pembaruan otomatis gagal ${{ steps.jalan.outputs.gagal_beruntun }} kali berturut-turut"
+          if ! gh issue list --state open --search "DAILYBRIEF: pembaruan otomatis gagal" --json number -q '.[0].number' | grep -q .; then
+            gh issue create --title "$JUDUL" --body "Hasil terakhir: ${{ steps.jalan.outputs.hasil }}. Lihat site/status.json dan log run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Halaman tetap menampilkan hasil valid terakhir dengan banner keterlambatan."
+          fi

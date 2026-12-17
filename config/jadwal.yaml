@@ -1,0 +1,41 @@
+# Jadwal pembaruan otomatis (GitHub Actions). Semua waktu UTC; WIB = UTC+7.
+# Paket TE pengguna tidak mencakup kalender rilis (403), sehingga rilis baru dideteksi dari
+# sidik katalog /country per seri: (LatestValueDate, LatestValue, PreviousValue, PreviousValueDate).
+# Perubahan LatestValueDate = rilis baru; perubahan PreviousValue = revisi periode sebelumnya.
+
+cron_utc: "17 * * * *"        # setiap jam, menit ke-17 (hindari menit 0 yang padat). Ubah juga di .github/workflows/perbarui.yml
+
+pemeriksaan:
+  katalog_setiap_jalan: true   # sidik rilis semua seri diperiksa setiap jalan
+  pasar_setiap_jalan: true     # harga pasar ditarik setiap jalan
+  sapu_revisi_penuh_hari: 6    # 0=Senin … 6=Minggu: tarik ulang SELURUH riwayat semua seri (menangkap revisi lama)
+  sapu_revisi_jam_utc: 20      # jam (UTC) sapuan penuh dijalankan pada hari tersebut
+
+# Perkiraan jeda rilis normal setelah akhir periode (hari) — untuk menandai rilis yang terlambat dari kebiasaan.
+# KANDIDAT; sesuaikan dengan kalender rilis resmi negara prioritas.
+jeda_rilis_hari:
+  M: 45
+  Q: 75
+  A: 300
+  B: 75
+  D: 3
+
+percobaan_ulang:
+  jeda_detik: [60, 300]        # jalan ulang di dalam satu job bila sumber gagal sementara (total 3 kali)
+
+penanda_terlambat:
+  pemeriksaan_jam: 3           # banner kuning bila pemeriksaan terakhir lebih tua dari ini (penjadwal macet)
+  gagal_beruntun_issue: 3      # buat GitHub Issue bila gagal berturut-turut sebanyak ini
+
+validasi:
+  indikator_wajib: [gdp_yoy, cpi_yoy, policy]
+  cakupan_turun_maks_persen: 25   # cakupan negara per indikator turun > 25% dari terbitan sebelumnya -> gagal
+  pasar_wajib: [USDIDR:CUR, GIDN10YR:GOV, JCI:IND]
+  pasar_umur_maks_hari: 5
+  rentang_wajar:
+    gdp_yoy: [-40, 40]
+    gdp_qoq: [-25, 25]
+    cpi_yoy: [-30, 500]
+    core_yoy: [-30, 500]
+    policy: [-2, 200]
+    unemp: [0, 60]

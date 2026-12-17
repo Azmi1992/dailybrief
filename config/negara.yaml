@@ -1,0 +1,32 @@
+# Cakupan negara — KANDIDAT awal (Rancangan §2).
+# Daftar final mengikuti matriks ketersediaan hasil scripts/audit_katalog.py,
+# bukan jumlah negara terbanyak.
+#
+# te_nama  : nama negara sebagaimana dipakai di URL API Trading Economics (huruf kecil).
+# kelompok : untuk filter tampilan; satu negara boleh lebih dari satu kelompok.
+# agregat  : true untuk agregat regional (kawasan euro). Anggota agregat TIDAK
+#            dimasukkan sebagai negara terpisah dalam breadth yang sama.
+# cohort_tetap : true = masuk cohort pembanding stabil untuk membaca perubahan waktu.
+# kode_mata_uang : untuk konvensi kurs (unit mata uang domestik per USD).
+
+negara:
+  - {id: USA, nama: Amerika Serikat, te_nama: united states,  kelompok: [Ekonomi besar],               agregat: false, cohort_tetap: true,  kode_mata_uang: USD}
+  - {id: EA,  nama: Kawasan Euro,    te_nama: euro area,      kelompok: [Ekonomi besar],               agregat: true,  cohort_tetap: true,  kode_mata_uang: EUR}
+  - {id: CHN, nama: Tiongkok,        te_nama: china,          kelompok: [Ekonomi besar, Asia],         agregat: false, cohort_tetap: true,  kode_mata_uang: CNY}
+  - {id: JPN, nama: Jepang,          te_nama: japan,          kelompok: [Ekonomi besar, Asia],         agregat: false, cohort_tetap: true,  kode_mata_uang: JPY}
+  - {id: GBR, nama: Inggris,         te_nama: united kingdom, kelompok: [Ekonomi besar],               agregat: false, cohort_tetap: true,  kode_mata_uang: GBP}
+  - {id: IND, nama: India,           te_nama: india,          kelompok: [Ekonomi besar, Asia],         agregat: false, cohort_tetap: true,  kode_mata_uang: INR}
+  - {id: IDN, nama: Indonesia,       te_nama: indonesia,      kelompok: [Asia, Komoditas],             agregat: false, cohort_tetap: true,  kode_mata_uang: IDR}
+  - {id: KOR, nama: Korea Selatan,   te_nama: south korea,    kelompok: [Asia],                        agregat: false, cohort_tetap: true,  kode_mata_uang: KRW}
+  - {id: MYS, nama: Malaysia,        te_nama: malaysia,       kelompok: [Asia, Komoditas],             agregat: false, cohort_tetap: true,  kode_mata_uang: MYR}
+  - {id: THA, nama: Thailand,        te_nama: thailand,       kelompok: [Asia],                        agregat: false, cohort_tetap: true,  kode_mata_uang: THB}
+  - {id: PHL, nama: Filipina,        te_nama: philippines,    kelompok: [Asia],                        agregat: false, cohort_tetap: true,  kode_mata_uang: PHP}
+  - {id: VNM, nama: Vietnam,         te_nama: vietnam,        kelompok: [Asia],                        agregat: false, cohort_tetap: true,  kode_mata_uang: VND}
+  - {id: SGP, nama: Singapura,       te_nama: singapore,      kelompok: [Asia],                        agregat: false, cohort_tetap: true,  kode_mata_uang: SGD}
+  - {id: AUS, nama: Australia,       te_nama: australia,      kelompok: [Komoditas],                   agregat: false, cohort_tetap: true,  kode_mata_uang: AUD}
+  - {id: CAN, nama: Kanada,          te_nama: canada,         kelompok: [Komoditas],                   agregat: false, cohort_tetap: true,  kode_mata_uang: CAD}
+  - {id: BRA, nama: Brasil,          te_nama: brazil,         kelompok: [Komoditas],                   agregat: false, cohort_tetap: true,  kode_mata_uang: BRL}
+  - {id: MEX, nama: Meksiko,         te_nama: mexico,         kelompok: [Komoditas],                   agregat: false, cohort_tetap: true,  kode_mata_uang: MXN}
+  - {id: SAU, nama: Arab Saudi,      te_nama: saudi arabia,   kelompok: [Komoditas],                   agregat: false, cohort_tetap: false, kode_mata_uang: SAR}
+  - {id: ZAF, nama: Afrika Selatan,  te_nama: south africa,   kelompok: [Komoditas],                   agregat: false, cohort_tetap: false, kode_mata_uang: ZAR}
+  - {id: TUR, nama: Turki,           te_nama: turkey,         kelompok: [Ekonomi besar],               agregat: false, cohort_tetap: false, kode_mata_uang: TRY}

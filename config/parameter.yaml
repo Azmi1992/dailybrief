@@ -1,0 +1,56 @@
+# Parameter metode — SEMUA berstatus KANDIDAT (Rancangan §9: tidak ada ambang,
+# bobot, atau minimum observasi yang dianggap hasil riset sebelum dikalibrasi).
+# Ubah di sini, bukan di kode. Versi metode dicatat agar hasil olahan dapat diaudit.
+
+versi_metode: "0.1-baseline"
+status: kandidat-belum-dikalibrasi
+
+momentum:
+  jendela_bulan: 3            # rata-rata 3 bulan vs 3 bulan sebelumnya
+  ambang_netral: 0.0          # momentum > ambang = positif (baseline transparan)
+
+breadth:
+  cakupan_minimum_persen: 60  # ambang PUBLIKASI: ringkasan hanya tampil bila >= 60% negara memenuhi syarat
+  bobot_kelompok: sama        # bobot sama per kelompok (produksi/permintaan/survei/tenaga_kerja)
+
+freshness:
+  # keterlambatan maksimum (hari) dari AKHIR periode referensi sampai dianggap "usang"
+  # dibedakan per frekuensi, bukan satu batas untuk semua seri (Rancangan §4.8)
+  D: 7
+  W: 21
+  M: 75
+  Q: 150
+  A: 540
+  B: 120                      # dua bulanan
+
+freshness_indikator:
+  # Suku bunga kebijakan adalah level yang berlaku sampai diubah; tanggal keputusan terakhir bisa
+  # berbulan-bulan lalu tanpa berarti datanya usang. KANDIDAT.
+  policy: 400
+
+kejutan:
+  minimum_rilis_historis: 12  # standardisasi kejutan hanya bila ada >= 12 rilis terdahulu dengan konsensus
+  jendela_rilis: 24
+
+pasar:
+  horizon: [mingguan, bulanan, tahunan]
+
+normalisasi:
+  metode: zscore_ekspansi     # alternatif untuk diuji: robust_median_mad
+  minimum_observasi: 36
+
+data:
+  # Tarik seluruh sejarah sejak observasi pertama yang tersedia di Trading Economics.
+  tanggal_mulai: "1900-01-01"
+
+cache:
+  # data diambil ulang bila cache lebih tua dari batas ini (per jenis data)
+  umur_maks_jam: 6            # seri historis dan katalog indikator
+  pasar_menit: 15             # yield, kurs, saham, komoditas
+  kalender_jam: 1
+
+pdb_qoq:
+  # Negara yang seri "GDP Growth Rate"-nya dilaporkan sebagai qoq annualised (SAAR).
+  # Dikonversi ke qoq biasa sebelum dibandingkan: qoq = 100 × [(1+SAAR/100)^(1/4) − 1].
+  # KANDIDAT — verifikasi per negara dari metadata sumber asal sebelum dipakai.
+  negara_saar: [USA]

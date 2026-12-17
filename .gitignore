@@ -1,0 +1,8 @@
+kunci_te.txt
+.streamlit/secrets.toml
+data/raw/
+data/snapshot/*.csv
+output/
+site/
+__pycache__/
+.pytest_cache/

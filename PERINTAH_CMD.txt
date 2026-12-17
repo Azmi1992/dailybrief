@@ -1,0 +1,53 @@
+==========================================================================
+ DASHBOARD MAKRO GLOBAL — PERINTAH CMD
+==========================================================================
+Cara termudah: klik ganda berkas .bat di folder ini (tanpa mengetik).
+  buat_dashboard.bat        -> dashboard dari data Trading Economics
+  buat_dashboard_demo.bat   -> dashboard data sintetis (uji tampilan)
+  audit_katalog.bat         -> cek indikator TE yang tersedia per negara
+  tarik_data.bat            -> tarik ulang data + buat HTML (untuk Task Scheduler)
+
+Semua hasil CMD otomatis tersimpan sebagai .txt di folder output\ :
+  log_CMD_terbaru.txt        log pembuatan dashboard terakhir
+  log_CMD_terbaru_DEMO.txt   log mode demo terakhir
+  log_CMD_<tanggal>_GALAT.txt  bila terjadi galat (berisi rincian teknis)
+  log_audit_katalog.txt      hasil audit katalog
+  log_tarik_data.txt         hasil tarik data terjadwal
+Tidak perlu menyalin layar CMD — cukup beri tahu Claude, log dibaca langsung dari folder.
+
+--------------------------------------------------------------------------
+ 1. PERSIAPAN (sekali saja) — buka CMD atau Anaconda Prompt
+--------------------------------------------------------------------------
+cd /d "C:\Users\KEMENKEU\OneDrive - Kemenkeu\Aggregate dan Sektoral - Aggregate\Pokja Pertumbuhan\Dashboard_Makro_Global"
+pip install -r requirements.txt
+copy kunci_te.txt.contoh kunci_te.txt
+notepad kunci_te.txt
+   (ganti baris terakhir dengan kunci API Trading Economics, simpan)
+
+Bila jaringan kantor memakai proxy:
+set HTTPS_PROXY=http://alamat-proxy:port
+
+--------------------------------------------------------------------------
+ 2. MEMBUAT DASHBOARD
+--------------------------------------------------------------------------
+python buat_dashboard.py                      data TE, buka di browser
+python buat_dashboard.py --demo               data sintetis
+python buat_dashboard.py --kelompok Asia      hanya kelompok Asia
+python buat_dashboard.py --kelompok "Asia,Komoditas"
+python buat_dashboard.py --semua-negara       termasuk di luar cohort tetap
+python buat_dashboard.py --mulai 2015         tampilan grafik mulai 2015 (bawaan: seluruh sejarah)
+python buat_dashboard.py --tarik-ulang        abaikan cache, tarik ulang
+python buat_dashboard.py --tanpa-buka         simpan saja
+python buat_dashboard.py --cdn                berkas kecil (perlu internet saat dibuka)
+python buat_dashboard.py --help               semua opsi
+
+Hasil: output\DailyBrief_terbaru.html (dibuka otomatis)
+       output\Infografis_Harian_terbaru.html (versi cetak A4)
+       output\Dashboard_Makro_Global_terbaru.html (rinci; buka dengan --buka-dashboard)
+
+--------------------------------------------------------------------------
+ 3. AUDIT DATA DAN UJI
+--------------------------------------------------------------------------
+python scripts\audit_katalog.py               hasil di docs\audit\
+python scripts\tarik_data.py                  cache + snapshot + data\olahan\
+python -m pytest tests                        uji metode
