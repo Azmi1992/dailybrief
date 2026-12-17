@@ -285,7 +285,7 @@ MEX,cpi_yoy,Inflation Rate,True,Instituto Nacional de Estadística y Geografía 
 MEX,cpi_mtm,Inflation Rate MoM,True,Instituto Nacional de Estadística y Geografía (INEGI),http://www.inegi.org.mx/,percent,Monthly,,MEXICOINFRATMOM,2026-11-30T00:00:00
 MEX,core_yoy,Core Inflation Rate,True,Instituto Nacional de Estadística y Geografía (INEGI),https://www.inegi.org.mx/,percent,Monthly,,MEXCORECPIRATE,2026-11-30T00:00:00
 MEX,ppi_yoy,Producer Prices Change,True,Instituto Nacional de Estadística y Geografía (INEGI),https://www.inegi.org.mx/,percent,Monthly,NSA,MEXICOPROPRICHA,2026-11-30T00:00:00
-MEX,policy,Interest Rate,True,Banco de México,http://www.banxico.org.mx/,percent,Daily,,MXONBR,2026-11-05T00:00:00
+MEX,policy,Interest Rate,True,Banco de México,http://www.banxico.org.mx/,percent,Daily,,MXONBR,2026-12-17T00:00:00
 MEX,debt_gdp,Government Debt to GDP,True,Secretaria de Hacienda y Credito Publico,https://www.gob.mx,percent of GDP,Yearly,,MEXDebt2GDP,2025-12-31T00:00:00
 MEX,ca_gdp,Current Account to GDP,True,Banco de México,http://www.banxico.org.mx/,percent of GDP,Yearly,,MEXCA2GDP,2025-12-31T00:00:00
 SAU,gdp_qoq,GDP Growth Rate,True,"General Authority for Statistics, Saudi Arabia",https://www.stats.gov.sa,percent,Quarterly,SA,SRGDPCQOQ,2026-09-30T00:00:00
