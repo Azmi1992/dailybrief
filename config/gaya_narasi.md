@@ -81,4 +81,5 @@ Baca hanya headline dan awal ketiga butir: harus terbentuk alur pemikiran. Hapus
 pengulangan. Pastikan setiap kalimat menjelaskan kondisi ekonomi; catatan cara membaca
 grafik bukan pengganti asesmen. Keluaran akhir hanya JSON sesuai kontrak program.
 ## Koreksi istilah Bapak
+Nilai yield yang naik bukan ukuran langsung stance moneter. Pluralitas kelompok bank sentral bukan mayoritas. Pengangguran turun belum membuktikan penyerapan tenaga kerja meningkat. Harga komoditas ekspor ditransmisikan ke nilai ekspor dengan syarat volume; jangan menambahkan klaim penerimaan fiskal tanpa data.
 Jangan gunakan frasa "ekonomi pembanding" dalam judul atau asesmen. Tulis fenomenanya: divergensi siklus ekonomi, arah suku bunga lintas negara, atau pergerakan yield obligasi pemerintah. Pada label metode, gunakan median lintas negara dan jelaskan negara/kawasan yang dipantau. Jangan mengubah median sampel menjadi pertumbuhan dunia.
