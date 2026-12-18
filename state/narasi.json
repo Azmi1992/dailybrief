@@ -13,20 +13,20 @@
   }
  },
  "keuangan": {
-  "sidik": "5961a52d5ff4d81e",
+  "sidik": "f765294f1b7685b9",
   "model": "gpt-4.1-mini",
   "narasi": {
    "headline": "Kenaikan yield SBN menambah tekanan pada biaya penerbitan utang baru",
    "deck": "SBN 10Y 8,13%, naik 53 bps dalam sebulan.",
    "tiga": [
     "Penurunan yield US Treasury belum tercermin pada SBN domestik. Yield naik di 1 dari 17 pasar obligasi yang dipantau dalam sebulan. US Treasury 10Y 4,98%, turun 7 bps dalam sebulan.",
-    "Depresiasi rupiah meningkatkan nilai kewajiban valas dalam rupiah. USD/IDR 18.412; rupiah melemah 0,78% terhadap USD dalam sebulan.",
-    "Kenaikan harga komoditas ekspor berpotensi menopang nilai ekspor. CPO (Ekspor utama RI) naik 5,27% hari ini. Realisasinya juga ditentukan volume ekspor."
+    "Depresiasi rupiah meningkatkan nilai kewajiban valas dalam rupiah. USD/IDR 18.414; rupiah melemah 0,79% terhadap USD dalam sebulan.",
+    "Kenaikan harga komoditas ekspor berpotensi menopang nilai ekspor. Timah (Ekspor RI) naik 3,57% hari ini. Realisasinya juga ditentukan volume ekspor."
    ]
   }
  },
  "inflasi": {
-  "sidik": "6e4ed96584552a07",
+  "sidik": "e0f4c25b17a9f9d6",
   "model": "gpt-4.1-mini",
   "narasi": {
    "headline": "Tekanan inflasi Indonesia mereda; arah suku bunga lintas negara beragam",
@@ -34,7 +34,7 @@
    "tiga": [
     "Disinflasi domestik disertai penurunan inflasi inti. Inflasi inti Indonesia 2,41% (Nov 2026), turun 0,15 pp dari periode sebelumnya.",
     "Laju perubahan harga produsen meningkat, sementara inflasi konsumen menurun. Harga produsen Indonesia 7,15% (Nov 2026), naik 0,15 pp dari periode sebelumnya.",
-    "Kenaikan suku bunga lebih dominan lintas negara. Sebanyak 11 dari 17 bank sentral menaikkan suku bunga, berdasarkan penyesuaian terakhir dalam enam bulan."
+    "Kenaikan suku bunga lebih dominan lintas negara. Sebanyak 10 dari 17 bank sentral menaikkan suku bunga, berdasarkan penyesuaian terakhir dalam enam bulan."
    ]
   }
  }
