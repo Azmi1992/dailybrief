@@ -13,14 +13,14 @@
   }
  },
  "keuangan": {
-  "sidik": "f765294f1b7685b9",
+  "sidik": "80aeefaf33d92808",
   "model": "gpt-4.1-mini",
   "narasi": {
    "headline": "Kenaikan yield SBN menambah tekanan pada biaya penerbitan utang baru",
    "deck": "SBN 10Y 8,13%, naik 53 bps dalam sebulan.",
    "tiga": [
-    "Penurunan yield US Treasury belum tercermin pada SBN domestik. Yield naik di 1 dari 17 pasar obligasi yang dipantau dalam sebulan. US Treasury 10Y 4,98%, turun 7 bps dalam sebulan.",
-    "Depresiasi rupiah meningkatkan nilai kewajiban valas dalam rupiah. USD/IDR 18.414; rupiah melemah 0,79% terhadap USD dalam sebulan.",
+    "Penurunan yield US Treasury belum tercermin pada SBN domestik. Yield naik di 1 dari 17 pasar obligasi yang dipantau dalam sebulan. US Treasury 10Y 4,98%, turun 6 bps dalam sebulan.",
+    "Depresiasi rupiah meningkatkan nilai kewajiban valas dalam rupiah. USD/IDR 18.411; rupiah melemah 0,77% terhadap USD dalam sebulan.",
     "Kenaikan harga komoditas ekspor berpotensi menopang nilai ekspor. Timah (Ekspor RI) naik 3,57% hari ini. Realisasinya juga ditentukan volume ekspor."
    ]
   }

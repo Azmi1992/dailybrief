@@ -240,7 +240,7 @@ AUS,ca_gdp,Current Account to GDP,True,Reserve Bank of Australia,https://www.rba
 CAN,gdp_qoq,GDP Growth Rate,True,Statistics Canada,http://www.statcan.gc.ca,percent,Quarterly,,CGE9QOQ,2026-09-30T00:00:00
 CAN,gdp_yoy,GDP Annual Growth Rate,True,Statistics Canada,http://www.statcan.gc.ca,percent,Quarterly,"Constant Prices 2017, SA",CGE9YOY,2026-09-30T00:00:00
 CAN,ip_yoy,Industrial Production,True,Statistics Canada,https://www150.statcan.gc.ca,percent,Monthly,"Constant Prices, 2017",CAIPYOY,2026-09-30T00:00:00
-CAN,rs_yoy,Retail Sales YoY,True,Statistics Canada,http://www.statcan.gc.ca,percent,Monthly,"Current Prices, SA",CannadaRetsYoY,2026-09-30T00:00:00
+CAN,rs_yoy,Retail Sales YoY,True,Statistics Canada,http://www.statcan.gc.ca,percent,Monthly,"Current Prices, SA",CannadaRetsYoY,2026-10-31T00:00:00
 CAN,pmi_mfg,Manufacturing PMI,False,,,,,,,
 CAN,pmi_svc,Services PMI,False,,,,,,,
 CAN,biz_conf,Business Confidence,True,Ivey Business School,http://iveypmi.uwo.ca/,points,Monthly,SA,IVEY,2026-11-30T00:00:00
