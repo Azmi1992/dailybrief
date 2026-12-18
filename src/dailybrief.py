@@ -191,12 +191,10 @@ def _kalimat_peringkat(baris, med, satuan="%") -> str:
         return ""
     pos = next((i + 1 for i, b in enumerate(baris) if b["label"] == "Indonesia"), None)
     idv = next((b["nilai"] for b in baris if b["label"] == "Indonesia"), None)
-    t = (f"{baris[0]['label']} ({angka(baris[0]['nilai'], 1)}{satuan}) dan {baris[1]['label']} "
-         f"({angka(baris[1]['nilai'], 1)}{satuan}) tertinggi")
-    if pos:
-        t += f"; Indonesia {angka(idv, 1)}{satuan} di peringkat ke-{pos} dari {len(baris)}"
-    return t + (f". Garis putus-putus = median {len(baris)} ekonomi ({angka(med, 1)}{satuan}), berbobot sama — "
-                "bukan angka dunia." if med is not None else ".")
+    t = f"Indonesia {angka(idv, 1)}{satuan}. " if pos else ""
+    return t + (f"Median {len(baris)} negara dan kawasan yang dipantau {angka(med, 1)}{satuan}; "
+                "rilis terakhir dapat berbeda periode. Median berbobot sama, bukan angka dunia."
+                if med is not None else "Rilis terakhir dapat berbeda periode.")
 
 
 # ------------------------------------------------------------------ Tab 1
@@ -247,7 +245,7 @@ def tab_siklus(k: Konteks, pas: Pasar) -> dict:
             "sumber_hero": f"Sumber: badan statistik nasional via Trading Economics; periode {', '.join(periode)}",
             "legend": ("Tertinggi", "Indonesia", "Lainnya"), "one": one, "donut": dn,
             "mv_judul": "Perubahan Terbesar pada Momentum Produksi Industri",
-            "mv_sub": "Rata-rata 3 bulan terakhir vs 3 bulan sebelumnya, poin persen (+ = membaik)",
+            "mv_sub": "Rata-rata 3 bulan terakhir vs 3 bulan sebelumnya, pp (+ = membaik)",
             "movers": movers(mv, 2, " pp"),
             "mini": _kartu_indonesia(k, [("rs_yoy", "area", "Konsumsi"), ("cons_conf", "bar", "Keyakinan konsumen"),
                                          ("biz_conf", "bar", "Keyakinan bisnis"), ("unemp", "bar", "Tenaga kerja")])}
@@ -301,7 +299,7 @@ def tab_inflasi(k: Konteks, pas: Pasar) -> dict:
                            "Definisi IHK berbeda antarnegara; warna bukan penilaian baik/buruk",
             "legend": ("Tertinggi", "Indonesia", "Lainnya"), "one": one, "donut": dn,
             "mv_judul": "Perubahan Tekanan Inflasi Antarnegara",
-            "mv_sub": "Rata-rata 3 bulan terakhir vs 3 bulan sebelumnya (poin persen)",
+            "mv_sub": "Rata-rata 3 bulan terakhir vs 3 bulan sebelumnya (pp)",
             "movers": movers(mv, 2, " pp"),
             "mini": _kartu_indonesia(k, [("core_yoy", "area", "Inflasi inti"), ("ppi_yoy", "bar", "Harga produsen"),
                                          ("cpi_mtm", "bar", "Inflasi bulanan")])}
@@ -345,9 +343,9 @@ def tab_keuangan(k: Konteks, pas: Pasar, cfg: dict, t_akhir) -> dict:
     turun = int((b["ch_m"] < 0).sum()) if len(b) else 0
     dn = {"judul": "Arah biaya pendanaan pemerintah, sebulan",
           "sub": f"Distribusi {len(b)} pasar obligasi pemerintah menurut perubahan yield 10Y",
-          "items": [("Yield naik (mengetat)", naik, VERM), ("Tetap", len(b) - naik - turun, "#94A3B8"),
-                    ("Yield turun (melonggar)", turun, TEAL)],
-          "tengah": (f"{naik}/{len(b)}", "mengetat"), "sumber": "Sumber: Trading Economics; diolah"}
+          "items": [("Yield naik", naik, VERM), ("Tetap", len(b) - naik - turun, "#94A3B8"),
+                    ("Yield turun", turun, TEAL)],
+          "tengah": (f"{naik}/{len(b)}", "yield naik"), "sumber": "Sumber: Trading Economics; diolah"}
     kom = []
     for c in cfg["komoditas"]:
         r = pas.ambil(c["simbol"])

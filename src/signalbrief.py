@@ -25,6 +25,7 @@ import pandas as pd
 from .dailybrief import seri, tab_inflasi, tab_keuangan, tab_siklus, titik_pasar
 from .infografis import Pasar, angka, bln, e, kfg_infografis, nilai_vs_usd, per
 from .laporan_html import Konteks
+from . import rilis_harian
 
 # ------------------------------------------------------------------ palet (gelap)
 BG, KARTU, GARIS, TEKS, REDUP, REDUP2 = "#090C12", "#111827", "#1E293B", "#F1F5F9", "#94A3B8", "#64748B"
@@ -335,12 +336,15 @@ def _node_indikator(k: Konteks, iid: str, label: str, d=1) -> dict | None:
         return None
     v = float(s["nilai"].iloc[-1])
     f_ = s["frekuensi"].iloc[-1]
-    sat = "" if k.INFO.loc[iid, "satuan"] == "poin" else "%"
+    sat = "" if k.INFO.loc[iid, "satuan"] in ("poin", "indeks") else "%"
     dlt = float(v - s["nilai"].iloc[-2]) if len(s) == 2 else np.nan
     ubah = f"{_tanda(dlt)} {angka(dlt, d, True)} {'poin' if sat == '' else 'pp'}" if pd.notna(dlt) else "–"
     return {"label": label, "nilai": f"{angka(v, d)}{sat}", "ubah": ubah,
             "raw": v, "delta": dlt if pd.notna(dlt) else None,
             "periode": per(s["periode"].iloc[-1], f_), "satuan": sat or "poin",
+            "detail_singkat": (f"{label} Indonesia {angka(v, d)}{sat} ({per(s['periode'].iloc[-1], f_)}), "
+                               f"{_naik_turun(dlt)} {angka(abs(dlt), d)} {'poin' if sat == '' else 'pp'} dari periode sebelumnya."
+                               if pd.notna(dlt) else f"{label} Indonesia {angka(v, d)}{sat} ({per(s['periode'].iloc[-1], f_)})."),
             "detail": (f"{k.INFO.loc[iid, 'nama']} Indonesia {angka(v, d)}{sat} pada {per(s['periode'].iloc[-1], f_)}"
                        + (f", {_naik_turun(dlt)} {angka(abs(dlt), d)} {'poin' if sat == '' else 'pp'} dari periode sebelumnya."
                           if pd.notna(dlt) else "."))}
@@ -499,7 +503,7 @@ def bangun_signal(D: dict, kelompok=None, cohort=True, penulis=None) -> str:
               radar=radar([_dim_ringkas(k, "gdp_yoy", "PDB yoy"), _dim_ringkas(k, "ip_yoy", "Produksi ind."),
                            _dim_ringkas(k, "rs_yoy", "Penjualan ritel"), _dim_ringkas(k, "biz_conf", "Keyakinan bisnis"),
                            _dim_ringkas(k, "cons_conf", "Keyakinan konsumen"), _dim_ringkas(k, "exp_yoy", "Ekspor yoy")]),
-              fl_judul="Survei → produksi → permintaan → tenaga kerja",
+              fl_judul="Keterkaitan aktivitas dan ketenagakerjaan",
               alur=alur([_node_indikator(k, "biz_conf", "Keyakinan bisnis"), _node_indikator(k, "ip_yoy", "Produksi industri"),
                          _node_indikator(k, "rs_yoy", "Penjualan ritel"), _node_indikator(k, "unemp", "Pengangguran")],
                         "ko-gerak indikator siklus bisnis — survei cenderung mendahului produksi, tenaga kerja tertinggal "
@@ -547,7 +551,7 @@ def bangun_signal(D: dict, kelompok=None, cohort=True, penulis=None) -> str:
               radar=radar([_dim_ringkas(k, "cpi_yoy", "IHK yoy"), _dim_ringkas(k, "core_yoy", "Inti yoy"),
                            _dim_ringkas(k, "ppi_yoy", "Produsen yoy"), _dim_ringkas(k, "cpi_mtm", "IHK mtm"),
                            _dim_ringkas(k, "policy", "Suku bunga")]),
-              fl_judul="Harga produsen → inti → umum → suku bunga",
+              fl_judul="Transmisi harga dan respons kebijakan",
               alur=alur([_node_indikator(k, "ppi_yoy", "Harga produsen", 2), _node_indikator(k, "core_yoy", "Inflasi inti", 2),
                          _node_indikator(k, "cpi_yoy", "Inflasi umum", 2), _node_indikator(k, "policy", "BI-Rate", 2)],
                         "penerusan biaya produsen ke harga konsumen (Clark 1995) dan respons suku bunga kebijakan "
@@ -584,9 +588,9 @@ def bangun_signal(D: dict, kelompok=None, cohort=True, penulis=None) -> str:
         t3.update(headline="Yield SBN belum tersedia", hero_periode="", m_label="Yield SBN 10Y", m_nilai="n.a.",
                   m_warna=REDUP, m_delta="")
     t3.update(grafik=grafik_garis(sl3, "D", "%", 2, id_="g3"), legenda=legenda(sl3),
-              sumber_grafik=("Sumber: Trading Economics; harga penutupan harian. Yield naik = biaya pendanaan lebih mahal"
+              sumber_grafik=("Sumber: Trading Economics; harga penutupan harian. Yield naik menambah tekanan pada biaya pendanaan baru"
                              if len(sbn_h) > 12 else "Sumber: Trading Economics. Riwayat harian belum tersedia — titik: setahun lalu, "
-                             "awal tahun, sebulan, seminggu, kemarin, terakhir. Yield naik = biaya pendanaan lebih mahal"))
+                             "awal tahun, sebulan, seminggu, kemarin, terakhir. Yield naik menambah tekanan pada biaya pendanaan baru"))
     # radar tab 3
     b10 = pas.P[(pas.P["kelompok"] == "biaya_pendanaan") & pas.P["negara_id"].isin(k.NEG)] if not pas.P.empty and "kelompok" in pas.P else pd.DataFrame()
     if len(b10):
@@ -604,7 +608,7 @@ def bangun_signal(D: dict, kelompok=None, cohort=True, penulis=None) -> str:
     t3.update(rk_judul="Mata uang kawasan terhadap USD, sebulan",
               rk_sub=t3["sub"], batang=batang(t3["baris"], 0.0, "0%", "%", 2, w_pemimpin=EMERALD),
               rd_judul="Keuangan: posisi Indonesia", radar=radar(dim3),
-              fl_judul="UST 10Y → dolar AS → rupiah → SBN 10Y",
+              fl_judul="Transmisi kondisi keuangan global ke Indonesia",
               alur=alur([_node_pasar(pas, "USGG10YR:IND", "US Treasury 10Y", "yield"), _node_pasar(pas, "DXY:CUR", "Indeks dolar (DXY)", "harga"),
                          _node_pasar(pas, ri["rupiah"], "Rupiah (USD/IDR)", "kurs"), _node_pasar(pas, ri["sbn10"], "SBN 10Y", "yield")],
                         "siklus keuangan global — imbal hasil dan dolar AS memengaruhi arus modal, kurs, dan yield "
@@ -679,7 +683,8 @@ def bangun_signal(D: dict, kelompok=None, cohort=True, penulis=None) -> str:
     demo = ("<div class='demo'>MODE DEMO — angka sintetis untuk uji tampilan. Jangan dikutip.</div>" if D.get("mode") == "demo" else "")
     return HALAMAN.format(judul=f"DAILYBRIEF — {hari}, {bln(sekarang, '%d %b %Y')}", ticker=ticker, hari=e(hari),
                           tgl=e(bln(sekarang, "%d %b %Y")), tombol=tombol, isi=isi, demo=demo, t_pasar=e(t_pasar_txt),
-                          n=n_neg, css=CSS, js=JS)
+                          rilis=rilis_harian.html(D.get("rilis_harian") or rilis_harian.siapkan(D)[0]),
+                          n=n_neg, css=CSS+rilis_harian.CSS, js=JS)
 
 
 CSS = f"""
@@ -816,7 +821,7 @@ HALAMAN = """<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta na
   <div><h1>DAILYBRIEF<span>SIGNAL EDITION</span></h1>
   <div class="meta"><span class="dot">●</span> Global &amp; Indonesia<i>|</i>{hari}, {tgl}<i>|</i>Pasar per {t_pasar}</div></div></div>
  <nav>{tombol}</nav></div></header>
-<main>{demo}{isi}</main>
+<main>{demo}{rilis}{isi}</main>
 <footer><span>DAILYBRIEF — data Trading Economics, diolah DJSEF. {n} negara dan kawasan yang dipantau; median berbobot sama, bukan angka dunia.</span>
 <span><a href="dashboard.html">Dasbor rinci</a> · <a href="infografis.html">Infografis A4</a> · <a href="status.html">Status pembaruan</a></span></footer>
 <script>{js}</script></body></html>"""
