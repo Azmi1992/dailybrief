@@ -63,7 +63,8 @@ def sidik_editorial() -> str:
     akar = Path(__file__).resolve().parents[1]
     h = hashlib.sha256()
     for nama in ("config/gaya_narasi.md", "config/narasi.yaml", "src/narasi_ai.py",
-                 "src/narasi_editorial.py", "src/signalbrief.py", "src/dailybrief.py"):
+                 "src/narasi_editorial.py", "src/signalbrief.py", "src/dailybrief.py",
+                 "src/rilis_harian.py", "src/sumber.py", "pipeline/perbarui.py"):
         h.update(nama.encode())
         h.update((akar / nama).read_bytes())
     return h.hexdigest()[:20]
@@ -106,6 +107,16 @@ def baca_terbit():
     meta = rd("meta.csv")
     sidik = rd("katalog_sidik.csv", dtype=str)
     return obs, meta, sidik
+
+
+def baca_rilis() -> dict:
+    f = AKAR / "state" / "rilis_harian.json"
+    if f.exists():
+        try:
+            return json.loads(f.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            pass
+    return {}
 
 
 def simpan_terbit(D: dict, sidik: pd.DataFrame) -> None:
@@ -330,6 +341,9 @@ def bangun_ulang_dari_terbit(repo: str | None, st: dict) -> bool:
     from src.infografis import bangun_infografis
     from src.laporan_html import bangun
     SITE.mkdir(exist_ok=True)
+    ringkasan = baca_rilis().get("ringkasan")
+    if ringkasan is not None:
+        D["rilis_harian"] = ringkasan  # tanggal terbitan lama dipertahankan
     from src.narasi_ai import PenulisNarasi
     penulis = PenulisNarasi(None, AKAR / "state" / "narasi.json")  # hanya narasi tersimpan
     for nama, fn in [("index.html", lambda: bangun_dailybrief(D, penulis=penulis)), ("infografis.html", lambda: bangun_infografis(D)),
@@ -401,6 +415,11 @@ def jalankan(demo=False, paksa_sapuan=False, pemicu=None) -> dict:
                        "; ".join(t["pesan"] for t in galat[:5]))
 
     revisi, periode_baru = bandingkan(lama_obs, D["obs"])
+    from src import rilis_harian
+    ringkasan, ledger_rilis = rilis_harian.siapkan(D, lama_obs, baca_rilis(), mulai,
+                                                   perubahan=(revisi, periode_baru))
+    D["rilis_harian"] = ringkasan
+    sidik_rilis = rilis_harian.sidik(ringkasan)
     sidik = sidik_data(D)
     pas = D.get("pasar")
     t_pasar = pd.to_datetime(pas["tanggal"], errors="coerce", utc=True).max() if isinstance(pas, pd.DataFrame) and len(pas) else None
@@ -409,6 +428,7 @@ def jalankan(demo=False, paksa_sapuan=False, pemicu=None) -> dict:
 
     versi_editorial = sidik_editorial()
     if (sidik == st.get("sidik_data") and versi_editorial == st.get("sidik_editorial")
+            and sidik_rilis == st.get("sidik_rilis")
             and (SITE / "index.html").exists()):
         return selesai("berhasil_tanpa_perubahan", "berhasil, tidak ada rilis atau harga baru",
                        "Sumber diperiksa; data identik dengan terbitan terakhir — label periode tidak berubah.")
@@ -441,12 +461,19 @@ def jalankan(demo=False, paksa_sapuan=False, pemicu=None) -> dict:
     shutil.rmtree(tmp, ignore_errors=True)
     simpan_terbit(D, sidik_katalog(D.get("katalog")))
     penulis.simpan()
+    ledger_rilis["ringkasan"] = ringkasan
+    (AKAR / "state" / "rilis_harian.json").write_text(
+        json.dumps(ledger_rilis, ensure_ascii=False, indent=1), encoding="utf-8")
     st["narasi"] = penulis.log
     if len(revisi):
         (AKAR / "data" / "revisi").mkdir(parents=True, exist_ok=True)
         revisi.assign(terdeteksi=iso(mulai)).to_csv(AKAR / "data" / "revisi" / f"revisi_{mulai:%Y%m%dT%H%M}.csv", index=False)
     ada_makro = sidik_makro != st.get("sidik_makro")
     st.update({"sidik_data": sidik, "sidik_makro": sidik_makro, "sidik_editorial": versi_editorial,
+               "sidik_rilis": sidik_rilis,
+               "ringkasan_rilis": {"tanggal_wib": ringkasan["hari"], "kalender": ringkasan["cakupan"],
+                                    "rilis": len(ringkasan["rilis"]), "terdeteksi": len(ringkasan["deteksi"]),
+                                    "revisi": len(ringkasan["revisi"])},
                "waktu_pembaruan_berhasil": iso(mulai),
                "pemicu_terbit": pemicu, "periode_data_terbaru": periode_terbaru(D["obs"], pasar_per),
                "rilis_terlambat": rilis_terlambat(D["obs"], jd, pd.Timestamp(mulai).tz_localize(None)),
