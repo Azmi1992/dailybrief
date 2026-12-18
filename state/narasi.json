@@ -1,6 +1,6 @@
 {
  "siklus": {
-  "sidik": "d6b905b000b43e9f",
+  "sidik": "80de3dee1ab87238",
   "model": "gpt-4.1-mini",
   "narasi": {
    "headline": "Pertumbuhan Indonesia menguat di tengah divergensi siklus ekonomi",
@@ -13,7 +13,7 @@
   }
  },
  "keuangan": {
-  "sidik": "5e940295dfdfd97d",
+  "sidik": "5961a52d5ff4d81e",
   "model": "gpt-4.1-mini",
   "narasi": {
    "headline": "Kenaikan yield SBN menambah tekanan pada biaya penerbitan utang baru",
@@ -26,7 +26,7 @@
   }
  },
  "inflasi": {
-  "sidik": "4440905531330c88",
+  "sidik": "6e4ed96584552a07",
   "model": "gpt-4.1-mini",
   "narasi": {
    "headline": "Tekanan inflasi Indonesia mereda; arah suku bunga lintas negara beragam",
