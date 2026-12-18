@@ -1,40 +1,40 @@
 {
  "siklus": {
-  "sidik": "df4fa29a3128fa82",
+  "sidik": "d6b905b000b43e9f",
   "model": "gpt-4.1-mini",
   "narasi": {
    "headline": "Pertumbuhan Indonesia menguat di tengah divergensi siklus ekonomi",
    "deck": "PDB Indonesia tumbuh 5,47% yoy pada TW3 2026, di atas median negara dan kawasan yang dipantau 2,9% pada periode yang sama.",
    "tiga": [
     "Penguatan aktivitas belum merata antarnegara. Sebanyak 7 dari 17 negara menguat dan 6 melemah menurut ringkasan indikator terakhir.",
-    "Produksi dan keyakinan usaha memberikan sinyal berbeda. Produksi industri (yoy) Indonesia 1,7% pada TW2 2026, naik 7,3 pp dari periode sebelumnya. Kepercayaan bisnis Indonesia 11,5 pada TW3 2026, turun 1,5 poin dari periode sebelumnya.",
-    "Kenaikan pengangguran menjadi catatan bagi kualitas ekspansi ekonomi. Tingkat pengangguran Indonesia 4,8% pada TW3 2026, naik 0,1 pp dari periode sebelumnya."
+    "Perbaikan laju produksi belum disertai penguatan keyakinan usaha. Produksi industri Indonesia 1,7% (TW2 2026), naik 7,3 pp dari periode sebelumnya. Keyakinan bisnis Indonesia 11,5 (TW3 2026), turun 1,5 poin dari periode sebelumnya.",
+    "Penguatan pertumbuhan belum disertai penurunan pengangguran. Pengangguran Indonesia 4,8% (TW3 2026), naik 0,1 pp dari periode sebelumnya."
    ]
   }
  },
  "keuangan": {
-  "sidik": "09616ed2a5c3e8c4",
+  "sidik": "5e940295dfdfd97d",
   "model": "gpt-4.1-mini",
   "narasi": {
    "headline": "Kenaikan yield SBN menambah tekanan pada biaya penerbitan utang baru",
    "deck": "SBN 10Y 8,13%, naik 53 bps dalam sebulan.",
    "tiga": [
-    "Arah yield SBN berbeda dari US Treasury. Yield naik di 1 dari 17 negara dan kawasan yang dipantau dalam sebulan. US Treasury 10Y 4,98%, turun 6 bps dalam sebulan.",
-    "Pelemahan rupiah menambah eksposur biaya bagi pelaku dengan kewajiban valuta asing. USD/IDR 18.424; rupiah melemah 0,84% terhadap USD dalam sebulan.",
-    "Pergerakan komoditas memberi eksposur berbeda pada pendapatan ekspor dan biaya input. CPO (Ekspor utama RI) naik 5,27% hari ini; dampaknya bergantung pada posisi ekspor dan kebutuhan impor."
+    "Penurunan yield US Treasury belum tercermin pada SBN domestik. Yield naik di 1 dari 17 pasar obligasi yang dipantau dalam sebulan. US Treasury 10Y 4,98%, turun 7 bps dalam sebulan.",
+    "Depresiasi rupiah meningkatkan nilai kewajiban valas dalam rupiah. USD/IDR 18.412; rupiah melemah 0,78% terhadap USD dalam sebulan.",
+    "Kenaikan harga komoditas ekspor berpotensi menopang nilai ekspor. CPO (Ekspor utama RI) naik 5,27% hari ini. Realisasinya juga ditentukan volume ekspor."
    ]
   }
  },
  "inflasi": {
-  "sidik": "1d0798ced56eb3ff",
+  "sidik": "4440905531330c88",
   "model": "gpt-4.1-mini",
   "narasi": {
    "headline": "Tekanan inflasi Indonesia mereda; arah suku bunga lintas negara beragam",
-   "deck": "Inflasi umum (yoy) Indonesia 3,01% pada Nov 2026, turun 0,22 pp dari periode sebelumnya. Suku bunga kebijakan Indonesia 6,25% pada 16 Des 2026, naik 0,25 pp dari periode sebelumnya.",
+   "deck": "Inflasi umum Indonesia 3,01% (Nov 2026), turun 0,22 pp dari periode sebelumnya. BI-Rate Indonesia 6,25% (16 Des 2026), naik 0,25 pp dari periode sebelumnya.",
    "tiga": [
-    "Disinflasi domestik disertai penurunan inflasi inti. Inflasi inti (yoy) Indonesia 2,41% pada Nov 2026, turun 0,15 pp dari periode sebelumnya.",
-    "Tekanan harga di tingkat produsen meningkat. Harga produsen (yoy) Indonesia 7,15% pada Nov 2026, naik 0,15 pp dari periode sebelumnya.",
-    "Kenaikan suku bunga masih dominan pada negara dan kawasan yang dipantau. Penyesuaian terakhir dalam enam bulan: 2 memangkas, 4 menahan, 11 menaikkan."
+    "Disinflasi domestik disertai penurunan inflasi inti. Inflasi inti Indonesia 2,41% (Nov 2026), turun 0,15 pp dari periode sebelumnya.",
+    "Laju perubahan harga produsen meningkat, sementara inflasi konsumen menurun. Harga produsen Indonesia 7,15% (Nov 2026), naik 0,15 pp dari periode sebelumnya.",
+    "Kenaikan suku bunga lebih dominan lintas negara. Sebanyak 11 dari 17 bank sentral menaikkan suku bunga, berdasarkan penyesuaian terakhir dalam enam bulan."
    ]
   }
  }
