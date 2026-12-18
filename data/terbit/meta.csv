@@ -60,11 +60,11 @@ JPN,biz_conf,Business Confidence,True,Bank of Japan,https://www.boj.or.jp,points
 JPN,cons_conf,Consumer Confidence,True,"Cabinet Office, Japan",https://www.cao.go.jp,points,Monthly,SA,JCOMACF,2026-11-30T00:00:00
 JPN,unemp,Unemployment Rate,True,Ministry of Internal Affairs & Communications,https://www.stat.go.jp,percent,Monthly,SA,JNUE,2026-10-31T00:00:00
 JPN,exp_yoy,Exports YoY,True,"Ministry of Finance, Japan",http://www.mof.go.jp,percent,Monthly,NSA,JPNEXPYOY,2026-11-30T00:00:00
-JPN,cpi_yoy,Inflation Rate,True,Ministry of Internal Affairs & Communications,http://www.stat.go.jp,percent,Monthly,NSA,JNCPIYOY,2026-10-31T00:00:00
-JPN,cpi_mtm,Inflation Rate MoM,True,Statistics Bureau of Japan,https://www.stat.go.jp,percent,Monthly,SA,JAPANINFRATMOM,2026-10-31T00:00:00
-JPN,core_yoy,Core Inflation Rate,True,Statistics Bureau of Japan,https://www.stat.go.jp,percent,Monthly,NSA,JPNCORECPIRATE,2026-10-31T00:00:00
+JPN,cpi_yoy,Inflation Rate,True,Ministry of Internal Affairs & Communications,http://www.stat.go.jp,percent,Monthly,NSA,JNCPIYOY,2026-11-30T00:00:00
+JPN,cpi_mtm,Inflation Rate MoM,True,Statistics Bureau of Japan,https://www.stat.go.jp,percent,Monthly,SA,JAPANINFRATMOM,2026-11-30T00:00:00
+JPN,core_yoy,Core Inflation Rate,True,Statistics Bureau of Japan,https://www.stat.go.jp,percent,Monthly,NSA,JPNCORECPIRATE,2026-11-30T00:00:00
 JPN,ppi_yoy,Producer Prices Change,True,Bank of Japan,https://www.boj.or.jp,percent,Monthly,NSA,JAPANPROPRICHA,2026-11-30T00:00:00
-JPN,policy,Interest Rate,True,Bank of Japan,https://www.boj.or.jp,percent,Daily,,BOJDTR,2026-11-30T00:00:00
+JPN,policy,Interest Rate,True,Bank of Japan,https://www.boj.or.jp,percent,Daily,,BOJDTR,2026-12-18T00:00:00
 JPN,debt_gdp,Government Debt to GDP,True,"Ministry of Finance, Japan",http://www.mof.go.jp,percent of GDP,Yearly,,JPNDebt2GDP,2025-12-31T00:00:00
 JPN,ca_gdp,Current Account to GDP,True,OECD,https://www.oecd.org/,percent of GDP,Yearly,,JPNCA2GDP,2025-12-31T00:00:00
 GBR,gdp_qoq,GDP Growth Rate,True,Office for National Statistics,http://www.ons.gov.uk/,percent,Quarterly,SA,UKGRYBZQ,2026-09-30T00:00:00
@@ -74,7 +74,7 @@ GBR,rs_yoy,Retail Sales YoY,True,Office for National Statistics,http://www.ons.g
 GBR,pmi_mfg,Manufacturing PMI,False,,,,,,,
 GBR,pmi_svc,Services PMI,False,,,,,,,
 GBR,biz_conf,Business Confidence,True,Confederation of British Industry,https://www.cbi.org.uk,points,Quarterly,,EUR1UK,2026-12-31T00:00:00
-GBR,cons_conf,Consumer Confidence,True,GfK Group,https://www.gfk.com,points,Monthly,,UKCCI,2026-11-30T00:00:00
+GBR,cons_conf,Consumer Confidence,True,GfK Group,https://www.gfk.com,points,Monthly,,UKCCI,2026-12-31T00:00:00
 GBR,unemp,Unemployment Rate,True,Office for National Statistics,http://www.ons.gov.uk/,percent,Monthly,,UKUEILOR,2026-10-31T00:00:00
 GBR,exp_yoy,Exports YoY,True,Trading Economics — diolah (yoy dari level),,,M,dihitung dari level Exports (yoy),,
 GBR,cpi_yoy,Inflation Rate,True,Office for National Statistics,http://www.ons.gov.uk/,percent,Monthly,,UKRPCJYR,2026-11-30T00:00:00
@@ -144,10 +144,10 @@ MYS,pmi_svc,Services PMI,False,,,,,,,
 MYS,biz_conf,Business Confidence,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,points,Quarterly,,MIERCSI,2026-12-31T00:00:00
 MYS,cons_conf,Consumer Confidence,True,Oppotus Research,https://www.oppotus.com/,points,Quarterly,,MalaysiaCC,2026-06-30T00:00:00
 MYS,unemp,Unemployment Rate,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent,Monthly,NSA,MAEPRATE,2026-10-31T00:00:00
-MYS,exp_yoy,Exports YoY,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent,Monthly,,MYSEXPYOY,2026-10-31T00:00:00
-MYS,cpi_yoy,Inflation Rate,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent,Monthly,2010=100,MACPIYOY,2026-10-31T00:00:00
-MYS,cpi_mtm,Inflation Rate MoM,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent,Monthly,2010=100,MALAYSIAINFRATMOM,2026-10-31T00:00:00
-MYS,core_yoy,Core Inflation Rate,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent,Monthly,,MALAYSIACORINFRAT,2026-10-31T00:00:00
+MYS,exp_yoy,Exports YoY,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent,Monthly,,MYSEXPYOY,2026-11-30T00:00:00
+MYS,cpi_yoy,Inflation Rate,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent,Monthly,2010=100,MACPIYOY,2026-11-30T00:00:00
+MYS,cpi_mtm,Inflation Rate MoM,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent,Monthly,2010=100,MALAYSIAINFRATMOM,2026-11-30T00:00:00
+MYS,core_yoy,Core Inflation Rate,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent,Monthly,,MALAYSIACORINFRAT,2026-11-30T00:00:00
 MYS,ppi_yoy,Producer Prices Change,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent,Monthly,"2010=100, NSA",MALAYSIAPROPRICHA,2026-10-31T00:00:00
 MYS,policy,Interest Rate,True,Central Bank of Malaysia,http://www.bnm.gov.my,percent,Daily,,MAOPRATE,2026-11-05T00:00:00
 MYS,debt_gdp,Government Debt to GDP,True,"Ministry of Finance, Malaysia",https://www.mof.gov.my/portal/en,percent of GDP,Yearly,,MYSDebt2GDP,2025-12-31T00:00:00
