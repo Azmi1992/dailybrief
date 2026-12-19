@@ -517,30 +517,10 @@
   }
  ],
  "ringkasan": {
-  "hari": "2026-12-19",
+  "hari": "2026-12-20",
   "cakupan": "tidak_tersedia",
   "rilis": [],
-  "deteksi": [
-   {
-    "negara_id": "CAN",
-    "negara": "Kanada",
-    "indikator_id": "rs_yoy",
-    "indikator": "Penjualan ritel (yoy)",
-    "satuan": "percent",
-    "sumber": "Statistics Canada",
-    "url": "http://www.statcan.gc.ca",
-    "terdeteksi_utc": "2026-12-18T19:45:11+00:00",
-    "id": "deteksi|2026-12-19|CAN|rs_yoy|2026-10-31T00:00:00|6.1",
-    "jenis": "deteksi",
-    "tanggal_utc": "2026-12-18T19:45:11+00:00",
-    "nilai": 6.1,
-    "sebelumnya": 7.5,
-    "nilai_lama": null,
-    "referensi": "Okt 2026",
-    "periode": "2026-10-31T00:00:00",
-    "acara": "Penjualan ritel (yoy)"
-   }
-  ],
+  "deteksi": [],
   "revisi": [],
   "mode": "te"
  }
