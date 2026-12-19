@@ -143,15 +143,23 @@
    "label": "berhasil, rilis/revisi baru diterbitkan",
    "ringkas": "2 seri berubah sidiknya; 1 observasi baru; 0 revisi; 0 peringatan validasi; cache 35 tarikan baru",
    "durasi_detik": 33
+  },
+  {
+   "waktu": "2026-12-19T00:28:38+00:00",
+   "pemicu": "jadwal otomatis",
+   "hasil": "berhasil_terbit",
+   "label": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
+   "ringkas": "0 seri berubah sidiknya; 0 observasi baru; 0 revisi; 0 peringatan validasi; cache 29 tarikan baru",
+   "durasi_detik": 33
   }
  ],
  "kegagalan_terbuka": [],
  "gagal_beruntun": 0,
  "jadwal_cron": "17 */3 * * *",
  "batas_terlambat_jam": 4.5,
- "waktu_pemeriksaan_terakhir": "2026-12-18T19:45:11+00:00",
+ "waktu_pemeriksaan_terakhir": "2026-12-19T00:28:38+00:00",
  "hasil_pemeriksaan_terakhir": "berhasil_terbit",
- "label_hasil": "berhasil, rilis/revisi baru diterbitkan",
+ "label_hasil": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
  "gagal_sejak": null,
  "pesan_kegagalan": null,
  "diagnosis_kunci": {
@@ -161,9 +169,9 @@
   "baris_di_secret": 1
  },
  "temuan_validasi_terakhir": [],
- "sidik_data": "4cf6b96b7f74f502",
+ "sidik_data": "d81ffc816c0deb7c",
  "sidik_makro": "805f2224bdc0cff1",
- "waktu_pembaruan_berhasil": "2026-12-18T19:45:11+00:00",
+ "waktu_pembaruan_berhasil": "2026-12-19T00:28:38+00:00",
  "pemicu_terbit": "jadwal otomatis",
  "periode_data_terbaru": {
   "biz_conf": {
@@ -280,7 +288,7 @@
   },
   "_pasar": {
    "nama": "Harga pasar",
-   "periode": "2026-12-18T19:45:22.183000+00:00"
+   "periode": "2026-12-19T00:28:47.477000+00:00"
   }
  },
  "rilis_terlambat": [
@@ -288,79 +296,66 @@
    "negara_id": "SAU",
    "indikator_id": "cons_conf",
    "periode_terakhir": "2026-06",
-   "lewat_hari": 95
+   "lewat_hari": 96
   },
   {
    "negara_id": "BRA",
    "indikator_id": "core_yoy",
    "periode_terakhir": "2026-08",
-   "lewat_hari": 34
+   "lewat_hari": 35
   },
   {
    "negara_id": "IDN",
    "indikator_id": "ip_yoy",
    "periode_terakhir": "2026-06",
-   "lewat_hari": 4
+   "lewat_hari": 5
   },
   {
    "negara_id": "MYS",
    "indikator_id": "cons_conf",
    "periode_terakhir": "2026-06",
-   "lewat_hari": 4
+   "lewat_hari": 5
   },
   {
    "negara_id": "SAU",
    "indikator_id": "unemp",
    "periode_terakhir": "2026-06",
-   "lewat_hari": 4
+   "lewat_hari": 5
   },
   {
    "negara_id": "CAN",
    "indikator_id": "ip_yoy",
    "periode_terakhir": "2026-09",
-   "lewat_hari": 3
+   "lewat_hari": 4
   },
   {
    "negara_id": "CHN",
    "indikator_id": "cons_conf",
    "periode_terakhir": "2026-09",
-   "lewat_hari": 3
+   "lewat_hari": 4
   },
   {
    "negara_id": "IND",
    "indikator_id": "rs_yoy",
    "periode_terakhir": "2026-09",
-   "lewat_hari": 3
+   "lewat_hari": 4
   },
   {
    "negara_id": "SAU",
    "indikator_id": "exp_yoy",
    "periode_terakhir": "2026-09",
-   "lewat_hari": 3
+   "lewat_hari": 4
   },
   {
    "negara_id": "THA",
    "indikator_id": "rs_yoy",
    "periode_terakhir": "2026-09",
-   "lewat_hari": 3
+   "lewat_hari": 4
   }
  ],
- "seri_berubah": [
-  {
-   "negara_id": "USA",
-   "indikator": "Consumer Confidence",
-   "jenis": "revisi/nilai berubah",
-   "periode": "2026-12-31"
-  },
-  {
-   "negara_id": "CAN",
-   "indikator": "Retail Sales YoY",
-   "jenis": "rilis baru",
-   "periode": "2026-10-31"
-  }
- ],
+ "seri_berubah": [],
  "revisi_terdeteksi": 0,
- "observasi_baru": 1,
+ "observasi_baru": 0,
  "peringatan_sumber": [],
  "waktu_data_makro_berubah": "2026-12-18T19:45:11+00:00",
  "narasi": [
