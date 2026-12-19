@@ -175,13 +175,21 @@
    "label": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
    "ringkas": "0 seri berubah sidiknya; 0 observasi baru; 0 revisi; 0 peringatan validasi; cache 29 tarikan baru",
    "durasi_detik": 27
+  },
+  {
+   "waktu": "2026-12-19T23:51:54+00:00",
+   "pemicu": "jadwal otomatis",
+   "hasil": "berhasil_terbit",
+   "label": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
+   "ringkas": "0 seri berubah sidiknya; 0 observasi baru; 0 revisi; 0 peringatan validasi; cache 29 tarikan baru",
+   "durasi_detik": 36
   }
  ],
  "kegagalan_terbuka": [],
  "gagal_beruntun": 0,
  "jadwal_cron": "17 */3 * * *",
  "batas_terlambat_jam": 4.5,
- "waktu_pemeriksaan_terakhir": "2026-12-19T19:06:39+00:00",
+ "waktu_pemeriksaan_terakhir": "2026-12-19T23:51:54+00:00",
  "hasil_pemeriksaan_terakhir": "berhasil_terbit",
  "label_hasil": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
  "gagal_sejak": null,
@@ -193,9 +201,9 @@
   "baris_di_secret": 1
  },
  "temuan_validasi_terakhir": [],
- "sidik_data": "f22fcae2fb652b5f",
+ "sidik_data": "f3bcfb4bd7673628",
  "sidik_makro": "805f2224bdc0cff1",
- "waktu_pembaruan_berhasil": "2026-12-19T19:06:39+00:00",
+ "waktu_pembaruan_berhasil": "2026-12-19T23:51:54+00:00",
  "pemicu_terbit": "jadwal otomatis",
  "periode_data_terbaru": {
   "biz_conf": {
@@ -312,7 +320,7 @@
   },
   "_pasar": {
    "nama": "Harga pasar",
-   "periode": "2026-12-19T19:06:45.833000+00:00"
+   "periode": "2026-12-19T23:52:04.810000+00:00"
   }
  },
  "rilis_terlambat": [
@@ -396,7 +404,7 @@
   {
    "tab": "keuangan",
    "hasil": "ai",
-   "keterangan": "tersimpan (gpt-4.1-mini)"
+   "keterangan": "baru (gpt-4.1-mini)"
   }
  ],
  "sidik_editorial": "8b03aaef39feff3338d1",
