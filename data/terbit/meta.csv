@@ -131,7 +131,7 @@ KOR,exp_yoy,Exports YoY,True,"Ministry of Trade, Industry & Energy (MOTIE)",http
 KOR,cpi_yoy,Inflation Rate,True,Statistics Korea,http://kostat.go.kr,percent,Monthly,NSA,KOCPIYOY,2026-11-30T00:00:00
 KOR,cpi_mtm,Inflation Rate MoM,True,Statistics Korea,http://kostat.go.kr,percent,Monthly,NSA,SOUTHKOREINFRATMOM,2026-11-30T00:00:00
 KOR,core_yoy,Core Inflation Rate,True,Statistics Korea,http://kostat.go.kr,percent,Monthly,"2015=100, NSA",KORCORECPIRATE,2026-11-30T00:00:00
-KOR,ppi_yoy,Producer Prices Change,True,The Bank of Korea,https://www.bok.or.kr,percent,Monthly,"2020=100, NSA",SOUTHKOREPROPRICHA,2026-10-31T00:00:00
+KOR,ppi_yoy,Producer Prices Change,True,The Bank of Korea,https://www.bok.or.kr,percent,Monthly,"2020=100, NSA",SOUTHKOREPROPRICHA,2026-11-30T00:00:00
 KOR,policy,Interest Rate,True,The Bank of Korea,https://www.bok.or.kr,percent,Daily,,KORP7DR,2026-12-31T00:00:00
 KOR,debt_gdp,Government Debt to GDP,True,"Ministry of Strategy and Finance, South Korea",http://english.moef.go.kr/,percent of GDP,Yearly,,KORDebt2GDP,2025-12-31T00:00:00
 KOR,ca_gdp,Current Account to GDP,True,The Bank of Korea,https://www.bok.or.kr,percent of GDP,Yearly,,KORCA2GDP,2025-12-31T00:00:00
