@@ -60,6 +60,25 @@
    "acara": "Penjualan ritel (yoy)"
   },
   {
+   "negara_id": "CHN",
+   "negara": "Tiongkok",
+   "indikator_id": "policy",
+   "indikator": "Suku bunga kebijakan",
+   "satuan": "percent",
+   "sumber": "People's Bank of China",
+   "url": "http://www.pbc.gov.cn/",
+   "terdeteksi_utc": "2026-12-21T05:34:44+00:00",
+   "id": "deteksi|2026-12-21|CHN|policy|2026-12-21T00:00:00|3.0",
+   "jenis": "deteksi",
+   "tanggal_utc": "2026-12-21T05:34:44+00:00",
+   "nilai": 3.0,
+   "sebelumnya": 3.0,
+   "nilai_lama": null,
+   "referensi": "21 Des 2026",
+   "periode": "2026-12-21T00:00:00",
+   "acara": "Suku bunga kebijakan"
+  },
+  {
    "negara_id": "GBR",
    "negara": "Inggris",
    "indikator_id": "rs_yoy",
@@ -520,7 +539,27 @@
   "hari": "2026-12-21",
   "cakupan": "tidak_tersedia",
   "rilis": [],
-  "deteksi": [],
+  "deteksi": [
+   {
+    "negara_id": "CHN",
+    "negara": "Tiongkok",
+    "indikator_id": "policy",
+    "indikator": "Suku bunga kebijakan",
+    "satuan": "percent",
+    "sumber": "People's Bank of China",
+    "url": "http://www.pbc.gov.cn/",
+    "terdeteksi_utc": "2026-12-21T05:34:44+00:00",
+    "id": "deteksi|2026-12-21|CHN|policy|2026-12-21T00:00:00|3.0",
+    "jenis": "deteksi",
+    "tanggal_utc": "2026-12-21T05:34:44+00:00",
+    "nilai": 3.0,
+    "sebelumnya": 3.0,
+    "nilai_lama": null,
+    "referensi": "21 Des 2026",
+    "periode": "2026-12-21T00:00:00",
+    "acara": "Suku bunga kebijakan"
+   }
+  ],
   "revisi": [],
   "mode": "te"
  }

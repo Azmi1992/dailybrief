@@ -47,7 +47,7 @@ CHN,cpi_yoy,Inflation Rate,True,National Bureau of Statistics of China,http://ww
 CHN,cpi_mtm,Inflation Rate MoM,True,National Bureau of Statistics of China,http://www.stats.gov.cn/,percent,Monthly,,CHINAINFRATMOM,2026-11-30T00:00:00
 CHN,core_yoy,Core Inflation Rate,True,National Bureau of Statistics of China,http://www.stats.gov.cn/,percent,Monthly,NSA,CHINACORINFRAT,2026-11-30T00:00:00
 CHN,ppi_yoy,Producer Prices Change,True,National Bureau of Statistics of China,http://www.stats.gov.cn/,percent,Monthly,NSA,CHINAPROPRICHA,2026-11-30T00:00:00
-CHN,policy,Interest Rate,True,People's Bank of China,http://www.pbc.gov.cn/,percent,Daily,,CHLR12M,2026-11-20T00:00:00
+CHN,policy,Interest Rate,True,People's Bank of China,http://www.pbc.gov.cn/,percent,Daily,,CHLR12M,2026-12-21T00:00:00
 CHN,debt_gdp,Government Debt to GDP,True,IMF,https://www.imf.org,percent of GDP,Yearly,,CHNDebt2GDP,2025-12-31T00:00:00
 CHN,ca_gdp,Current Account to GDP,True,"State Administration of Foreign Exchange, China",http://www.safe.gov.cn/,percent of GDP,Yearly,,CHNCA2GDP,2025-12-31T00:00:00
 JPN,gdp_qoq,GDP Growth Rate,True,"Cabinet Office, Japan",https://www.cao.go.jp,percent,Quarterly,SA,JGDPAGDP,2026-09-30T00:00:00
