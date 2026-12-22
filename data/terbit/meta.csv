@@ -217,7 +217,7 @@ SGP,cpi_yoy,Inflation Rate,True,Statistics Singapore,https://www.singstat.gov.sg
 SGP,cpi_mtm,Inflation Rate MoM,True,Statistics Singapore,https://www.singstat.gov.sg/,percent,Monthly,"2024=100, NSA",SINGAPOREINFRATMOM,2026-10-31T00:00:00
 SGP,core_yoy,Core Inflation Rate,True,Monetary Authority of Singapore,https://www.mas.gov.sg/,percent,Monthly,NSA,SGPCORECPIRATE,2026-10-31T00:00:00
 SGP,ppi_yoy,Producer Prices Change,True,Statistics Singapore,https://www.singstat.gov.sg/,percent,Monthly,"2023=100, NSA",SINGAPOREPROPRICHA,2026-10-31T00:00:00
-SGP,policy,Interest Rate,True,Monetary Authority of Singapore,https://www.mas.gov.sg/,percent,Daily,,SIBCON,2026-12-21T00:00:00
+SGP,policy,Interest Rate,True,Monetary Authority of Singapore,https://www.mas.gov.sg/,percent,Daily,,SIBCON,2026-12-22T00:00:00
 SGP,debt_gdp,Government Debt to GDP,True,Government of Singapore,https://www.gov.sg/,percent of GDP,Yearly,,SGPDebt2GDP,2025-12-31T00:00:00
 SGP,ca_gdp,Current Account to GDP,True,Statistics Singapore,https://www.singstat.gov.sg/,percent of GDP,Yearly,,SGPCA2GDP,2025-12-31T00:00:00
 AUS,gdp_qoq,GDP Growth Rate,True,Australian Bureau of Statistics,http://www.abs.gov.au,percent,Quarterly,,AUNAGDPC,2026-09-30T00:00:00
@@ -261,7 +261,7 @@ BRA,rs_yoy,Retail Sales YoY,True,Instituto Brasileiro de Geografia e Estatístic
 BRA,pmi_mfg,Manufacturing PMI,False,,,,,,,
 BRA,pmi_svc,Services PMI,False,,,,,,,
 BRA,biz_conf,Business Confidence,True,Confederacao Nacional da Industria (CNI),http://www.portaldaindustria.com.br,points,Monthly,,BRLBC,2026-12-31T00:00:00
-BRA,cons_conf,Consumer Confidence,True,FGV - Fundaçao Getulio Vargas,https://portal.fgv.br/en,points,Monthly,SA,BZCCI,2026-11-30T00:00:00
+BRA,cons_conf,Consumer Confidence,True,FGV - Fundaçao Getulio Vargas,https://portal.fgv.br/en,points,Monthly,SA,BZCCI,2026-12-31T00:00:00
 BRA,unemp,Unemployment Rate,True,Instituto Brasileiro de Geografia e Estatística (IBGE),http://www.ibge.gov.br,percent,Monthly,NSA,BZUETOTN,2026-10-31T00:00:00
 BRA,exp_yoy,Exports YoY,True,Trading Economics — diolah (yoy dari level),,,M,dihitung dari level Exports (yoy),,
 BRA,cpi_yoy,Inflation Rate,True,Instituto Brasileiro de Geografia e Estatística (IBGE),https://www.ibge.gov.br,percent,Monthly,,BZPIIPCY,2026-11-30T00:00:00
