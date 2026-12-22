@@ -98,6 +98,25 @@
    "acara": "Suku bunga kebijakan"
   },
   {
+   "negara_id": "CHN",
+   "negara": "Tiongkok",
+   "indikator_id": "cons_conf",
+   "indikator": "Kepercayaan konsumen",
+   "satuan": "points",
+   "sumber": "Organisation for Economic Co-operation and Development",
+   "url": "https://www.oecd.org/",
+   "terdeteksi_utc": "2026-12-22T06:41:22+00:00",
+   "id": "deteksi|2026-12-22|CHN|cons_conf|2026-10-31T00:00:00|89.8",
+   "jenis": "deteksi",
+   "tanggal_utc": "2026-12-22T06:41:22+00:00",
+   "nilai": 89.8,
+   "sebelumnya": 89.0,
+   "nilai_lama": null,
+   "referensi": "Okt 2026",
+   "periode": "2026-10-31T00:00:00",
+   "acara": "Kepercayaan konsumen"
+  },
+  {
    "negara_id": "KOR",
    "negara": "Korea Selatan",
    "indikator_id": "ppi_yoy",
@@ -575,6 +594,25 @@
   {
    "negara_id": "KOR",
    "negara": "Korea Selatan",
+   "indikator_id": "exp_yoy",
+   "indikator": "Ekspor (nilai, yoy)*",
+   "satuan": "percent",
+   "sumber": "Ministry of Trade, Industry & Energy (MOTIE)",
+   "url": "http://english.motie.go.kr",
+   "terdeteksi_utc": "2026-12-22T06:41:22+00:00",
+   "id": "revisi|2026-12-22|KOR|exp_yoy|2026-11-30T00:00:00|100.3",
+   "jenis": "revisi",
+   "tanggal_utc": "2026-12-22T06:41:22+00:00",
+   "nilai": 100.3,
+   "sebelumnya": 93.9,
+   "nilai_lama": 100.2,
+   "referensi": "Nov 2026",
+   "periode": "2026-11-30T00:00:00",
+   "acara": "Ekspor (nilai, yoy)*"
+  },
+  {
+   "negara_id": "KOR",
+   "negara": "Korea Selatan",
    "indikator_id": "ppi_yoy",
    "indikator": "Harga produsen (yoy)",
    "satuan": "percent",
@@ -598,6 +636,25 @@
   "rilis": [],
   "deteksi": [
    {
+    "negara_id": "CHN",
+    "negara": "Tiongkok",
+    "indikator_id": "cons_conf",
+    "indikator": "Kepercayaan konsumen",
+    "satuan": "points",
+    "sumber": "Organisation for Economic Co-operation and Development",
+    "url": "https://www.oecd.org/",
+    "terdeteksi_utc": "2026-12-22T06:41:22+00:00",
+    "id": "deteksi|2026-12-22|CHN|cons_conf|2026-10-31T00:00:00|89.8",
+    "jenis": "deteksi",
+    "tanggal_utc": "2026-12-22T06:41:22+00:00",
+    "nilai": 89.8,
+    "sebelumnya": 89.0,
+    "nilai_lama": null,
+    "referensi": "Okt 2026",
+    "periode": "2026-10-31T00:00:00",
+    "acara": "Kepercayaan konsumen"
+   },
+   {
     "negara_id": "KOR",
     "negara": "Korea Selatan",
     "indikator_id": "ppi_yoy",
@@ -618,6 +675,25 @@
    }
   ],
   "revisi": [
+   {
+    "negara_id": "KOR",
+    "negara": "Korea Selatan",
+    "indikator_id": "exp_yoy",
+    "indikator": "Ekspor (nilai, yoy)*",
+    "satuan": "percent",
+    "sumber": "Ministry of Trade, Industry & Energy (MOTIE)",
+    "url": "http://english.motie.go.kr",
+    "terdeteksi_utc": "2026-12-22T06:41:22+00:00",
+    "id": "revisi|2026-12-22|KOR|exp_yoy|2026-11-30T00:00:00|100.3",
+    "jenis": "revisi",
+    "tanggal_utc": "2026-12-22T06:41:22+00:00",
+    "nilai": 100.3,
+    "sebelumnya": 93.9,
+    "nilai_lama": 100.2,
+    "referensi": "Nov 2026",
+    "periode": "2026-11-30T00:00:00",
+    "acara": "Ekspor (nilai, yoy)*"
+   },
    {
     "negara_id": "KOR",
     "negara": "Korea Selatan",

@@ -40,7 +40,7 @@ CHN,rs_yoy,Retail Sales YoY,True,National Bureau of Statistics of China,http://w
 CHN,pmi_mfg,Manufacturing PMI,False,,,,,,,
 CHN,pmi_svc,Services PMI,False,,,,,,,
 CHN,biz_conf,Business Confidence,True,National Bureau of Statistics of China,http://www.stats.gov.cn/,points,Monthly,,CHBUBCIN,2026-11-30T00:00:00
-CHN,cons_conf,Consumer Confidence,True,Organisation for Economic Co-operation and Development,https://www.oecd.org/,points,Monthly,,CHCSCONF,2026-09-30T00:00:00
+CHN,cons_conf,Consumer Confidence,True,Organisation for Economic Co-operation and Development,https://www.oecd.org/,points,Monthly,,CHCSCONF,2026-10-31T00:00:00
 CHN,unemp,Unemployment Rate,True,National Bureau of Statistics of China,http://www.stats.gov.cn/,percent,Monthly,,CNUERATE,2026-11-30T00:00:00
 CHN,exp_yoy,Exports YoY,True,General Administration of Customs,http://www.customs.gov.cn,percent,Monthly,NSA,CHNEXPYOY,2026-11-30T00:00:00
 CHN,cpi_yoy,Inflation Rate,True,National Bureau of Statistics of China,http://www.stats.gov.cn/,percent,Monthly,,CNCPIYOY,2026-11-30T00:00:00
