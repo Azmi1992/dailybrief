@@ -255,15 +255,23 @@
    "label": "berhasil, rilis/revisi baru diterbitkan",
    "ringkas": "4 seri berubah sidiknya; 1 observasi baru; 7 revisi; 0 peringatan validasi; cache 41 tarikan baru",
    "durasi_detik": 48
+  },
+  {
+   "waktu": "2026-12-22T23:02:37+00:00",
+   "pemicu": "jadwal otomatis",
+   "hasil": "berhasil_terbit",
+   "label": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
+   "ringkas": "0 seri berubah sidiknya; 0 observasi baru; 0 revisi; 0 peringatan validasi; cache 29 tarikan baru",
+   "durasi_detik": 35
   }
  ],
  "kegagalan_terbuka": [],
  "gagal_beruntun": 0,
  "jadwal_cron": "17 */3 * * *",
  "batas_terlambat_jam": 4.5,
- "waktu_pemeriksaan_terakhir": "2026-12-22T16:43:46+00:00",
+ "waktu_pemeriksaan_terakhir": "2026-12-22T23:02:37+00:00",
  "hasil_pemeriksaan_terakhir": "berhasil_terbit",
- "label_hasil": "berhasil, rilis/revisi baru diterbitkan",
+ "label_hasil": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
  "gagal_sejak": null,
  "pesan_kegagalan": null,
  "diagnosis_kunci": {
@@ -273,9 +281,9 @@
   "baris_di_secret": 1
  },
  "temuan_validasi_terakhir": [],
- "sidik_data": "bf05e3cc58c01f63",
+ "sidik_data": "e5eca371a48bbf53",
  "sidik_makro": "3d8f9af9a644c8c7",
- "waktu_pembaruan_berhasil": "2026-12-22T16:43:46+00:00",
+ "waktu_pembaruan_berhasil": "2026-12-22T23:02:37+00:00",
  "pemicu_terbit": "jadwal otomatis",
  "periode_data_terbaru": {
   "biz_conf": {
@@ -392,7 +400,7 @@
   },
   "_pasar": {
    "nama": "Harga pasar",
-   "periode": "2026-12-22T16:44:00.110000+00:00"
+   "periode": "2026-12-22T23:02:52.533000+00:00"
   }
  },
  "rilis_terlambat": [
@@ -451,34 +459,9 @@
    "lewat_hari": 7
   }
  ],
- "seri_berubah": [
-  {
-   "negara_id": "GBR",
-   "indikator": "GDP Annual Growth Rate",
-   "jenis": "revisi/nilai berubah",
-   "periode": "2026-09-30"
-  },
-  {
-   "negara_id": "GBR",
-   "indikator": "GDP Growth Rate",
-   "jenis": "revisi/nilai berubah",
-   "periode": "2026-09-30"
-  },
-  {
-   "negara_id": "SGP",
-   "indikator": "Interest Rate",
-   "jenis": "rilis baru",
-   "periode": "2026-12-22"
-  },
-  {
-   "negara_id": "BRA",
-   "indikator": "Consumer Confidence",
-   "jenis": "rilis baru",
-   "periode": "2026-12-31"
-  }
- ],
- "revisi_terdeteksi": 7,
- "observasi_baru": 1,
+ "seri_berubah": [],
+ "revisi_terdeteksi": 0,
+ "observasi_baru": 0,
  "peringatan_sumber": [],
  "waktu_data_makro_berubah": "2026-12-22T16:43:46+00:00",
  "narasi": [
@@ -490,7 +473,7 @@
   {
    "tab": "inflasi",
    "hasil": "ai",
-   "keterangan": "baru (gpt-4.1-mini)"
+   "keterangan": "tersimpan (gpt-4.1-mini)"
   },
   {
    "tab": "keuangan",
@@ -499,12 +482,12 @@
   }
  ],
  "sidik_editorial": "8b03aaef39feff3338d1",
- "sidik_rilis": "72b0d1df4413e0773488",
+ "sidik_rilis": "4d14ea1e175c682c07a2",
  "ringkasan_rilis": {
-  "tanggal_wib": "2026-12-22",
+  "tanggal_wib": "2026-12-23",
   "kalender": "tidak_tersedia",
   "rilis": 0,
-  "terdeteksi": 3,
-  "revisi": 9
+  "terdeteksi": 0,
+  "revisi": 0
  }
 }

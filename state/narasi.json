@@ -13,15 +13,15 @@
   }
  },
  "keuangan": {
-  "sidik": "3b23bbe55f9b8042",
+  "sidik": "3e8d620283059579",
   "model": "gpt-4.1-mini",
   "narasi": {
    "headline": "Kenaikan yield SBN menambah tekanan pada biaya penerbitan utang baru",
    "deck": "SBN 10Y 8,13%, naik 42 bps dalam sebulan.",
    "tiga": [
     "Pergerakan obligasi pemerintah lintas negara memberi konteks bagi pembiayaan domestik. Yield naik di 6 dari 17 pasar obligasi yang dipantau dalam sebulan. US Treasury 10Y 5,03%, naik 8 bps dalam sebulan.",
-    "Depresiasi rupiah meningkatkan nilai kewajiban valas dalam rupiah. USD/IDR 18.402; rupiah melemah 1,18% terhadap USD dalam sebulan.",
-    "Kenaikan harga komoditas impor berpotensi menambah biaya produksi. Minyak Brent (Impor migas & subsidi) naik 3,09% hari ini. Dampaknya bergantung pada kebutuhan impor dan kontrak pembelian."
+    "Depresiasi rupiah meningkatkan nilai kewajiban valas dalam rupiah. USD/IDR 18.415; rupiah melemah 1,25% terhadap USD dalam sebulan.",
+    "Kenaikan harga komoditas impor berpotensi menambah biaya produksi. Minyak Brent (Impor migas & subsidi) naik 3,71% hari ini. Dampaknya bergantung pada kebutuhan impor dan kontrak pembelian."
    ]
   }
  },
