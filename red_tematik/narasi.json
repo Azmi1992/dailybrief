@@ -1,12 +1,12 @@
 {
- "sidik": "9db2221e0ab4a002",
+ "sidik": "a4ceb3042f749c34",
  "kunci": "Triwulan II-2026|5.29|rt:5.06:2.67|investasi:6.87:2.06|pemerintah:15.97:1.07|ekspor:4.13:0.99|impor:8.82:-1.77|jasa:6.22:2.89|manufaktur:4.52:0.90|utilitas:7.02:0.73|pertanian:3.80:0.46|pertambangan:-1.64:-0.11",
  "model": "gpt-6.2-sol",
- "dibuat": "2026-12-23T04:43Z",
- "judul": "Permintaan domestik menopang pertumbuhan, sementara ekspor neto menahannya",
- "paragraf": "Ekonomi tumbuh 5,29% pada Triwulan II-2026 dengan ditopang permintaan domestik, tetapi sebagian permintaan itu dipenuhi melalui impor dan ekspor neto menahan pertumbuhan. Permintaan domestik memberi andil 5,81 pp, sedangkan andil ekspor neto tercatat −0,78 pp. Manufaktur tumbuh 4,52%, di bawah pertumbuhan PDB. Karena itu, kebijakan perlu memprioritaskan penguatan kapasitas produksi manufaktur agar pemasok dalam negeri dapat memenuhi lebih banyak permintaan domestik.",
+ "dibuat": "2026-12-23T06:18Z",
+ "judul": "Kapasitas produksi dalam negeri perlu mengimbangi permintaan domestik",
+ "paragraf": "Pertumbuhan bertumpu pada permintaan domestik, dengan manufaktur tertinggal dan ekspor neto menahan laju ekonomi. Ekonomi tumbuh 5,29% pada Triwulan II-2026, ditopang andil permintaan domestik sebesar 5,81 pp. Manufaktur tumbuh 4,52%, di bawah laju ekonomi, dan investasi mesin tumbuh 1,32%, jauh di bawah investasi keseluruhan. Produsen dapat memenuhi lebih banyak pesanan apabila pemasangan mesin menambah kapasitas. Kebijakan dapat diarahkan untuk membedakan kendala pembiayaan dari hambatan pelaksanaan investasi sebelum memilih instrumen, dengan keberhasilan diukur dari tambahan kapasitas produksi.",
  "naskah": {
-  "judul": "Permintaan domestik menopang pertumbuhan, sementara ekspor neto menahannya",
-  "paragraf": "Ekonomi tumbuh {pdb} pada {periode} dengan ditopang permintaan domestik, tetapi sebagian permintaan itu dipenuhi melalui impor dan ekspor neto menahan pertumbuhan. Permintaan domestik memberi andil {domestik_andil}, sedangkan andil ekspor neto tercatat {neto_andil}. Manufaktur tumbuh {manufaktur_tumbuh}, di bawah pertumbuhan PDB. Karena itu, kebijakan perlu memprioritaskan penguatan kapasitas produksi manufaktur agar pemasok dalam negeri dapat memenuhi lebih banyak permintaan domestik."
+  "judul": "Kapasitas produksi dalam negeri perlu mengimbangi permintaan domestik",
+  "paragraf": "Pertumbuhan bertumpu pada permintaan domestik, dengan manufaktur tertinggal dan ekspor neto menahan laju ekonomi. Ekonomi tumbuh {pdb} pada {periode}, ditopang andil permintaan domestik sebesar {domestik_andil}. Manufaktur tumbuh {manufaktur_tumbuh}, di bawah laju ekonomi, dan investasi mesin tumbuh {mesin_tumbuh}, jauh di bawah investasi keseluruhan. Produsen dapat memenuhi lebih banyak pesanan apabila pemasangan mesin menambah kapasitas. Kebijakan dapat diarahkan untuk membedakan kendala pembiayaan dari hambatan pelaksanaan investasi sebelum memilih instrumen, dengan keberhasilan diukur dari tambahan kapasitas produksi."
  }
 }
