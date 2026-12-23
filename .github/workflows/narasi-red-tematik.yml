@@ -1,0 +1,51 @@
+# Menulis narasi Beranda portal RED Tematik dengan ChatGPT bila data portal berubah.
+# Dijalankan di repositori ini karena OPENAI_API_KEY tersimpan di sini; kunci tidak disalin ke tempat lain.
+name: Narasi RED Tematik
+
+on:
+  push:
+    branches: [main, claude/narasi-red-tematik]
+    paths:
+      - 'red_tematik/*.py'
+      - 'red_tematik/gaya.md'
+      - '.github/workflows/narasi-red-tematik.yml'
+  schedule:
+    - cron: "47 * * * *"          # tiap jam; ChatGPT hanya dipanggil bila data portal berubah
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: narasi-red-tematik-${{ github.ref }}
+
+jobs:
+  narasi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Azmi1992/red-tematik
+          path: _portal_terbit
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest tests/test_narasi_red.py -q
+      - name: Tulis narasi
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python red_tematik/narasi_red.py _portal_terbit/index.html
+      - name: Simpan narasi
+        run: |
+          git config user.name "dailybrief-bot"
+          git config user.email "dailybrief-bot@users.noreply.github.com"
+          git add red_tematik/narasi.json
+          if git diff --cached --quiet; then echo "Tidak ada narasi baru."; exit 0; fi
+          git commit -m "Narasi RED Tematik diperbarui"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          exit 1
