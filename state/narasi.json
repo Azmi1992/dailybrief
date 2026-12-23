@@ -13,20 +13,20 @@
   }
  },
  "keuangan": {
-  "sidik": "2b4435d361de4548",
+  "sidik": "c9cb07b192303d9b",
   "model": "gpt-4.1-mini",
   "narasi": {
    "headline": "Kenaikan yield SBN menambah tekanan pada biaya penerbitan utang baru",
    "deck": "SBN 10Y 8,13%, naik 42 bps dalam sebulan.",
    "tiga": [
-    "Pergerakan obligasi pemerintah lintas negara memberi konteks bagi pembiayaan domestik. Yield naik di 7 dari 17 pasar obligasi yang dipantau dalam sebulan. US Treasury 10Y 5,03%, naik 9 bps dalam sebulan.",
-    "Depresiasi rupiah meningkatkan nilai kewajiban valas dalam rupiah. USD/IDR 18.431; rupiah melemah 1,12% terhadap USD dalam sebulan.",
-    "Kenaikan harga komoditas ekspor berpotensi menopang nilai ekspor. Timah (Ekspor RI) naik 1,97% hari ini. Realisasinya juga ditentukan volume ekspor."
+    "Pergerakan obligasi pemerintah lintas negara memberi konteks bagi pembiayaan domestik. Yield naik di 7 dari 17 pasar obligasi yang dipantau dalam sebulan. US Treasury 10Y 5,03%, naik 10 bps dalam sebulan.",
+    "Depresiasi rupiah meningkatkan nilai kewajiban valas dalam rupiah. USD/IDR 18.428; rupiah melemah 1,11% terhadap USD dalam sebulan.",
+    "Penurunan harga komoditas impor memberi peluang penurunan biaya produksi. Minyak Brent (Impor migas & subsidi) turun 2,65% hari ini. Dampaknya bergantung pada kebutuhan impor dan kontrak pembelian."
    ]
   }
  },
  "inflasi": {
-  "sidik": "6e4ed96584552a07",
+  "sidik": "e0f4c25b17a9f9d6",
   "model": "gpt-4.1-mini",
   "narasi": {
    "headline": "Tekanan inflasi Indonesia mereda; arah suku bunga lintas negara beragam",
@@ -34,7 +34,7 @@
    "tiga": [
     "Disinflasi domestik disertai penurunan inflasi inti. Inflasi inti Indonesia 2,41% (Nov 2026), turun 0,15 pp dari periode sebelumnya.",
     "Laju perubahan harga produsen meningkat, sementara inflasi konsumen menurun. Harga produsen Indonesia 7,15% (Nov 2026), naik 0,15 pp dari periode sebelumnya.",
-    "Kenaikan suku bunga lebih dominan lintas negara. Sebanyak 11 dari 17 bank sentral menaikkan suku bunga, berdasarkan penyesuaian terakhir dalam enam bulan."
+    "Kenaikan suku bunga lebih dominan lintas negara. Sebanyak 10 dari 17 bank sentral menaikkan suku bunga, berdasarkan penyesuaian terakhir dalam enam bulan."
    ]
   }
  }

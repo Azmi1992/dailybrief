@@ -271,13 +271,21 @@
    "label": "berhasil, rilis/revisi baru diterbitkan",
    "ringkas": "3 seri berubah sidiknya; 3 observasi baru; 0 revisi; 0 peringatan validasi; cache 38 tarikan baru",
    "durasi_detik": 38
+  },
+  {
+   "waktu": "2026-12-23T13:44:01+00:00",
+   "pemicu": "jadwal otomatis",
+   "hasil": "berhasil_terbit",
+   "label": "berhasil, rilis/revisi baru diterbitkan",
+   "ringkas": "2 seri berubah sidiknya; 2 observasi baru; 0 revisi; 0 peringatan validasi; cache 32 tarikan baru",
+   "durasi_detik": 37
   }
  ],
  "kegagalan_terbuka": [],
  "gagal_beruntun": 0,
  "jadwal_cron": "17 */3 * * *",
  "batas_terlambat_jam": 4.5,
- "waktu_pemeriksaan_terakhir": "2026-12-23T05:57:40+00:00",
+ "waktu_pemeriksaan_terakhir": "2026-12-23T13:44:01+00:00",
  "hasil_pemeriksaan_terakhir": "berhasil_terbit",
  "label_hasil": "berhasil, rilis/revisi baru diterbitkan",
  "gagal_sejak": null,
@@ -289,9 +297,9 @@
   "baris_di_secret": 1
  },
  "temuan_validasi_terakhir": [],
- "sidik_data": "2f26d46773bae2da",
- "sidik_makro": "ba060928df7e086d",
- "waktu_pembaruan_berhasil": "2026-12-23T05:57:40+00:00",
+ "sidik_data": "4a950ada4e599937",
+ "sidik_makro": "0fb8fab6d52ad9ca",
+ "waktu_pembaruan_berhasil": "2026-12-23T13:44:01+00:00",
  "pemicu_terbit": "jadwal otomatis",
  "periode_data_terbaru": {
   "biz_conf": {
@@ -380,9 +388,9 @@
   },
   "policy": {
    "nama": "Suku bunga kebijakan",
-   "periode": "22 Des 2026",
-   "periode_iso": "2026-12-22",
-   "negara_pada_periode_ini": 1,
+   "periode": "23 Des 2026",
+   "periode_iso": "2026-12-23",
+   "negara_pada_periode_ini": 2,
    "negara_total": 20
   },
   "ppi_yoy": {
@@ -408,7 +416,7 @@
   },
   "_pasar": {
    "nama": "Harga pasar",
-   "periode": "2026-12-23T05:57:53.553000+00:00"
+   "periode": "2026-12-23T13:44:12+00:00"
   }
  },
  "rilis_terlambat": [
@@ -469,28 +477,22 @@
  ],
  "seri_berubah": [
   {
-   "negara_id": "SGP",
-   "indikator": "Core Inflation Rate",
+   "negara_id": "THA",
+   "indikator": "Interest Rate",
    "jenis": "rilis baru",
-   "periode": "2026-11-30"
+   "periode": "2026-12-23"
   },
   {
    "negara_id": "SGP",
-   "indikator": "Inflation Rate",
+   "indikator": "Interest Rate",
    "jenis": "rilis baru",
-   "periode": "2026-11-30"
-  },
-  {
-   "negara_id": "SGP",
-   "indikator": "Inflation Rate MoM",
-   "jenis": "rilis baru",
-   "periode": "2026-11-30"
+   "periode": "2026-12-23"
   }
  ],
  "revisi_terdeteksi": 0,
- "observasi_baru": 3,
+ "observasi_baru": 2,
  "peringatan_sumber": [],
- "waktu_data_makro_berubah": "2026-12-23T05:57:40+00:00",
+ "waktu_data_makro_berubah": "2026-12-23T13:44:01+00:00",
  "narasi": [
   {
    "tab": "siklus",
@@ -500,7 +502,7 @@
   {
    "tab": "inflasi",
    "hasil": "ai",
-   "keterangan": "tersimpan (gpt-4.1-mini)"
+   "keterangan": "baru (gpt-4.1-mini)"
   },
   {
    "tab": "keuangan",
@@ -509,12 +511,12 @@
   }
  ],
  "sidik_editorial": "8b03aaef39feff3338d1",
- "sidik_rilis": "5ba6271dc42429a0eb87",
+ "sidik_rilis": "39e5255883a4f3f4ecbc",
  "ringkasan_rilis": {
   "tanggal_wib": "2026-12-23",
   "kalender": "tidak_tersedia",
   "rilis": 0,
-  "terdeteksi": 3,
+  "terdeteksi": 5,
   "revisi": 0
  }
 }
