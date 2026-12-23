@@ -10,7 +10,7 @@ SP = {"periode": "Triwulan II-2026", "pdb": 5.2887,
 FAKTA, TEKS = susun_fakta(SP, "1,32%")
 BAIK = {"judul": "Permintaan domestik menopang pertumbuhan, basis produksi perlu diperkuat",
         "paragraf": "Permintaan domestik menjadi penopang utama perekonomian, sementara kapasitas produksi belum mengimbanginya. "
-                    "Ekonomi tumbuh {pdb} pada {periode}, dengan andil konsumsi rumah tangga {rt_andil} dan investasi {investasi_andil}. "
+                    "Ekonomi tumbuh {pdb} pada {periode}, dengan andil konsumsi rumah tangga {rt_andil}. "
                     "Manufaktur tumbuh {manufaktur_tumbuh}, lebih lambat daripada PDB, dan ekspor neto menahan pertumbuhan dengan andil {neto_andil}. "
                     "Perluasan kapasitas industri dan pemasok domestik menentukan seberapa besar permintaan itu dipenuhi produksi dalam negeri."}
 
