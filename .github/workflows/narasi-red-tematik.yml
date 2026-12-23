@@ -12,6 +12,11 @@ on:
   schedule:
     - cron: "47 * * * *"          # tiap jam; ChatGPT hanya dipanggil bila data portal berubah
   workflow_dispatch:
+    inputs:
+      uji:
+        description: "Tampilkan beberapa naskah di log tanpa menyimpan"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -40,7 +45,7 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
-          python red_tematik/narasi_red.py _portal_terbit/index.html
+          python red_tematik/narasi_red.py _portal_terbit/index.html ${{ inputs.uji && '--uji' || '' }}
       - name: Simpan narasi
         run: |
           git config user.name "dailybrief-bot"

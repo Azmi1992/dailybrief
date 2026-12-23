@@ -10,7 +10,8 @@ Alur:
   4. Naskah yang lolos disimpan ke narasi.json. Portal memakainya hanya bila `kunci`
      sama dengan data yang sedang ditampilkan; selain itu portal memakai kalimat bawaannya.
 
-Pakai: python red_tematik/narasi_red.py <index.html portal> [--fakta]
+Pakai: python red_tematik/narasi_red.py <index.html portal> [--fakta | --uji]
+--uji menampilkan tiga naskah tanpa menyimpan, untuk menyetel gaya.md.
 Kunci API dibaca dari variabel lingkungan OPENAI_API_KEY.
 """
 from __future__ import annotations
@@ -26,9 +27,9 @@ from pathlib import Path
 SINI = Path(__file__).resolve().parent
 sys.path.insert(0, str(SINI.parent))
 KELUAR = SINI / "narasi.json"
-VERSI = "beranda-3"
+VERSI = "beranda-4-azmi-style"
 PERCOBAAN = 3
-MAKS_ANGKA = 5
+MAKS_ANGKA = 4
 MODEL = ["gpt-6.2-sol", "gpt-6.1-sol", "gpt-5.1"]   # dicoba berurutan menurut yang tersedia di akun
 PENANDA = re.compile(r"\{(\w+)\}")
 OBJEK = {
@@ -41,6 +42,9 @@ OBJEK = {
 ANDIL = r"andil|menyumbang|kontribusi|menahan|mengurangi"
 TUMBUH = r"tumbuh|pertumbuhan|naik|meningkat|kenaikan|laju"
 PERUBAHAN = re.compile(r"\b(menguat|melambat|berakselerasi|akselerasi|melemah|membaik|memburuk|pulih|pemulihan|proyeksi|diproyeksikan|diperkirakan)\b", re.I)
+
+
+GENERIK = re.compile(r"\b(pangsa|signifikan|tercatat|mencapai|hal ini|dengan demikian|karena itu|oleh karena itu|semakin baik|perlu dipantau|menjadi perhatian|sinergi|optimalisasi|mengoptimalkan|bukan sekadar|berkelanjutan)\b", re.I)
 
 
 def baca_portal(berkas: Path) -> dict:
@@ -64,7 +68,7 @@ def kunci(sp: dict) -> str:
     return "|".join(baris)
 
 
-def susun_fakta(sp: dict) -> tuple[dict, str]:
+def susun_fakta(sp: dict, mesin: str | None = None) -> tuple[dict, str]:
     """{penanda: (teks, arti, pola wajib dalam kalimat)} dan teks FAKTA untuk model."""
     f = {
         "periode": (sp["periode"], "periode seluruh angka", []),
@@ -85,8 +89,10 @@ def susun_fakta(sp: dict) -> tuple[dict, str]:
     urut = sorted((x for x in sp["pengeluaran"] if not x["kurang"]), key=lambda x: -x["andil"])
     dn = sum(x["andil"] for x in urut if x["k"] != "ekspor")
     f["domestik_andil"] = (idn(dn) + " pp", "andil permintaan domestik (konsumsi rumah tangga, investasi, konsumsi pemerintah) terhadap pertumbuhan PDB", [r"permintaan domestik", ANDIL])
+    if mesin:
+        f["mesin_tumbuh"] = (mesin, "pertumbuhan investasi mesin dan perlengkapan, yoy; bagian dari investasi (PMTB)", [r"mesin", TUMBUH])
     hubungan = [
-        "PESAN UTAMA, wajib menjadi dasar judul dan kalimat pertama: " + pesan_utama(dn, neto, m["g"], sp["pdb"]),
+        "DIAGNOSIS, dasar judul dan tesis; ungkapkan dengan kalimat sendiri: " + diagnosis(dn, neto, m["g"], sp["pdb"], kel["investasi"]["g"], mesin),
         "Urutan andil komponen pengeluaran, terbesar ke terkecil: " + ", ".join(x["l"] for x in urut) + ".",
         "Manufaktur tumbuh " + ("lebih lambat" if m["g"] < sp["pdb"] else "lebih cepat") + " daripada PDB.",
         "Ekspor neto " + ("menahan" if neto < 0 else "menopang") + " pertumbuhan PDB; impor tumbuh "
@@ -98,14 +104,26 @@ def susun_fakta(sp: dict) -> tuple[dict, str]:
     return f, teks
 
 
-def pesan_utama(domestik: float, neto: float, manufaktur: float, pdb: float) -> str:
-    """Diagnosis ditentukan data, bukan model; model hanya menuliskannya."""
-    a = ("pertumbuhan ditopang permintaan domestik" if domestik > neto else "pertumbuhan ditopang ekspor neto")
-    if neto < 0:
-        a += ", sebagian permintaan itu dipenuhi impor sehingga ekspor neto menahan pertumbuhan"
-    b = ("manufaktur tumbuh di bawah PDB, sehingga kapasitas produksi dalam negeri perlu diperkuat"
-         if manufaktur < pdb else "manufaktur tumbuh di atas PDB, sehingga basis produksi ikut menopang pertumbuhan")
-    return a + "; " + b + "."
+def diagnosis(domestik: float, neto: float, manufaktur: float, pdb: float, investasi: float, mesin: str | None) -> str:
+    """Arah kesimpulan ditentukan data, bukan model; model membangun argumennya."""
+    d = ["sumber pertumbuhan adalah " + ("permintaan domestik" if domestik > neto else "ekspor neto")
+         + (", sedangkan ekspor neto menjadi pengurang" if neto < 0 else "")]
+    d.append("manufaktur tumbuh " + ("di bawah" if manufaktur < pdb else "di atas") + " PDB")
+    if mesin:
+        g = float(mesin.strip("%").replace("−", "-").replace(",", "."))
+        d.append("investasi mesin tumbuh " + ("jauh di bawah" if g < investasi / 2 else "di bawah" if g < investasi else "di atas") + " investasi keseluruhan")
+        if manufaktur < pdb and g < investasi:
+            d.append("persoalannya adalah apakah kapasitas produksi dalam negeri mampu mengikuti permintaan")
+    return "; ".join(d) + "."
+
+
+def investasi_mesin(P: dict) -> str | None:
+    """Pertumbuhan investasi mesin dari agenda strategi portal, hanya bila periodenya sama dengan PDB."""
+    for x in P.get("strategi_pendek", []):
+        if x.get("id") == "mesin" and x.get("ket", "").startswith("pertumbuhan investasi mesin, " + P["sumber_pertumbuhan"]["periode"]) \
+                and re.fullmatch(r"−?\d+,\d+%", x.get("v", "")):
+            return x["v"]
+    return None
 
 
 def periksa(hasil, fakta: dict) -> list[str]:
@@ -116,8 +134,8 @@ def periksa(hasil, fakta: dict) -> list[str]:
     masalah = []
     if len(j.split()) > 13:
         masalah.append(f"judul {len(j.split())} kata, paling banyak 13")
-    if not 45 <= len(p.split()) <= 85:
-        masalah.append(f"paragraf {len(p.split())} kata, harus 45–85")
+    if not 50 <= len(p.split()) <= 90:
+        masalah.append(f"paragraf {len(p.split())} kata, harus 50–90")
     kata = [k for k in j.split()[1:] if len(k) > 4]
     if len(kata) > 2 and sum(k[0].isupper() for k in kata) > len(kata) / 2:
         masalah.append("judul memakai huruf kapital hanya di awal dan pada nama diri")
@@ -139,6 +157,10 @@ def periksa(hasil, fakta: dict) -> list[str]:
         masalah.append("ada tanda baca format atau kurung kurawal yang tersisa")
     if "{periode}" not in p or "{pdb}" not in p:
         masalah.append("paragraf wajib memuat {periode} dan {pdb}")
+    if PENANDA.search(re.split(r"(?<=[.!?])\s+", p)[0]):
+        masalah.append("kalimat pertama adalah tesis tanpa angka")
+    if GENERIK.search(sisa):
+        masalah.append(f"ganti ungkapan '{GENERIK.search(sisa).group(0)}'")
     if PERUBAHAN.search(sisa):
         masalah.append(f"FAKTA hanya satu triwulan; hapus kata '{PERUBAHAN.search(sisa).group(0)}'")
     for kalimat in re.split(r"(?<=[.!?])\s+", p):
@@ -161,12 +183,11 @@ def pesan_sistem() -> str:
 Keluaran
 Balas HANYA objek JSON {"judul": "...", "paragraf": "..."}.
 - judul: paling banyak 13 kata, tanpa angka, tanpa titik di akhir.
-- paragraf: 3–4 kalimat, 55–80 kata.
+- paragraf: 4 kalimat, 60–85 kata; kalimat pertama tanpa penanda.
 - Jangan pernah menulis angka. Tulis penanda dari FAKTA persis, termasuk kurung kurawalnya; program menggantinya dengan nilai dan satuan. Jangan menambah %, persen, atau pp sesudah penanda.
-- Paragraf wajib memuat {periode} dan {pdb}, serta tiga atau empat angka lain; bukan semuanya.
+- Paragraf wajib memuat {periode} dan {pdb}, serta dua atau tiga angka lain yang paling membuktikan tesis.
 - Kalimat yang memuat penanda harus menyebut objek dan ukurannya (tumbuh atau andil).
 - Satu objek cukup dibuktikan dengan satu ukuran; jangan menulis pertumbuhan dan andil komponen yang sama sekaligus.
-- Contoh bentuk kalimat, bukan isi yang disalin: "Ekonomi tumbuh {pdb} pada {periode}, dengan andil konsumsi rumah tangga {rt_andil}."
 """
 
 
@@ -174,20 +195,16 @@ def main() -> None:
     berkas = next((a for a in sys.argv[1:] if not a.startswith("--")), None)
     if not berkas:
         raise SystemExit(__doc__)
-    sp = baca_portal(Path(berkas))["sumber_pertumbuhan"]
-    fakta, teks = susun_fakta(sp)
-    if "--model" in sys.argv:
-        import requests
-        r = requests.get("https://api.openai.com/v1/models", timeout=30,
-                         headers={"Authorization": "Bearer " + os.environ.get("OPENAI_API_KEY", "").strip()})
-        print("Model tersedia:", sorted(x["id"] for x in r.json().get("data", []) if x["id"].startswith("gpt")))
-        return
+    P = baca_portal(Path(berkas))
+    sp = P["sumber_pertumbuhan"]
+    fakta, teks = susun_fakta(sp, investasi_mesin(P))
     if "--fakta" in sys.argv:
         print(kunci(sp) + "\n" + teks)
         return
     sidik = hashlib.sha256((VERSI + pesan_sistem() + teks).encode("utf-8")).hexdigest()[:16]
     lama = json.loads(KELUAR.read_text(encoding="utf-8")) if KELUAR.exists() else {}
-    if lama.get("sidik") == sidik:
+    uji = "--uji" in sys.argv
+    if lama.get("sidik") == sidik and not uji:
         print("Data tidak berubah; narasi lama tetap dipakai.")
         return
 
@@ -198,7 +215,7 @@ def main() -> None:
     dasar = [{"role": "system", "content": pesan_sistem()}, {"role": "user", "content": "FAKTA\n" + teks}]
     galat = "tidak ada model yang dapat dipakai"
     penulis.c = {**penulis.c, "model": MODEL}
-    for model in penulis._pilih_model():
+    for model in penulis._pilih_model()[:1 if uji else None]:
         pesan = list(dasar)
         for ke in range(1, PERCOBAAN + 1):
             try:
@@ -209,6 +226,9 @@ def main() -> None:
                 continue
             masalah = periksa(hasil, fakta)
             print(f"{model} percobaan {ke}: " + ("; ".join(masalah) or "lolos"))
+            if uji:
+                print("  " + str(hasil.get("judul")) + "\n  " + str(hasil.get("paragraf")) if isinstance(hasil, dict) else hasil)
+                continue
             if not masalah:
                 KELUAR.write_text(json.dumps({
                     "sidik": sidik, "kunci": kunci(sp), "model": model,
@@ -220,6 +240,8 @@ def main() -> None:
             galat = "; ".join(masalah)
             pesan = dasar + [{"role": "assistant", "content": json.dumps(hasil, ensure_ascii=False)},
                              {"role": "user", "content": f"Perbaiki: {galat}."}]
+    if uji:
+        return
     raise SystemExit(f"Narasi baru tidak lolos pemeriksaan; portal memakai kalimat bawaannya. Terakhir: {galat}")
 
 
