@@ -40,7 +40,6 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
-          python red_tematik/narasi_red.py _portal_terbit/index.html --model
           python red_tematik/narasi_red.py _portal_terbit/index.html
       - name: Simpan narasi
         run: |
