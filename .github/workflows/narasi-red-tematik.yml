@@ -4,7 +4,7 @@ name: Narasi RED Tematik
 
 on:
   push:
-    branches: [main, claude/narasi-red-tematik]
+    branches: [main]
     paths:
       - 'red_tematik/*.py'
       - 'red_tematik/gaya.md'
@@ -35,7 +35,7 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python -m pytest tests/test_narasi_red.py -q
+      - run: python -m pytest red_tematik/test_narasi_red.py -q
       - name: Tulis narasi
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
