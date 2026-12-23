@@ -26,8 +26,9 @@ from pathlib import Path
 SINI = Path(__file__).resolve().parent
 sys.path.insert(0, str(SINI.parent))
 KELUAR = SINI / "narasi.json"
-VERSI = "beranda-1"
-PERCOBAAN = 4
+VERSI = "beranda-2"
+PERCOBAAN = 3
+MODEL = ["gpt-5.1", "gpt-5", "gpt-4.1", "gpt-4o"]   # dicoba berurutan menurut yang tersedia di akun
 PENANDA = re.compile(r"\{(\w+)\}")
 OBJEK = {
     "rt": r"konsumsi rumah tangga",
@@ -81,7 +82,10 @@ def susun_fakta(sp: dict) -> tuple[dict, str]:
     f["manufaktur_andil"] = (idn(m["andil"]) + " pp", "andil manufaktur terhadap pertumbuhan PDB", [r"manufaktur|industri pengolahan", ANDIL])
 
     urut = sorted((x for x in sp["pengeluaran"] if not x["kurang"]), key=lambda x: -x["andil"])
+    dn = sum(x["andil"] for x in urut if x["k"] != "ekspor")
+    f["domestik_andil"] = (idn(dn) + " pp", "andil permintaan domestik (konsumsi rumah tangga, investasi, konsumsi pemerintah) terhadap pertumbuhan PDB", [r"permintaan domestik", ANDIL])
     hubungan = [
+        "PESAN UTAMA, wajib menjadi dasar judul dan kalimat pertama: " + pesan_utama(dn, neto, m["g"], sp["pdb"]),
         "Urutan andil komponen pengeluaran, terbesar ke terkecil: " + ", ".join(x["l"] for x in urut) + ".",
         "Manufaktur tumbuh " + ("lebih lambat" if m["g"] < sp["pdb"] else "lebih cepat") + " daripada PDB.",
         "Ekspor neto " + ("menahan" if neto < 0 else "menopang") + " pertumbuhan PDB; impor tumbuh "
@@ -91,6 +95,16 @@ def susun_fakta(sp: dict) -> tuple[dict, str]:
     ]
     teks = "\n".join(f"{{{k}}} = {v[0]} ({v[1]})" for k, v in f.items()) + "\n" + "\n".join("- " + h for h in hubungan)
     return f, teks
+
+
+def pesan_utama(domestik: float, neto: float, manufaktur: float, pdb: float) -> str:
+    """Diagnosis ditentukan data, bukan model; model hanya menuliskannya."""
+    a = ("pertumbuhan ditopang permintaan domestik" if domestik > neto else "pertumbuhan ditopang ekspor neto")
+    if neto < 0:
+        a += ", sebagian permintaan itu dipenuhi impor sehingga ekspor neto menahan pertumbuhan"
+    b = ("manufaktur tumbuh di bawah PDB, sehingga kapasitas produksi dalam negeri perlu diperkuat"
+         if manufaktur < pdb else "manufaktur tumbuh di atas PDB, sehingga basis produksi ikut menopang pertumbuhan")
+    return a + "; " + b + "."
 
 
 def periksa(hasil, fakta: dict) -> list[str]:
@@ -103,6 +117,9 @@ def periksa(hasil, fakta: dict) -> list[str]:
         masalah.append(f"judul {len(j.split())} kata, paling banyak 13")
     if not 45 <= len(p.split()) <= 85:
         masalah.append(f"paragraf {len(p.split())} kata, harus 45–85")
+    kata = [k for k in j.split()[1:] if len(k) > 4]
+    if len(kata) > 2 and sum(k[0].isupper() for k in kata) > len(kata) / 2:
+        masalah.append("judul memakai huruf kapital hanya di awal dan pada nama diri")
     if PENANDA.search(j):
         masalah.append("judul tidak memuat penanda")
     asing = sorted(set(PENANDA.findall(p)) - set(fakta))
@@ -110,7 +127,7 @@ def periksa(hasil, fakta: dict) -> list[str]:
         masalah.append("penanda tidak dikenal: " + ", ".join(asing))
     sisa = PENANDA.sub("", j + " " + p)
     if re.search(r"\d", sisa):
-        masalah.append("ada angka yang ditulis sendiri; gunakan penanda dari FAKTA")
+        masalah.append("ada angka yang ditulis sendiri (" + ", ".join(re.findall(r"\S*\d\S*", sisa)[:6]) + "); ganti dengan penanda dalam kurung kurawal, misalnya {pdb}")
     if re.search(r"[{}<>*_#]", sisa):
         masalah.append("ada tanda baca format atau kurung kurawal yang tersisa")
     if "{periode}" not in p or "{pdb}" not in p:
@@ -141,6 +158,8 @@ Balas HANYA objek JSON {"judul": "...", "paragraf": "..."}.
 - Jangan pernah menulis angka. Tulis penanda dari FAKTA persis, termasuk kurung kurawalnya; program menggantinya dengan nilai dan satuan. Jangan menambah %, persen, atau pp sesudah penanda.
 - Paragraf wajib memuat {periode} dan {pdb}, serta tiga sampai lima penanda lain.
 - Kalimat yang memuat penanda harus menyebut objek dan ukurannya (tumbuh atau andil).
+- Satu objek cukup dibuktikan dengan satu ukuran; jangan menulis pertumbuhan dan andil komponen yang sama sekaligus.
+- Contoh bentuk kalimat, bukan isi yang disalin: "Ekonomi tumbuh {pdb} pada {periode}, dengan andil konsumsi rumah tangga {rt_andil}."
 """
 
 
@@ -150,6 +169,12 @@ def main() -> None:
         raise SystemExit(__doc__)
     sp = baca_portal(Path(berkas))["sumber_pertumbuhan"]
     fakta, teks = susun_fakta(sp)
+    if "--model" in sys.argv:
+        import requests
+        r = requests.get("https://api.openai.com/v1/models", timeout=30,
+                         headers={"Authorization": "Bearer " + os.environ.get("OPENAI_API_KEY", "").strip()})
+        print("Model tersedia:", sorted(x["id"] for x in r.json().get("data", []) if x["id"].startswith("gpt")))
+        return
     if "--fakta" in sys.argv:
         print(kunci(sp) + "\n" + teks)
         return
@@ -165,6 +190,7 @@ def main() -> None:
         raise SystemExit("OPENAI_API_KEY tidak tersedia.")
     dasar = [{"role": "system", "content": pesan_sistem()}, {"role": "user", "content": "FAKTA\n" + teks}]
     galat = "tidak ada model yang dapat dipakai"
+    penulis.c = {**penulis.c, "model": MODEL}
     for model in penulis._pilih_model():
         pesan = list(dasar)
         for ke in range(1, PERCOBAAN + 1):

@@ -8,3 +8,6 @@ Isi
 - Mekanisme dan implikasi kebijakan ditulis sebagai penilaian. Jangan menyatakan sebab-akibat yang tidak ada dalam FAKTA, dan jangan menyebut peristiwa, program, target, atau proyeksi di luar FAKTA.
 - FAKTA hanya memuat satu triwulan. Jangan menulis bahwa ekonomi menguat, melambat, berakselerasi, atau berubah dari periode sebelumnya.
 - Pertahankan istilah ekonomi yang lazim. Hindari "hal ini", "semakin baik", "perlu dipantau", "menjadi perhatian", pola "bukan sekadar … melainkan …", dan bahasa promosi.
+- Impor yang meningkat ketika permintaan domestik kuat adalah tanda permintaan belum sepenuhnya dipenuhi produksi dalam negeri. Jangan menulis impor sebagai penyebab lemahnya ekonomi dan jangan menyarankan impor dibatasi atau "diseimbangkan".
+- Kalimat penutup menyebut objek kebijakan yang spesifik (kapasitas produksi, mesin, pemasok domestik, pasar ekspor), bukan "agar pertumbuhan lebih optimal".
+- Hindari "signifikan", "Dengan demikian", "Namun" di awal kalimat, dan "mencapai" untuk angka biasa.

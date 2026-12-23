@@ -39,7 +39,9 @@ jobs:
       - name: Tulis narasi
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: python red_tematik/narasi_red.py _portal_terbit/index.html
+        run: |
+          python red_tematik/narasi_red.py _portal_terbit/index.html --model
+          python red_tematik/narasi_red.py _portal_terbit/index.html
       - name: Simpan narasi
         run: |
           git config user.name "dailybrief-bot"
