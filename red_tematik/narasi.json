@@ -1,0 +1,12 @@
+{
+ "sidik": "c75b0c9883b68b8f",
+ "kunci": "Triwulan II-2026|5.29|rt:5.06:2.67|investasi:6.87:2.06|pemerintah:15.97:1.07|ekspor:4.13:0.99|impor:8.82:-1.77|jasa:6.22:2.89|manufaktur:4.52:0.90|utilitas:7.02:0.73|pertanian:3.80:0.46|pertambangan:-1.64:-0.11",
+ "model": "gpt-4o-mini",
+ "dibuat": "2026-12-23T04:40Z",
+ "judul": "Impor yang Tinggi Menahan Pertumbuhan PDB Indonesia",
+ "paragraf": "Pada Triwulan II-2026, pertumbuhan PDB mencapai 5,29% dengan kontribusi signifikan berasal dari konsumsi rumah tangga yang tumbuh 5,06% dan memberikan andil 2,67 pp. Namun, pertumbuhan impor yang meningkat 8,82% dan andilnya sebesar −1,77 pp menahan kinerja PDB, sementara ekspor hanya tumbuh 4,13% dengan andil 0,99 pp. Dengan demikian, kebijakan perlu diarahkan untuk menyeimbangkan impor dan mendorong ekspor agar pertumbuhan ekonomi lebih optimal.",
+ "naskah": {
+  "judul": "Impor yang Tinggi Menahan Pertumbuhan PDB Indonesia",
+  "paragraf": "Pada {periode}, pertumbuhan PDB mencapai {pdb} dengan kontribusi signifikan berasal dari konsumsi rumah tangga yang tumbuh {rt_tumbuh} dan memberikan andil {rt_andil}. Namun, pertumbuhan impor yang meningkat {impor_tumbuh} dan andilnya sebesar {impor_andil} menahan kinerja PDB, sementara ekspor hanya tumbuh {ekspor_tumbuh} dengan andil {ekspor_andil}. Dengan demikian, kebijakan perlu diarahkan untuk menyeimbangkan impor dan mendorong ekspor agar pertumbuhan ekonomi lebih optimal."
+ }
+}
