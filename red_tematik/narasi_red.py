@@ -26,9 +26,10 @@ from pathlib import Path
 SINI = Path(__file__).resolve().parent
 sys.path.insert(0, str(SINI.parent))
 KELUAR = SINI / "narasi.json"
-VERSI = "beranda-2"
+VERSI = "beranda-3"
 PERCOBAAN = 3
-MODEL = ["gpt-5.1", "gpt-5", "gpt-4.1", "gpt-4o"]   # dicoba berurutan menurut yang tersedia di akun
+MAKS_ANGKA = 5
+MODEL = ["gpt-6.2-sol", "gpt-6.1-sol", "gpt-5.1"]   # dicoba berurutan menurut yang tersedia di akun
 PENANDA = re.compile(r"\{(\w+)\}")
 OBJEK = {
     "rt": r"konsumsi rumah tangga",
@@ -125,6 +126,12 @@ def periksa(hasil, fakta: dict) -> list[str]:
     asing = sorted(set(PENANDA.findall(p)) - set(fakta))
     if asing:
         masalah.append("penanda tidak dikenal: " + ", ".join(asing))
+    dipakai = PENANDA.findall(p)
+    if len([k for k in dipakai if k != "periode"]) > MAKS_ANGKA:
+        masalah.append(f"terlalu banyak angka; paling banyak {MAKS_ANGKA}, pilih yang membuktikan pesan utama")
+    ganda = sorted({k.split("_")[0] for k in dipakai if k.endswith("_tumbuh")} & {k.split("_")[0] for k in dipakai if k.endswith("_andil")})
+    if ganda or len(dipakai) != len(set(dipakai)):
+        masalah.append("satu objek cukup satu angka, sekali saja: " + ", ".join(ganda or sorted({k for k in dipakai if dipakai.count(k) > 1})))
     sisa = PENANDA.sub("", j + " " + p)
     if re.search(r"\d", sisa):
         masalah.append("ada angka yang ditulis sendiri (" + ", ".join(re.findall(r"\S*\d\S*", sisa)[:6]) + "); ganti dengan penanda dalam kurung kurawal, misalnya {pdb}")
@@ -156,7 +163,7 @@ Balas HANYA objek JSON {"judul": "...", "paragraf": "..."}.
 - judul: paling banyak 13 kata, tanpa angka, tanpa titik di akhir.
 - paragraf: 3–4 kalimat, 55–80 kata.
 - Jangan pernah menulis angka. Tulis penanda dari FAKTA persis, termasuk kurung kurawalnya; program menggantinya dengan nilai dan satuan. Jangan menambah %, persen, atau pp sesudah penanda.
-- Paragraf wajib memuat {periode} dan {pdb}, serta tiga sampai lima penanda lain.
+- Paragraf wajib memuat {periode} dan {pdb}, serta tiga atau empat angka lain; bukan semuanya.
 - Kalimat yang memuat penanda harus menyebut objek dan ukurannya (tumbuh atau andil).
 - Satu objek cukup dibuktikan dengan satu ukuran; jangan menulis pertumbuhan dan andil komponen yang sama sekaligus.
 - Contoh bentuk kalimat, bukan isi yang disalin: "Ekonomi tumbuh {pdb} pada {periode}, dengan andil konsumsi rumah tangga {rt_andil}."
