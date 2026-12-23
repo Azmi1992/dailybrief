@@ -1,12 +1,12 @@
 {
- "sidik": "c75b0c9883b68b8f",
+ "sidik": "ff9d7f1d662ebde4",
  "kunci": "Triwulan II-2026|5.29|rt:5.06:2.67|investasi:6.87:2.06|pemerintah:15.97:1.07|ekspor:4.13:0.99|impor:8.82:-1.77|jasa:6.22:2.89|manufaktur:4.52:0.90|utilitas:7.02:0.73|pertanian:3.80:0.46|pertambangan:-1.64:-0.11",
- "model": "gpt-4o-mini",
- "dibuat": "2026-12-23T04:40Z",
- "judul": "Impor yang Tinggi Menahan Pertumbuhan PDB Indonesia",
- "paragraf": "Pada Triwulan II-2026, pertumbuhan PDB mencapai 5,29% dengan kontribusi signifikan berasal dari konsumsi rumah tangga yang tumbuh 5,06% dan memberikan andil 2,67 pp. Namun, pertumbuhan impor yang meningkat 8,82% dan andilnya sebesar −1,77 pp menahan kinerja PDB, sementara ekspor hanya tumbuh 4,13% dengan andil 0,99 pp. Dengan demikian, kebijakan perlu diarahkan untuk menyeimbangkan impor dan mendorong ekspor agar pertumbuhan ekonomi lebih optimal.",
+ "model": "gpt-5.1",
+ "dibuat": "2026-12-23T04:42Z",
+ "judul": "Permintaan domestik kuat sementara kapasitas produksi dalam negeri tertinggal",
+ "paragraf": "Ekonomi tumbuh 5,29% pada Triwulan II-2026, ditopang permintaan domestik dengan andil 5,81 pp sementara ekspor neto menahan pertumbuhan −0,78 pp. Konsumsi rumah tangga tumbuh 5,06% dengan andil 2,67 pp, diikuti investasi yang tumbuh 6,87% dan andil 2,06 pp, serta konsumsi pemerintah tumbuh 15,97% dengan andil 1,07 pp. Ekspor barang dan jasa tumbuh 4,13% dengan andil 0,99 pp, sedangkan impor yang merupakan pengurang PDB tumbuh 8,82% sehingga andilnya −1,77 pp. Manufaktur tumbuh 4,52% dengan andil 0,90 pp, lebih rendah dari 5,29%, sehingga penguatan kapasitas produksi dan basis pemasok domestik menjadi sasaran utama kebijakan.",
  "naskah": {
-  "judul": "Impor yang Tinggi Menahan Pertumbuhan PDB Indonesia",
-  "paragraf": "Pada {periode}, pertumbuhan PDB mencapai {pdb} dengan kontribusi signifikan berasal dari konsumsi rumah tangga yang tumbuh {rt_tumbuh} dan memberikan andil {rt_andil}. Namun, pertumbuhan impor yang meningkat {impor_tumbuh} dan andilnya sebesar {impor_andil} menahan kinerja PDB, sementara ekspor hanya tumbuh {ekspor_tumbuh} dengan andil {ekspor_andil}. Dengan demikian, kebijakan perlu diarahkan untuk menyeimbangkan impor dan mendorong ekspor agar pertumbuhan ekonomi lebih optimal."
+  "judul": "Permintaan domestik kuat sementara kapasitas produksi dalam negeri tertinggal",
+  "paragraf": "Ekonomi tumbuh {pdb} pada {periode}, ditopang permintaan domestik dengan andil {domestik_andil} sementara ekspor neto menahan pertumbuhan {neto_andil}. Konsumsi rumah tangga tumbuh {rt_tumbuh} dengan andil {rt_andil}, diikuti investasi yang tumbuh {investasi_tumbuh} dan andil {investasi_andil}, serta konsumsi pemerintah tumbuh {pemerintah_tumbuh} dengan andil {pemerintah_andil}. Ekspor barang dan jasa tumbuh {ekspor_tumbuh} dengan andil {ekspor_andil}, sedangkan impor yang merupakan pengurang PDB tumbuh {impor_tumbuh} sehingga andilnya {impor_andil}. Manufaktur tumbuh {manufaktur_tumbuh} dengan andil {manufaktur_andil}, lebih rendah dari {pdb}, sehingga penguatan kapasitas produksi dan basis pemasok domestik menjadi sasaran utama kebijakan."
  }
 }
