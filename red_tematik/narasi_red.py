@@ -183,7 +183,7 @@ def pesan_sistem() -> str:
 Keluaran
 Balas HANYA objek JSON {"judul": "...", "paragraf": "..."}.
 - judul: paling banyak 13 kata, tanpa angka, tanpa titik di akhir.
-- paragraf: 4 kalimat, 60–85 kata; kalimat pertama tanpa penanda.
+- paragraf: 5 kalimat, 65–85 kata; kalimat pertama tanpa penanda.
 - Jangan pernah menulis angka. Tulis penanda dari FAKTA persis, termasuk kurung kurawalnya; program menggantinya dengan nilai dan satuan. Jangan menambah %, persen, atau pp sesudah penanda.
 - Paragraf wajib memuat {periode} dan {pdb}, serta dua atau tiga angka lain yang paling membuktikan tesis.
 - Kalimat yang memuat penanda harus menyebut objek dan ukurannya (tumbuh atau andil).

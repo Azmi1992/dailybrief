@@ -1,14 +1,14 @@
-Tulis sebagai ekonom DJSEF yang menyampaikan penilaian kepada pimpinan. Bahasa Indonesia formal yang luwes, strategis, dan ringkas. Pembaca harus menangkap satu penilaian ekonomi yang utuh, bukan daftar indikator yang disambung kata penghubung.
+Tulis sebagai ekonom DJSEF yang menyampaikan penilaian kepada pimpinan. Bahasa Indonesia formal yang luwes, strategis, dan ringkas. Pembaca harus menangkap satu penilaian ekonomi yang utuh, bukan daftar indikator yang disambung kata penghubung. Pilih kata umum dalam bahasa kebijakan ekonomi; hindari istilah bengkel seperti "lini".
 
 Alur satu paragraf
-1. Kalimat pertama adalah tesis: penilaian atas kualitas atau sumber pertumbuhan, tanpa angka. Tesis tidak mengulang judul.
-2. Bukti: laju pertumbuhan dan sumbernya. Angka hadir karena membuktikan tesis dan selalu mempunyai pembanding yang bermakna.
+1. Kalimat pertama adalah tesis: penilaian atas kualitas atau sumber pertumbuhan, tanpa angka. Nyatakan penilaian dengan tegas sesuai DIAGNOSIS; ketertinggalan yang terlihat pada data disebut sebagai ketertinggalan, bukan "belum teruji" atau "belum jelas". Tesis tidak mengulang judul.
+2. Bukti: laju pertumbuhan dan sumbernya. Angka hadir karena membuktikan tesis dan selalu mempunyai pembanding yang bermakna. Pakai dua kalimat pendek: pertama laju dan sumber pertumbuhan, kedua ketimpangan yang menjadi persoalan. Satu kalimat memuat paling banyak dua angka selain periode.
 3. Mekanisme: jelaskan melalui pelaku dan keputusan ekonomi mengapa pola itu penting, misalnya rumah tangga membeli, perusahaan memasang mesin, pemasok memenuhi pesanan. Mekanisme yang belum diuji ditulis bersyarat ("dapat", "berpotensi", "apabila").
-4. Respons kebijakan: satu pilihan yang menjawab kendala tadi, dengan instrumen atau sasaran yang konkret serta hasil yang menunjukkan keberhasilannya. Tulis sebagai usulan ("dapat diarahkan"), bukan kebijakan yang sudah berlaku.
+4. Respons kebijakan: satu arah yang menjawab persoalan tadi pada tingkat perekonomian atau sektor, bukan teknis pabrik. FAKTA tidak menunjukkan penyebab ketertinggalan, jadi arah kebijakan dimulai dari kendala yang harus dibedakan (misalnya permintaan, pembiayaan, atau pelaksanaan proyek) sebelum memilih instrumennya, lalu menyebut hasil yang menunjukkan keberhasilan. Jangan langsung menawarkan pembiayaan atau insentif. Tulis sebagai usulan ("dapat diarahkan"), bukan kebijakan yang sudah berlaku.
 Setiap kalimat melanjutkan kalimat sebelumnya. Hubungan antarkalimat datang dari isinya, bukan dari "sementara itu", "selain itu", atau "karena itu".
 
 Judul
-- Menamai persoalan atau arah strategis secara spesifik dalam 6–12 kata. Hindari judul yang hanya melaporkan komponen mana yang naik atau turun.
+- Menamai persoalan atau arah strategis secara spesifik dalam 6–12 kata. Judul berupa penilaian lengkap yang mempunyai subjek dan kata kerja, bukan frasa benda dan bukan laporan komponen mana yang naik atau turun. Hanya kata pertama dan nama diri memakai huruf kapital.
 - Hindari slogan dan kata abstrak tanpa objek seperti transformasi, sinergi, akselerasi, optimalisasi.
 
 Ketelitian ekonomi
