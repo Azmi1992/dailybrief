@@ -175,7 +175,7 @@ PHL,ip_yoy,Industrial Production,True,Philippine Statistics Authority,https://ps
 PHL,rs_yoy,Retail Sales YoY,False,,,,,,,
 PHL,pmi_mfg,Manufacturing PMI,False,,,,,,,
 PHL,pmi_svc,Services PMI,False,,,,,,,
-PHL,biz_conf,Business Confidence,True,Bangko Sentral ng Pilipinas,http://www.bsp.gov.ph,points,Monthly,,PhilippinesBC,2026-10-31T00:00:00
+PHL,biz_conf,Business Confidence,True,Bangko Sentral ng Pilipinas,http://www.bsp.gov.ph,points,Monthly,,PhilippinesBC,2026-11-30T00:00:00
 PHL,cons_conf,Consumer Confidence,True,Bangko Sentral ng Pilipinas,http://www.bsp.gov.ph,points,Quarterly,,PhilippinesCC,2026-12-31T00:00:00
 PHL,unemp,Unemployment Rate,True,Philippine Statistics Authority,https://psa.gov.ph,percent,Monthly,NSA,PhilippinesUR,2026-10-31T00:00:00
 PHL,exp_yoy,Exports YoY,True,Philippine Statistics Authority,https://psa.gov.ph,percent,Monthly,,PHLEXPYOY,2026-10-31T00:00:00
@@ -217,7 +217,7 @@ SGP,cpi_yoy,Inflation Rate,True,Statistics Singapore,https://www.singstat.gov.sg
 SGP,cpi_mtm,Inflation Rate MoM,True,Statistics Singapore,https://www.singstat.gov.sg/,percent,Monthly,"2024=100, NSA",SINGAPOREINFRATMOM,2026-11-30T00:00:00
 SGP,core_yoy,Core Inflation Rate,True,Monetary Authority of Singapore,https://www.mas.gov.sg/,percent,Monthly,NSA,SGPCORECPIRATE,2026-11-30T00:00:00
 SGP,ppi_yoy,Producer Prices Change,True,Statistics Singapore,https://www.singstat.gov.sg/,percent,Monthly,"2023=100, NSA",SINGAPOREPROPRICHA,2026-10-31T00:00:00
-SGP,policy,Interest Rate,True,Monetary Authority of Singapore,https://www.mas.gov.sg/,percent,Daily,,SIBCON,2026-12-23T00:00:00
+SGP,policy,Interest Rate,True,Monetary Authority of Singapore,https://www.mas.gov.sg/,percent,Daily,,SIBCON,2026-12-24T00:00:00
 SGP,debt_gdp,Government Debt to GDP,True,Government of Singapore,https://www.gov.sg/,percent of GDP,Yearly,,SGPDebt2GDP,2025-12-31T00:00:00
 SGP,ca_gdp,Current Account to GDP,True,Statistics Singapore,https://www.singstat.gov.sg/,percent of GDP,Yearly,,SGPCA2GDP,2025-12-31T00:00:00
 AUS,gdp_qoq,GDP Growth Rate,True,Australian Bureau of Statistics,http://www.abs.gov.au,percent,Quarterly,,AUNAGDPC,2026-09-30T00:00:00

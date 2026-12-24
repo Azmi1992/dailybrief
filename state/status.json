@@ -295,15 +295,23 @@
    "label": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
    "ringkas": "1 seri berubah sidiknya; 0 observasi baru; 0 revisi; 0 peringatan validasi; cache 32 tarikan baru",
    "durasi_detik": 33
+  },
+  {
+   "waktu": "2026-12-24T10:17:05+00:00",
+   "pemicu": "jadwal otomatis",
+   "hasil": "berhasil_terbit",
+   "label": "berhasil, rilis/revisi baru diterbitkan",
+   "ringkas": "2 seri berubah sidiknya; 2 observasi baru; 0 revisi; 0 peringatan validasi; cache 35 tarikan baru",
+   "durasi_detik": 43
   }
  ],
  "kegagalan_terbuka": [],
  "gagal_beruntun": 0,
  "jadwal_cron": "17 */3 * * *",
  "batas_terlambat_jam": 4.5,
- "waktu_pemeriksaan_terakhir": "2026-12-24T01:27:19+00:00",
+ "waktu_pemeriksaan_terakhir": "2026-12-24T10:17:05+00:00",
  "hasil_pemeriksaan_terakhir": "berhasil_terbit",
- "label_hasil": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
+ "label_hasil": "berhasil, rilis/revisi baru diterbitkan",
  "gagal_sejak": null,
  "pesan_kegagalan": null,
  "diagnosis_kunci": {
@@ -313,16 +321,16 @@
   "baris_di_secret": 1
  },
  "temuan_validasi_terakhir": [],
- "sidik_data": "3cddb7afa84b881a",
- "sidik_makro": "0fb8fab6d52ad9ca",
- "waktu_pembaruan_berhasil": "2026-12-24T01:27:19+00:00",
+ "sidik_data": "e5d8763d39c3c554",
+ "sidik_makro": "187e703472e110a9",
+ "waktu_pembaruan_berhasil": "2026-12-24T10:17:05+00:00",
  "pemicu_terbit": "jadwal otomatis",
  "periode_data_terbaru": {
   "biz_conf": {
    "nama": "Kepercayaan bisnis",
    "periode": "Nov 2026",
    "periode_iso": "2026-11-30",
-   "negara_pada_periode_ini": 11,
+   "negara_pada_periode_ini": 12,
    "negara_total": 19
   },
   "ca_gdp": {
@@ -404,9 +412,9 @@
   },
   "policy": {
    "nama": "Suku bunga kebijakan",
-   "periode": "23 Des 2026",
-   "periode_iso": "2026-12-23",
-   "negara_pada_periode_ini": 2,
+   "periode": "24 Des 2026",
+   "periode_iso": "2026-12-24",
+   "negara_pada_periode_ini": 1,
    "negara_total": 20
   },
   "ppi_yoy": {
@@ -432,7 +440,7 @@
   },
   "_pasar": {
    "nama": "Harga pasar",
-   "periode": "2026-12-24T01:27:31.330000+00:00"
+   "periode": "2026-12-24T10:17:21.530000+00:00"
   }
  },
  "rilis_terlambat": [
@@ -493,16 +501,22 @@
  ],
  "seri_berubah": [
   {
-   "negara_id": "KOR",
-   "indikator": "Consumer Confidence",
+   "negara_id": "PHL",
+   "indikator": "Business Confidence",
    "jenis": "rilis baru",
-   "periode": "2026-12-31"
+   "periode": "2026-11-30"
+  },
+  {
+   "negara_id": "SGP",
+   "indikator": "Interest Rate",
+   "jenis": "rilis baru",
+   "periode": "2026-12-24"
   }
  ],
  "revisi_terdeteksi": 0,
- "observasi_baru": 0,
+ "observasi_baru": 2,
  "peringatan_sumber": [],
- "waktu_data_makro_berubah": "2026-12-23T13:44:01+00:00",
+ "waktu_data_makro_berubah": "2026-12-24T10:17:05+00:00",
  "narasi": [
   {
    "tab": "siklus",
@@ -512,7 +526,7 @@
   {
    "tab": "inflasi",
    "hasil": "ai",
-   "keterangan": "tersimpan (gpt-4.1-mini)"
+   "keterangan": "baru (gpt-4.1-mini)"
   },
   {
    "tab": "keuangan",
@@ -521,12 +535,12 @@
   }
  ],
  "sidik_editorial": "8b03aaef39feff3338d1",
- "sidik_rilis": "c53d84ee5e0c760c1c94",
+ "sidik_rilis": "9a4740ef6c8955b9b0d6",
  "ringkasan_rilis": {
   "tanggal_wib": "2026-12-24",
   "kalender": "tidak_tersedia",
   "rilis": 0,
-  "terdeteksi": 0,
+  "terdeteksi": 2,
   "revisi": 0
  }
 }
