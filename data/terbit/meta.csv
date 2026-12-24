@@ -279,7 +279,7 @@ MEX,pmi_mfg,Manufacturing PMI,False,,,,,,,
 MEX,pmi_svc,Services PMI,False,,,,,,,
 MEX,biz_conf,Business Confidence,True,Instituto Nacional de Estadística y Geografía (INEGI),http://en.www.inegi.org.mx/,points,Monthly,SA,MexicoBC,2026-11-30T00:00:00
 MEX,cons_conf,Consumer Confidence,True,Instituto Nacional de Estadística y Geografía (INEGI),https://www.inegi.org.mx/,points,Monthly,SA,MXCFCONF,2026-11-30T00:00:00
-MEX,unemp,Unemployment Rate,True,Instituto Nacional de Estadística y Geografía (INEGI),http://www.inegi.org.mx/,percent,Monthly,NSA,MXUEUNSA,2026-10-31T00:00:00
+MEX,unemp,Unemployment Rate,True,Instituto Nacional de Estadística y Geografía (INEGI),http://www.inegi.org.mx/,percent,Monthly,NSA,MXUEUNSA,2026-11-30T00:00:00
 MEX,exp_yoy,Exports YoY,True,Trading Economics — diolah (yoy dari level),,,M,dihitung dari level Exports (yoy),,
 MEX,cpi_yoy,Inflation Rate,True,Instituto Nacional de Estadística y Geografía (INEGI),https://www.inegi.org.mx/,percent,Monthly,2018=100,MXCPYOY,2026-11-30T00:00:00
 MEX,cpi_mtm,Inflation Rate MoM,True,Instituto Nacional de Estadística y Geografía (INEGI),http://www.inegi.org.mx/,percent,Monthly,,MEXICOINFRATMOM,2026-11-30T00:00:00
