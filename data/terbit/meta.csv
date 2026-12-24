@@ -125,7 +125,7 @@ KOR,rs_yoy,Retail Sales YoY,True,Statistics Korea,http://kostat.go.kr,percent,Mo
 KOR,pmi_mfg,Manufacturing PMI,False,,,,,,,
 KOR,pmi_svc,Services PMI,False,,,,,,,
 KOR,biz_conf,Business Confidence,True,The Bank of Korea,https://www.bok.or.kr,points,Monthly,NSA,SouthKoreaBC,2026-11-30T00:00:00
-KOR,cons_conf,Consumer Confidence,True,The Bank of Korea,https://www.bok.or.kr,points,Monthly,NSA,SKCOEXPC,2026-11-30T00:00:00
+KOR,cons_conf,Consumer Confidence,True,The Bank of Korea,https://www.bok.or.kr,points,Monthly,NSA,SKCOEXPC,2026-12-31T00:00:00
 KOR,unemp,Unemployment Rate,True,Statistics Korea,http://kostat.go.kr,percent,Monthly,SA,KOEAUERS,2026-11-30T00:00:00
 KOR,exp_yoy,Exports YoY,True,"Ministry of Trade, Industry & Energy (MOTIE)",http://english.motie.go.kr,percent,Monthly,,KOREXPYOY,2026-11-30T00:00:00
 KOR,cpi_yoy,Inflation Rate,True,Statistics Korea,http://kostat.go.kr,percent,Monthly,NSA,KOCPIYOY,2026-11-30T00:00:00
