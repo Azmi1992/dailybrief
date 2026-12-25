@@ -58,7 +58,7 @@ JPN,pmi_mfg,Manufacturing PMI,False,,,,,,,
 JPN,pmi_svc,Services PMI,False,,,,,,,
 JPN,biz_conf,Business Confidence,True,Bank of Japan,https://www.boj.or.jp,points,Quarterly,,JNSBALLI,2026-12-31T00:00:00
 JPN,cons_conf,Consumer Confidence,True,"Cabinet Office, Japan",https://www.cao.go.jp,points,Monthly,SA,JCOMACF,2026-11-30T00:00:00
-JPN,unemp,Unemployment Rate,True,Ministry of Internal Affairs & Communications,https://www.stat.go.jp,percent,Monthly,SA,JNUE,2026-10-31T00:00:00
+JPN,unemp,Unemployment Rate,True,Ministry of Internal Affairs & Communications,https://www.stat.go.jp,percent,Monthly,SA,JNUE,2026-11-30T00:00:00
 JPN,exp_yoy,Exports YoY,True,"Ministry of Finance, Japan",http://www.mof.go.jp,percent,Monthly,NSA,JPNEXPYOY,2026-11-30T00:00:00
 JPN,cpi_yoy,Inflation Rate,True,Ministry of Internal Affairs & Communications,http://www.stat.go.jp,percent,Monthly,NSA,JNCPIYOY,2026-11-30T00:00:00
 JPN,cpi_mtm,Inflation Rate MoM,True,Statistics Bureau of Japan,https://www.stat.go.jp,percent,Monthly,SA,JAPANINFRATMOM,2026-11-30T00:00:00

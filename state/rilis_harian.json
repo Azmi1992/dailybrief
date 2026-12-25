@@ -288,6 +288,25 @@
    "acara": "Suku bunga kebijakan"
   },
   {
+   "negara_id": "JPN",
+   "negara": "Jepang",
+   "indikator_id": "unemp",
+   "indikator": "Tingkat pengangguran",
+   "satuan": "percent",
+   "sumber": "Ministry of Internal Affairs & Communications",
+   "url": "https://www.stat.go.jp",
+   "terdeteksi_utc": "2026-12-25T01:18:55+00:00",
+   "id": "deteksi|2026-12-25|JPN|unemp|2026-11-30T00:00:00|2.5",
+   "jenis": "deteksi",
+   "tanggal_utc": "2026-12-25T01:18:55+00:00",
+   "nilai": 2.5,
+   "sebelumnya": 2.4,
+   "nilai_lama": null,
+   "referensi": "Nov 2026",
+   "periode": "2026-11-30T00:00:00",
+   "acara": "Tingkat pengangguran"
+  },
+  {
    "negara_id": "MEX",
    "negara": "Meksiko",
    "indikator_id": "unemp",
@@ -939,6 +958,25 @@
   "cakupan": "tidak_tersedia",
   "rilis": [],
   "deteksi": [
+   {
+    "negara_id": "JPN",
+    "negara": "Jepang",
+    "indikator_id": "unemp",
+    "indikator": "Tingkat pengangguran",
+    "satuan": "percent",
+    "sumber": "Ministry of Internal Affairs & Communications",
+    "url": "https://www.stat.go.jp",
+    "terdeteksi_utc": "2026-12-25T01:18:55+00:00",
+    "id": "deteksi|2026-12-25|JPN|unemp|2026-11-30T00:00:00|2.5",
+    "jenis": "deteksi",
+    "tanggal_utc": "2026-12-25T01:18:55+00:00",
+    "nilai": 2.5,
+    "sebelumnya": 2.4,
+    "nilai_lama": null,
+    "referensi": "Nov 2026",
+    "periode": "2026-11-30T00:00:00",
+    "acara": "Tingkat pengangguran"
+   },
    {
     "negara_id": "MEX",
     "negara": "Meksiko",
