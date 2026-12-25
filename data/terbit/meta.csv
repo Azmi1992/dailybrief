@@ -161,7 +161,7 @@ THA,pmi_svc,Services PMI,False,,,,,,,
 THA,biz_conf,Business Confidence,True,Bank of Thailand,https://www.bot.or.th,points,Monthly,,ThailandBC,2026-11-30T00:00:00
 THA,cons_conf,Consumer Confidence,True,University of the Thai Chamber of Commerce,https://ism.utcc.ac.th/,points,Monthly,,THCCI,2026-11-30T00:00:00
 THA,unemp,Unemployment Rate,True,Bank of Thailand,https://www.bot.or.th,percent,Quarterly,NSA,THLMUERT,2026-09-30T00:00:00
-THA,exp_yoy,Exports YoY,True,"Ministry of Commerce, Thailand",https://www.moc.go.th,percent,Monthly,,THAEXPYOY,2026-10-31T00:00:00
+THA,exp_yoy,Exports YoY,True,"Ministry of Commerce, Thailand",https://www.moc.go.th,percent,Monthly,,THAEXPYOY,2026-11-30T00:00:00
 THA,cpi_yoy,Inflation Rate,True,"Bureau of Trade and Economic Indices, Ministry of Commerce, Thailand",http://www.price.moc.go.th,percent,Monthly,NSA,THCPIYOY,2026-11-30T00:00:00
 THA,cpi_mtm,Inflation Rate MoM,True,"Bureau of Trade and Economic Indices, Ministry of Commerce, Thailand",http://www.price.moc.go.th,percent,Monthly,NSA,THAILANDINFRATMOM,2026-11-30T00:00:00
 THA,core_yoy,Core Inflation Rate,True,"Bureau of Trade and Economic Indices, Thailand",http://www.price.moc.go.th,percent,Monthly,,THACORECPIRATE,2026-11-30T00:00:00

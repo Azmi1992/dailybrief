@@ -319,13 +319,21 @@
    "label": "berhasil, rilis/revisi baru diterbitkan",
    "ringkas": "1 seri berubah sidiknya; 1 observasi baru; 0 revisi; 0 peringatan validasi; cache 32 tarikan baru",
    "durasi_detik": 35
+  },
+  {
+   "waktu": "2026-12-25T10:26:22+00:00",
+   "pemicu": "jadwal otomatis",
+   "hasil": "berhasil_terbit",
+   "label": "berhasil, rilis/revisi baru diterbitkan",
+   "ringkas": "1 seri berubah sidiknya; 1 observasi baru; 0 revisi; 0 peringatan validasi; cache 32 tarikan baru",
+   "durasi_detik": 34
   }
  ],
  "kegagalan_terbuka": [],
  "gagal_beruntun": 0,
  "jadwal_cron": "17 */3 * * *",
  "batas_terlambat_jam": 4.5,
- "waktu_pemeriksaan_terakhir": "2026-12-25T01:18:55+00:00",
+ "waktu_pemeriksaan_terakhir": "2026-12-25T10:26:22+00:00",
  "hasil_pemeriksaan_terakhir": "berhasil_terbit",
  "label_hasil": "berhasil, rilis/revisi baru diterbitkan",
  "gagal_sejak": null,
@@ -337,9 +345,9 @@
   "baris_di_secret": 1
  },
  "temuan_validasi_terakhir": [],
- "sidik_data": "2a5fc9299fab81dc",
- "sidik_makro": "2784735bba03d106",
- "waktu_pembaruan_berhasil": "2026-12-25T01:18:55+00:00",
+ "sidik_data": "75ff0e7feb0f008f",
+ "sidik_makro": "561568454a97d6ec",
+ "waktu_pembaruan_berhasil": "2026-12-25T10:26:22+00:00",
  "pemicu_terbit": "jadwal otomatis",
  "periode_data_terbaru": {
   "biz_conf": {
@@ -395,7 +403,7 @@
    "nama": "Ekspor (nilai, yoy)*",
    "periode": "Nov 2026",
    "periode_iso": "2026-11-30",
-   "negara_pada_periode_ini": 9,
+   "negara_pada_periode_ini": 10,
    "negara_total": 20
   },
   "gdp_qoq": {
@@ -456,7 +464,7 @@
   },
   "_pasar": {
    "nama": "Harga pasar",
-   "periode": "2026-12-25T01:19:02.267000+00:00"
+   "periode": "2026-12-25T10:26:21.073000+00:00"
   }
  },
  "rilis_terlambat": [
@@ -517,8 +525,8 @@
  ],
  "seri_berubah": [
   {
-   "negara_id": "JPN",
-   "indikator": "Unemployment Rate",
+   "negara_id": "THA",
+   "indikator": "Exports YoY",
    "jenis": "rilis baru",
    "periode": "2026-11-30"
   }
@@ -526,7 +534,7 @@
  "revisi_terdeteksi": 0,
  "observasi_baru": 1,
  "peringatan_sumber": [],
- "waktu_data_makro_berubah": "2026-12-25T01:18:55+00:00",
+ "waktu_data_makro_berubah": "2026-12-25T10:26:22+00:00",
  "narasi": [
   {
    "tab": "siklus",
@@ -545,12 +553,12 @@
   }
  ],
  "sidik_editorial": "8b03aaef39feff3338d1",
- "sidik_rilis": "64555020646dc6860ebf",
+ "sidik_rilis": "d567900403d137bb4d4c",
  "ringkasan_rilis": {
   "tanggal_wib": "2026-12-25",
   "kalender": "tidak_tersedia",
   "rilis": 0,
-  "terdeteksi": 2,
+  "terdeteksi": 3,
   "revisi": 0
  }
 }
