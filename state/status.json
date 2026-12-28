@@ -407,15 +407,23 @@
    "label": "berhasil, rilis/revisi baru diterbitkan",
    "ringkas": "6 seri berubah sidiknya; 6 observasi baru; 5 revisi; 0 peringatan validasi; cache 41 tarikan baru",
    "durasi_detik": 39
+  },
+  {
+   "waktu": "2026-12-28T22:25:11+00:00",
+   "pemicu": "jadwal otomatis",
+   "hasil": "berhasil_terbit",
+   "label": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
+   "ringkas": "1 seri berubah sidiknya; 0 observasi baru; 0 revisi; 0 peringatan validasi; cache 32 tarikan baru",
+   "durasi_detik": 34
   }
  ],
  "kegagalan_terbuka": [],
  "gagal_beruntun": 0,
  "jadwal_cron": "17 */3 * * *",
  "batas_terlambat_jam": 4.5,
- "waktu_pemeriksaan_terakhir": "2026-12-28T11:23:28+00:00",
+ "waktu_pemeriksaan_terakhir": "2026-12-28T22:25:11+00:00",
  "hasil_pemeriksaan_terakhir": "berhasil_terbit",
- "label_hasil": "berhasil, rilis/revisi baru diterbitkan",
+ "label_hasil": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
  "gagal_sejak": null,
  "pesan_kegagalan": null,
  "diagnosis_kunci": {
@@ -425,9 +433,9 @@
   "baris_di_secret": 1
  },
  "temuan_validasi_terakhir": [],
- "sidik_data": "d072db2c0e3e4675",
+ "sidik_data": "97138ee6f6e49813",
  "sidik_makro": "5d99c450c0be1f2d",
- "waktu_pembaruan_berhasil": "2026-12-28T11:23:28+00:00",
+ "waktu_pembaruan_berhasil": "2026-12-28T22:25:11+00:00",
  "pemicu_terbit": "jadwal otomatis",
  "periode_data_terbaru": {
   "biz_conf": {
@@ -544,7 +552,7 @@
   },
   "_pasar": {
    "nama": "Harga pasar",
-   "periode": "2026-12-28T11:23:45.427000+00:00"
+   "periode": "2026-12-28T22:25:28.127000+00:00"
   }
  },
  "rilis_terlambat": [
@@ -599,51 +607,21 @@
  ],
  "seri_berubah": [
   {
-   "negara_id": "IND",
-   "indikator": "Industrial Production",
+   "negara_id": "KOR",
+   "indikator": "Business Confidence",
    "jenis": "rilis baru",
-   "periode": "2026-11-30"
-  },
-  {
-   "negara_id": "MYS",
-   "indikator": "Producer Prices Change",
-   "jenis": "rilis baru",
-   "periode": "2026-11-30"
-  },
-  {
-   "negara_id": "THA",
-   "indikator": "Industrial Production",
-   "jenis": "rilis baru",
-   "periode": "2026-11-30"
-  },
-  {
-   "negara_id": "SGP",
-   "indikator": "Industrial Production",
-   "jenis": "rilis baru",
-   "periode": "2026-11-30"
-  },
-  {
-   "negara_id": "SGP",
-   "indikator": "Interest Rate",
-   "jenis": "rilis baru",
-   "periode": "2026-12-28"
-  },
-  {
-   "negara_id": "SAU",
-   "indikator": "Exports YoY",
-   "jenis": "rilis baru",
-   "periode": "2026-10-31"
+   "periode": "2026-12-31"
   }
  ],
- "revisi_terdeteksi": 5,
- "observasi_baru": 6,
+ "revisi_terdeteksi": 0,
+ "observasi_baru": 0,
  "peringatan_sumber": [],
  "waktu_data_makro_berubah": "2026-12-28T11:23:28+00:00",
  "narasi": [
   {
    "tab": "siklus",
    "hasil": "ai",
-   "keterangan": "baru (gpt-4.1-mini)"
+   "keterangan": "tersimpan (gpt-4.1-mini)"
   },
   {
    "tab": "inflasi",
@@ -657,12 +635,12 @@
   }
  ],
  "sidik_editorial": "8b03aaef39feff3338d1",
- "sidik_rilis": "ae1071f3c777541e624d",
+ "sidik_rilis": "46ecc87962b68433f33b",
  "ringkasan_rilis": {
-  "tanggal_wib": "2026-12-28",
+  "tanggal_wib": "2026-12-29",
   "kalender": "tidak_tersedia",
   "rilis": 0,
-  "terdeteksi": 8,
-  "revisi": 6
+  "terdeteksi": 0,
+  "revisi": 0
  }
 }
