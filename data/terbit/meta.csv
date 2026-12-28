@@ -52,8 +52,8 @@ CHN,debt_gdp,Government Debt to GDP,True,IMF,https://www.imf.org,percent of GDP,
 CHN,ca_gdp,Current Account to GDP,True,"State Administration of Foreign Exchange, China",http://www.safe.gov.cn/,percent of GDP,Yearly,,CHNCA2GDP,2025-12-31T00:00:00
 JPN,gdp_qoq,GDP Growth Rate,True,"Cabinet Office, Japan",https://www.cao.go.jp,percent,Quarterly,SA,JGDPAGDP,2026-09-30T00:00:00
 JPN,gdp_yoy,GDP Annual Growth Rate,True,"Cabinet Office, Japan",https://www.cao.go.jp,percent,Quarterly,NSA,JGDPNSAQ,2026-09-30T00:00:00
-JPN,ip_yoy,Industrial Production,True,Ministry of Economy Trade & Industry (METI),http://www.meti.go.jp,percent,Monthly,"2015=100, NSA",JNIPYOY,2026-10-31T00:00:00
-JPN,rs_yoy,Retail Sales YoY,True,Ministry of Economy Trade & Industry (METI),http://www.meti.go.jp,percent,Monthly,"Current Prices, NSA",JPNRetailSalesYoY,2026-10-31T00:00:00
+JPN,ip_yoy,Industrial Production,True,Ministry of Economy Trade & Industry (METI),http://www.meti.go.jp,percent,Monthly,"2015=100, NSA",JNIPYOY,2026-11-30T00:00:00
+JPN,rs_yoy,Retail Sales YoY,True,Ministry of Economy Trade & Industry (METI),http://www.meti.go.jp,percent,Monthly,"Current Prices, NSA",JPNRetailSalesYoY,2026-11-30T00:00:00
 JPN,pmi_mfg,Manufacturing PMI,False,,,,,,,
 JPN,pmi_svc,Services PMI,False,,,,,,,
 JPN,biz_conf,Business Confidence,True,Bank of Japan,https://www.boj.or.jp,points,Quarterly,,JNSBALLI,2026-12-31T00:00:00

@@ -391,15 +391,23 @@
    "label": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
    "ringkas": "0 seri berubah sidiknya; 0 observasi baru; 0 revisi; 0 peringatan validasi; cache 29 tarikan baru",
    "durasi_detik": 33
+  },
+  {
+   "waktu": "2026-12-28T01:03:32+00:00",
+   "pemicu": "jadwal otomatis",
+   "hasil": "berhasil_terbit",
+   "label": "berhasil, rilis/revisi baru diterbitkan",
+   "ringkas": "2 seri berubah sidiknya; 2 observasi baru; 1 revisi; 0 peringatan validasi; cache 35 tarikan baru",
+   "durasi_detik": 39
   }
  ],
  "kegagalan_terbuka": [],
  "gagal_beruntun": 0,
  "jadwal_cron": "17 */3 * * *",
  "batas_terlambat_jam": 4.5,
- "waktu_pemeriksaan_terakhir": "2026-12-27T19:43:36+00:00",
+ "waktu_pemeriksaan_terakhir": "2026-12-28T01:03:32+00:00",
  "hasil_pemeriksaan_terakhir": "berhasil_terbit",
- "label_hasil": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
+ "label_hasil": "berhasil, rilis/revisi baru diterbitkan",
  "gagal_sejak": null,
  "pesan_kegagalan": null,
  "diagnosis_kunci": {
@@ -409,9 +417,9 @@
   "baris_di_secret": 1
  },
  "temuan_validasi_terakhir": [],
- "sidik_data": "2040ff33997febaa",
- "sidik_makro": "561568454a97d6ec",
- "waktu_pembaruan_berhasil": "2026-12-27T19:43:36+00:00",
+ "sidik_data": "8cb5b824b77fa138",
+ "sidik_makro": "762e70d4ad36000d",
+ "waktu_pembaruan_berhasil": "2026-12-28T01:03:32+00:00",
  "pemicu_terbit": "jadwal otomatis",
  "periode_data_terbaru": {
   "biz_conf": {
@@ -488,7 +496,7 @@
    "nama": "Produksi industri (yoy)",
    "periode": "Nov 2026",
    "periode_iso": "2026-11-30",
-   "negara_pada_periode_ini": 3,
+   "negara_pada_periode_ini": 4,
    "negara_total": 20
   },
   "pmi_mfg": {
@@ -516,7 +524,7 @@
    "nama": "Penjualan ritel (yoy)",
    "periode": "Nov 2026",
    "periode_iso": "2026-11-30",
-   "negara_pada_periode_ini": 4,
+   "negara_pada_periode_ini": 5,
    "negara_total": 17
   },
   "unemp": {
@@ -528,7 +536,7 @@
   },
   "_pasar": {
    "nama": "Harga pasar",
-   "periode": "2026-12-27T19:43:46.460000+00:00"
+   "periode": "2026-12-28T01:03:46.113000+00:00"
   }
  },
  "rilis_terlambat": [
@@ -536,67 +544,80 @@
    "negara_id": "SAU",
    "indikator_id": "cons_conf",
    "periode_terakhir": "2026-06",
-   "lewat_hari": 104
+   "lewat_hari": 105
   },
   {
    "negara_id": "BRA",
    "indikator_id": "core_yoy",
    "periode_terakhir": "2026-08",
-   "lewat_hari": 43
+   "lewat_hari": 44
   },
   {
    "negara_id": "IDN",
    "indikator_id": "ip_yoy",
    "periode_terakhir": "2026-06",
-   "lewat_hari": 13
+   "lewat_hari": 14
   },
   {
    "negara_id": "MYS",
    "indikator_id": "cons_conf",
    "periode_terakhir": "2026-06",
-   "lewat_hari": 13
+   "lewat_hari": 14
   },
   {
    "negara_id": "SAU",
    "indikator_id": "unemp",
    "periode_terakhir": "2026-06",
-   "lewat_hari": 13
+   "lewat_hari": 14
   },
   {
    "negara_id": "CAN",
    "indikator_id": "ip_yoy",
    "periode_terakhir": "2026-09",
-   "lewat_hari": 12
+   "lewat_hari": 13
   },
   {
    "negara_id": "IND",
    "indikator_id": "rs_yoy",
    "periode_terakhir": "2026-09",
-   "lewat_hari": 12
+   "lewat_hari": 13
   },
   {
    "negara_id": "SAU",
    "indikator_id": "exp_yoy",
    "periode_terakhir": "2026-09",
-   "lewat_hari": 12
+   "lewat_hari": 13
   },
   {
    "negara_id": "THA",
    "indikator_id": "rs_yoy",
    "periode_terakhir": "2026-09",
-   "lewat_hari": 12
+   "lewat_hari": 13
   }
  ],
- "seri_berubah": [],
- "revisi_terdeteksi": 0,
- "observasi_baru": 0,
+ "seri_berubah": [
+  {
+   "negara_id": "JPN",
+   "indikator": "Industrial Production",
+   "jenis": "rilis baru",
+   "periode": "2026-11-30"
+  },
+  {
+   "negara_id": "JPN",
+   "indikator": "Retail Sales YoY",
+   "jenis": "rilis baru",
+   "periode": "2026-11-30"
+  }
+ ],
+ "revisi_terdeteksi": 1,
+ "observasi_baru": 2,
  "peringatan_sumber": [],
- "waktu_data_makro_berubah": "2026-12-25T10:26:22+00:00",
+ "waktu_data_makro_berubah": "2026-12-28T01:03:32+00:00",
  "narasi": [
   {
    "tab": "siklus",
    "hasil": "ai",
-   "keterangan": "tersimpan (gpt-4.1-mini)"
+   "keterangan": "baru (gpt-4.1-mini)"
   },
   {
    "tab": "inflasi",
@@ -610,12 +631,12 @@
   }
  ],
  "sidik_editorial": "8b03aaef39feff3338d1",
- "sidik_rilis": "1d1cda14ece9445be449",
+ "sidik_rilis": "f39e3d18b51ec1f5ef46",
  "ringkasan_rilis": {
   "tanggal_wib": "2026-12-28",
   "kalender": "tidak_tersedia",
   "rilis": 0,
-  "terdeteksi": 0,
-  "revisi": 0
+  "terdeteksi": 2,
+  "revisi": 1
  }
 }
