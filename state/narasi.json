@@ -1,27 +1,27 @@
 {
  "siklus": {
-  "sidik": "605f62c877ab9c0a",
+  "sidik": "9e94bb1b2edcd8cc",
   "model": "gpt-4.1-mini",
   "narasi": {
    "headline": "Pertumbuhan Indonesia menguat di tengah divergensi siklus ekonomi",
    "deck": "PDB Indonesia tumbuh 5,47% yoy pada TW3 2026, di atas median negara dan kawasan yang dipantau 2,9% pada periode yang sama.",
    "tiga": [
-    "Penguatan aktivitas belum merata antarnegara. Sebanyak 8 dari 17 negara menguat dan 6 melemah menurut ringkasan indikator terakhir.",
+    "Penguatan aktivitas belum merata antarnegara. Sebanyak 7 dari 17 negara menguat dan 6 melemah menurut ringkasan indikator terakhir.",
     "Perbaikan laju produksi belum disertai penguatan keyakinan usaha. Produksi industri Indonesia 1,7% (TW2 2026), naik 7,3 pp dari periode sebelumnya. Keyakinan bisnis Indonesia 11,5 (TW3 2026), turun 1,5 poin dari periode sebelumnya.",
     "Penguatan pertumbuhan belum disertai penurunan pengangguran. Pengangguran Indonesia 4,8% (TW3 2026), naik 0,1 pp dari periode sebelumnya."
    ]
   }
  },
  "keuangan": {
-  "sidik": "264de3af06575e54",
+  "sidik": "6af49dd6b5cd6718",
   "model": "gpt-4.1-mini",
   "narasi": {
    "headline": "Kenaikan yield SBN menambah tekanan pada biaya penerbitan utang baru",
-   "deck": "SBN 10Y 8,13%, naik 42 bps dalam sebulan.",
+   "deck": "SBN 10Y 8,14%, naik 39 bps dalam sebulan.",
    "tiga": [
-    "Pergerakan obligasi pemerintah lintas negara memberi konteks bagi pembiayaan domestik. Yield naik di 9 dari 17 pasar obligasi yang dipantau dalam sebulan. US Treasury 10Y 5,00%, naik 4 bps dalam sebulan.",
-    "Depresiasi rupiah meningkatkan nilai kewajiban valas dalam rupiah. USD/IDR 18.424; rupiah melemah 0,22% terhadap USD dalam sebulan.",
-    "Kenaikan harga komoditas ekspor berpotensi menopang nilai ekspor. Timah (Ekspor RI) naik 2,40% hari ini. Realisasinya juga ditentukan volume ekspor."
+    "Pergerakan obligasi pemerintah lintas negara memberi konteks bagi pembiayaan domestik. Yield naik di 8 dari 17 pasar obligasi yang dipantau dalam sebulan. US Treasury 10Y 5,03%, naik 7 bps dalam sebulan.",
+    "Depresiasi rupiah meningkatkan nilai kewajiban valas dalam rupiah. USD/IDR 18.446; rupiah melemah 0,28% terhadap USD dalam sebulan.",
+    "Kenaikan harga komoditas ekspor berpotensi menopang nilai ekspor. Karet (Ekspor RI) naik 2,59% hari ini. Realisasinya juga ditentukan volume ekspor."
    ]
   }
  },

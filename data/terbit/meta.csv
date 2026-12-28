@@ -86,7 +86,7 @@ GBR,debt_gdp,Government Debt to GDP,True,"Office for Budget Responsibility, UK",
 GBR,ca_gdp,Current Account to GDP,True,Office for National Statistics,http://www.ons.gov.uk/,percent of GDP,Yearly,,GBRCA2GDP,2025-12-31T00:00:00
 IND,gdp_qoq,GDP Growth Rate,True,OECD,http://stats.oecd.org,percent,Quarterly,SA,INQGGDPY,2026-09-30T00:00:00
 IND,gdp_yoy,GDP Annual Growth Rate,True,Ministry of Statistics and Programme Implementation (MOSPI),https://www.mospi.gov.in/,percent,Quarterly,"NSA, 2022-23 Prices",INGDPY,2026-09-30T00:00:00
-IND,ip_yoy,Industrial Production,True,Ministry of Statistics and Programme Implementation (MOSPI),https://www.mospi.gov.in/,percent,Monthly,"2022-23=100, NSA",INPIINDY,2026-10-31T00:00:00
+IND,ip_yoy,Industrial Production,True,Ministry of Statistics and Programme Implementation (MOSPI),https://www.mospi.gov.in/,percent,Monthly,"2022-23=100, NSA",INPIINDY,2026-11-30T00:00:00
 IND,rs_yoy,Retail Sales YoY,True,Retailers Association of India (RAI),https://rai.net.in/index.php,percent,Monthly,NSA,INDRETAILSALESYOY,2026-09-30T00:00:00
 IND,pmi_mfg,Manufacturing PMI,False,,,,,,,
 IND,pmi_svc,Services PMI,False,,,,,,,
@@ -148,13 +148,13 @@ MYS,exp_yoy,Exports YoY,True,"Department of Statistics, Malaysia",https://www.do
 MYS,cpi_yoy,Inflation Rate,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent,Monthly,2010=100,MACPIYOY,2026-11-30T00:00:00
 MYS,cpi_mtm,Inflation Rate MoM,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent,Monthly,2010=100,MALAYSIAINFRATMOM,2026-11-30T00:00:00
 MYS,core_yoy,Core Inflation Rate,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent,Monthly,,MALAYSIACORINFRAT,2026-11-30T00:00:00
-MYS,ppi_yoy,Producer Prices Change,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent,Monthly,"2010=100, NSA",MALAYSIAPROPRICHA,2026-10-31T00:00:00
+MYS,ppi_yoy,Producer Prices Change,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent,Monthly,"2010=100, NSA",MALAYSIAPROPRICHA,2026-11-30T00:00:00
 MYS,policy,Interest Rate,True,Central Bank of Malaysia,http://www.bnm.gov.my,percent,Daily,,MAOPRATE,2026-11-05T00:00:00
 MYS,debt_gdp,Government Debt to GDP,True,"Ministry of Finance, Malaysia",https://www.mof.gov.my/portal/en,percent of GDP,Yearly,,MYSDebt2GDP,2025-12-31T00:00:00
 MYS,ca_gdp,Current Account to GDP,True,"Department of Statistics, Malaysia",https://www.dosm.gov.my,percent of GDP,Yearly,,MYSCA2GDP,2025-12-31T00:00:00
 THA,gdp_qoq,GDP Growth Rate,True,"Nesdb, Thailand",https://www.nesdc.go.th/nesdb_en/main.php?filename=index,percent,Quarterly,,THG PQQ,2026-09-30T00:00:00
 THA,gdp_yoy,GDP Annual Growth Rate,True,"Nesdb, Thailand",https://www.nesdc.go.th/nesdb_en/main.php?filename=index,percent,Quarterly,,THG PQY,2026-09-30T00:00:00
-THA,ip_yoy,Industrial Production,True,"Office of Industrial Economics, Thailand",http://www.oie.go.th,percent,Monthly,2011=100,THMPIYOY,2026-10-31T00:00:00
+THA,ip_yoy,Industrial Production,True,"Office of Industrial Economics, Thailand",http://www.oie.go.th,percent,Monthly,2011=100,THMPIYOY,2026-11-30T00:00:00
 THA,rs_yoy,Retail Sales YoY,True,Bank of Thailand,https://www.bot.or.th,percent,Monthly,NSA,ThalandRetsYoY,2026-09-30T00:00:00
 THA,pmi_mfg,Manufacturing PMI,False,,,,,,,
 THA,pmi_svc,Services PMI,False,,,,,,,
@@ -205,7 +205,7 @@ VNM,debt_gdp,Government Debt to GDP,True,The State Bank of Vietnam,https://www.s
 VNM,ca_gdp,Current Account to GDP,True,IMF,https://www.imf.org/en/Home,percent of GDP,Yearly,,VNMCA2GDP,2025-12-31T00:00:00
 SGP,gdp_qoq,GDP Growth Rate,True,Statistics Singapore,https://www.singstat.gov.sg/,percent,Quarterly,SA,SGDPQOQ,2026-09-30T00:00:00
 SGP,gdp_yoy,GDP Annual Growth Rate,True,Statistics Singapore,https://www.singstat.gov.sg/,percent,Quarterly,NSA,SGDPYOY,2026-09-30T00:00:00
-SGP,ip_yoy,Industrial Production,True,Singapore Economic Development Board,https://www.edb.gov.sg/,percent,Monthly,"2015=100, NSA",SIIPYOYPCT,2026-10-31T00:00:00
+SGP,ip_yoy,Industrial Production,True,Singapore Economic Development Board,https://www.edb.gov.sg/,percent,Monthly,"2015=100, NSA",SIIPYOYPCT,2026-11-30T00:00:00
 SGP,rs_yoy,Retail Sales YoY,True,Statistics Singapore,https://www.singstat.gov.sg/,percent,Monthly,"Current Prices, NSA",SGPRetailSalesYoY,2026-10-31T00:00:00
 SGP,pmi_mfg,Manufacturing PMI,True,"Singapore Institute of Purchasing & Materials Management, SIPMM",https://sipmm.edu.sg/,points,Monthly,,SINGAPOREMANPMI,2026-11-30T00:00:00
 SGP,pmi_svc,Services PMI,False,,,,,,,
@@ -217,7 +217,7 @@ SGP,cpi_yoy,Inflation Rate,True,Statistics Singapore,https://www.singstat.gov.sg
 SGP,cpi_mtm,Inflation Rate MoM,True,Statistics Singapore,https://www.singstat.gov.sg/,percent,Monthly,"2024=100, NSA",SINGAPOREINFRATMOM,2026-11-30T00:00:00
 SGP,core_yoy,Core Inflation Rate,True,Monetary Authority of Singapore,https://www.mas.gov.sg/,percent,Monthly,NSA,SGPCORECPIRATE,2026-11-30T00:00:00
 SGP,ppi_yoy,Producer Prices Change,True,Statistics Singapore,https://www.singstat.gov.sg/,percent,Monthly,"2023=100, NSA",SINGAPOREPROPRICHA,2026-10-31T00:00:00
-SGP,policy,Interest Rate,True,Monetary Authority of Singapore,https://www.mas.gov.sg/,percent,Daily,,SIBCON,2026-12-24T00:00:00
+SGP,policy,Interest Rate,True,Monetary Authority of Singapore,https://www.mas.gov.sg/,percent,Daily,,SIBCON,2026-12-28T00:00:00
 SGP,debt_gdp,Government Debt to GDP,True,Government of Singapore,https://www.gov.sg/,percent of GDP,Yearly,,SGPDebt2GDP,2025-12-31T00:00:00
 SGP,ca_gdp,Current Account to GDP,True,Statistics Singapore,https://www.singstat.gov.sg/,percent of GDP,Yearly,,SGPCA2GDP,2025-12-31T00:00:00
 AUS,gdp_qoq,GDP Growth Rate,True,Australian Bureau of Statistics,http://www.abs.gov.au,percent,Quarterly,,AUNAGDPC,2026-09-30T00:00:00
@@ -297,7 +297,7 @@ SAU,pmi_svc,Services PMI,False,,,,,,,
 SAU,biz_conf,Business Confidence,True,"General Authority for Statistics, Saudi Arabia",https://www.stats.gov.sa/,points,Monthly,,SAUDIARABBUSCON,2026-11-30T00:00:00
 SAU,cons_conf,Consumer Confidence,True,"General Authority for Statistics, Saudi Arabia",https://www.stats.gov.sa/,points,Monthly,,SAUDIARABCONCON,2026-06-30T00:00:00
 SAU,unemp,Unemployment Rate,True,"General Authority for Statistics, Saudi Arabia",https://www.stats.gov.sa,percent,Quarterly,NSA,SRUERT,2026-06-30T00:00:00
-SAU,exp_yoy,Exports YoY,True,"General Authority for Statistics, Saudi Arabia",https://www.stats.gov.sa,percent,Monthly,NSA,SAUEXPYOY,2026-09-30T00:00:00
+SAU,exp_yoy,Exports YoY,True,"General Authority for Statistics, Saudi Arabia",https://www.stats.gov.sa,percent,Monthly,NSA,SAUEXPYOY,2026-10-31T00:00:00
 SAU,cpi_yoy,Inflation Rate,True,"General Authority for Statistics, Saudi Arabia",https://www.stats.gov.sa,percent,Monthly,2018=100,SRCPIYOY,2026-11-30T00:00:00
 SAU,cpi_mtm,Inflation Rate MoM,True,"General Authority for Statistics, Saudi Arabia",https://www.stats.gov.sa,percent,Monthly,2018=100,SAUDIARABINFRATMOM,2026-11-30T00:00:00
 SAU,core_yoy,Core Inflation Rate,False,,,,,,,
