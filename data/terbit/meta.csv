@@ -103,7 +103,7 @@ IND,debt_gdp,Government Debt to GDP,True,Reserve Bank of India,https://www.rbi.o
 IND,ca_gdp,Current Account to GDP,True,Reserve Bank of India,https://www.rbi.org.in,percent of GDP,Yearly,,INDCA2GDP,2025-12-31T00:00:00
 IDN,gdp_qoq,GDP Growth Rate,True,Statistics Indonesia,https://www.bps.go.id/,percent,Quarterly,,IDGDQY,2026-09-30T00:00:00
 IDN,gdp_yoy,GDP Annual Growth Rate,True,Statistics Indonesia,https://www.bps.go.id/,percent,Quarterly,,IDGDPY,2026-09-30T00:00:00
-IDN,ip_yoy,Industrial Production,True,Statistics Indonesia,https://www.bps.go.id/,percent,Quarterly,"2010 Constant Prices, NSA",IDMPIYOY,2026-06-30T00:00:00
+IDN,ip_yoy,Industrial Production,True,Statistics Indonesia,https://www.bps.go.id/,percent,Quarterly,"2010 Constant Prices, NSA",IDMPIYOY,2026-09-30T00:00:00
 IDN,rs_yoy,Retail Sales YoY,True,Bank Indonesia,https://www.bi.go.id,percent,Monthly,NSA,IDNRetailSalesYoY,2026-10-31T00:00:00
 IDN,pmi_mfg,Manufacturing PMI,False,,,,,,,
 IDN,pmi_svc,Services PMI,False,,,,,,,
@@ -178,11 +178,11 @@ PHL,pmi_svc,Services PMI,False,,,,,,,
 PHL,biz_conf,Business Confidence,True,Bangko Sentral ng Pilipinas,http://www.bsp.gov.ph,points,Monthly,,PhilippinesBC,2026-11-30T00:00:00
 PHL,cons_conf,Consumer Confidence,True,Bangko Sentral ng Pilipinas,http://www.bsp.gov.ph,points,Quarterly,,PhilippinesCC,2026-12-31T00:00:00
 PHL,unemp,Unemployment Rate,True,Philippine Statistics Authority,https://psa.gov.ph,percent,Monthly,NSA,PhilippinesUR,2026-10-31T00:00:00
-PHL,exp_yoy,Exports YoY,True,Philippine Statistics Authority,https://psa.gov.ph,percent,Monthly,,PHLEXPYOY,2026-10-31T00:00:00
+PHL,exp_yoy,Exports YoY,True,Philippine Statistics Authority,https://psa.gov.ph,percent,Monthly,,PHLEXPYOY,2026-11-30T00:00:00
 PHL,cpi_yoy,Inflation Rate,True,Philippine Statistics Authority,https://psa.gov.ph,percent,Monthly,,PhilippinesIR,2026-11-30T00:00:00
 PHL,cpi_mtm,Inflation Rate MoM,True,Philippine Statistics Authority,https://psa.gov.ph,percent,Monthly,NSA,PHILIPPINEINFRATMOM,2026-11-30T00:00:00
 PHL,core_yoy,Core Inflation Rate,True,Philippine Statistics Authority,https://psa.gov.ph,percent,Monthly,NSA,PHILIPPINECORINFRAT,2026-11-30T00:00:00
-PHL,ppi_yoy,Producer Prices Change,True,Philippine Statistics Authority,https://psa.gov.ph,percent,Monthly,2018=100; NSA,PHILIPPINEPROPRICHA,2026-10-31T00:00:00
+PHL,ppi_yoy,Producer Prices Change,True,Philippine Statistics Authority,https://psa.gov.ph,percent,Monthly,2018=100; NSA,PHILIPPINEPROPRICHA,2026-11-30T00:00:00
 PHL,policy,Interest Rate,True,Bangko Sentral ng Pilipinas,http://www.bsp.gov.ph,percent,Daily,,PhilippinesIntRate,2026-12-17T00:00:00
 PHL,debt_gdp,Government Debt to GDP,True,"Bureau of the Treasury, Philippines",https://www.treasury.gov.ph,percent of GDP,Yearly,,PHLDebt2GDP,2025-12-31T00:00:00
 PHL,ca_gdp,Current Account to GDP,True,Bangko Sentral ng Pilipinas,http://www.bsp.gov.ph,percent of GDP,Yearly,,PHLCA2GDP,2025-12-31T00:00:00
@@ -199,7 +199,7 @@ VNM,exp_yoy,Exports YoY,True,Trading Economics — diolah (yoy dari level),,,M,d
 VNM,cpi_yoy,Inflation Rate,True,General Statistics Office of Vietnam,https://www.nso.gov.vn/,percent,Monthly,,VietnamIR,2026-11-30T00:00:00
 VNM,cpi_mtm,Inflation Rate MoM,True,General Statistics Office of Vietnam,https://www.gso.gov.vn,percent,Monthly,,VIETNAMINFRATMOM,2026-11-30T00:00:00
 VNM,core_yoy,Core Inflation Rate,True,General Statistics Office of Vietnam,https://www.gso.gov.vn,percent,Monthly,,VIETNAMCORINFRAT,2026-10-31T00:00:00
-VNM,ppi_yoy,Producer Prices Change,False,,,,,,,
+VNM,ppi_yoy,Producer Prices Change,True,General Statistics Office of Vietnam,https://www.nso.gov.vn/,percent,Monthly,,VNMPRODUCERPCHANGE,2026-09-30T00:00:00
 VNM,policy,Interest Rate,True,The State Bank of Vietnam,https://www.sbv.gov.vn,percent,Daily,,VietnamIntRate,2026-11-30T00:00:00
 VNM,debt_gdp,Government Debt to GDP,True,The State Bank of Vietnam,https://www.sbv.gov.vn,percent of GDP,Yearly,,VNMDebt2GDP,2025-12-31T00:00:00
 VNM,ca_gdp,Current Account to GDP,True,IMF,https://www.imf.org/en/Home,percent of GDP,Yearly,,VNMCA2GDP,2025-12-31T00:00:00
@@ -216,7 +216,7 @@ SGP,exp_yoy,Exports YoY,True,Trading Economics — diolah (yoy dari level),,,M,d
 SGP,cpi_yoy,Inflation Rate,True,Statistics Singapore,https://www.singstat.gov.sg/,percent,Monthly,"2024=100, NSA",SICPIYOY,2026-11-30T00:00:00
 SGP,cpi_mtm,Inflation Rate MoM,True,Statistics Singapore,https://www.singstat.gov.sg/,percent,Monthly,"2024=100, NSA",SINGAPOREINFRATMOM,2026-11-30T00:00:00
 SGP,core_yoy,Core Inflation Rate,True,Monetary Authority of Singapore,https://www.mas.gov.sg/,percent,Monthly,NSA,SGPCORECPIRATE,2026-11-30T00:00:00
-SGP,ppi_yoy,Producer Prices Change,True,Statistics Singapore,https://www.singstat.gov.sg/,percent,Monthly,"2023=100, NSA",SINGAPOREPROPRICHA,2026-10-31T00:00:00
+SGP,ppi_yoy,Producer Prices Change,True,Statistics Singapore,https://www.singstat.gov.sg/,percent,Monthly,"2023=100, NSA",SINGAPOREPROPRICHA,2026-11-30T00:00:00
 SGP,policy,Interest Rate,True,Monetary Authority of Singapore,https://www.mas.gov.sg/,percent,Daily,,SIBCON,2026-12-28T00:00:00
 SGP,debt_gdp,Government Debt to GDP,True,Government of Singapore,https://www.gov.sg/,percent of GDP,Yearly,,SGPDebt2GDP,2025-12-31T00:00:00
 SGP,ca_gdp,Current Account to GDP,True,Statistics Singapore,https://www.singstat.gov.sg/,percent of GDP,Yearly,,SGPCA2GDP,2025-12-31T00:00:00

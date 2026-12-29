@@ -415,15 +415,23 @@
    "label": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
    "ringkas": "1 seri berubah sidiknya; 0 observasi baru; 0 revisi; 0 peringatan validasi; cache 32 tarikan baru",
    "durasi_detik": 34
+  },
+  {
+   "waktu": "2026-12-29T07:01:42+00:00",
+   "pemicu": "jadwal otomatis",
+   "hasil": "berhasil_terbit",
+   "label": "berhasil, rilis/revisi baru diterbitkan",
+   "ringkas": "5 seri berubah sidiknya; 67 observasi baru; 10 revisi; 0 peringatan validasi; cache 38 tarikan baru",
+   "durasi_detik": 41
   }
  ],
  "kegagalan_terbuka": [],
  "gagal_beruntun": 0,
  "jadwal_cron": "17 */3 * * *",
  "batas_terlambat_jam": 4.5,
- "waktu_pemeriksaan_terakhir": "2026-12-28T22:25:11+00:00",
+ "waktu_pemeriksaan_terakhir": "2026-12-29T07:01:42+00:00",
  "hasil_pemeriksaan_terakhir": "berhasil_terbit",
- "label_hasil": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
+ "label_hasil": "berhasil, rilis/revisi baru diterbitkan",
  "gagal_sejak": null,
  "pesan_kegagalan": null,
  "diagnosis_kunci": {
@@ -433,9 +441,9 @@
   "baris_di_secret": 1
  },
  "temuan_validasi_terakhir": [],
- "sidik_data": "97138ee6f6e49813",
- "sidik_makro": "5d99c450c0be1f2d",
- "waktu_pembaruan_berhasil": "2026-12-28T22:25:11+00:00",
+ "sidik_data": "dfc4e73ac59dda9f",
+ "sidik_makro": "677f87583153f882",
+ "waktu_pembaruan_berhasil": "2026-12-29T07:01:42+00:00",
  "pemicu_terbit": "jadwal otomatis",
  "periode_data_terbaru": {
   "biz_conf": {
@@ -491,7 +499,7 @@
    "nama": "Ekspor (nilai, yoy)*",
    "periode": "Nov 2026",
    "periode_iso": "2026-11-30",
-   "negara_pada_periode_ini": 10,
+   "negara_pada_periode_ini": 11,
    "negara_total": 20
   },
   "gdp_qoq": {
@@ -533,8 +541,8 @@
    "nama": "Harga produsen (yoy)",
    "periode": "Nov 2026",
    "periode_iso": "2026-11-30",
-   "negara_pada_periode_ini": 14,
-   "negara_total": 19
+   "negara_pada_periode_ini": 16,
+   "negara_total": 20
   },
   "rs_yoy": {
    "nama": "Penjualan ritel (yoy)",
@@ -552,7 +560,7 @@
   },
   "_pasar": {
    "nama": "Harga pasar",
-   "periode": "2026-12-28T22:25:28.127000+00:00"
+   "periode": "2026-12-29T07:01:58+00:00"
   }
  },
  "rilis_terlambat": [
@@ -560,68 +568,92 @@
    "negara_id": "SAU",
    "indikator_id": "cons_conf",
    "periode_terakhir": "2026-06",
-   "lewat_hari": 105
+   "lewat_hari": 106
   },
   {
    "negara_id": "BRA",
    "indikator_id": "core_yoy",
    "periode_terakhir": "2026-08",
-   "lewat_hari": 44
-  },
-  {
-   "negara_id": "IDN",
-   "indikator_id": "ip_yoy",
-   "periode_terakhir": "2026-06",
-   "lewat_hari": 14
+   "lewat_hari": 45
   },
   {
    "negara_id": "MYS",
    "indikator_id": "cons_conf",
    "periode_terakhir": "2026-06",
-   "lewat_hari": 14
+   "lewat_hari": 15
   },
   {
    "negara_id": "SAU",
    "indikator_id": "unemp",
    "periode_terakhir": "2026-06",
-   "lewat_hari": 14
+   "lewat_hari": 15
   },
   {
    "negara_id": "CAN",
    "indikator_id": "ip_yoy",
    "periode_terakhir": "2026-09",
-   "lewat_hari": 13
+   "lewat_hari": 14
   },
   {
    "negara_id": "IND",
    "indikator_id": "rs_yoy",
    "periode_terakhir": "2026-09",
-   "lewat_hari": 13
+   "lewat_hari": 14
   },
   {
    "negara_id": "THA",
    "indikator_id": "rs_yoy",
    "periode_terakhir": "2026-09",
-   "lewat_hari": 13
+   "lewat_hari": 14
+  },
+  {
+   "negara_id": "VNM",
+   "indikator_id": "ppi_yoy",
+   "periode_terakhir": "2026-09",
+   "lewat_hari": 14
   }
  ],
  "seri_berubah": [
   {
-   "negara_id": "KOR",
-   "indikator": "Business Confidence",
+   "negara_id": "IDN",
+   "indikator": "Industrial Production",
    "jenis": "rilis baru",
-   "periode": "2026-12-31"
+   "periode": "2026-09-30"
+  },
+  {
+   "negara_id": "PHL",
+   "indikator": "Exports YoY",
+   "jenis": "rilis baru",
+   "periode": "2026-11-30"
+  },
+  {
+   "negara_id": "PHL",
+   "indikator": "Producer Prices Change",
+   "jenis": "rilis baru",
+   "periode": "2026-11-30"
+  },
+  {
+   "negara_id": "VNM",
+   "indikator": "Producer Prices Change",
+   "jenis": "rilis baru",
+   "periode": "2026-09-30"
+  },
+  {
+   "negara_id": "SGP",
+   "indikator": "Producer Prices Change",
+   "jenis": "rilis baru",
+   "periode": "2026-11-30"
   }
  ],
- "revisi_terdeteksi": 0,
- "observasi_baru": 0,
+ "revisi_terdeteksi": 10,
+ "observasi_baru": 67,
  "peringatan_sumber": [],
- "waktu_data_makro_berubah": "2026-12-28T11:23:28+00:00",
+ "waktu_data_makro_berubah": "2026-12-29T07:01:42+00:00",
  "narasi": [
   {
    "tab": "siklus",
    "hasil": "ai",
-   "keterangan": "tersimpan (gpt-4.1-mini)"
+   "keterangan": "baru (gpt-4.1-mini)"
   },
   {
    "tab": "inflasi",
@@ -635,12 +667,12 @@
   }
  ],
  "sidik_editorial": "8b03aaef39feff3338d1",
- "sidik_rilis": "46ecc87962b68433f33b",
+ "sidik_rilis": "471cc3e9149b557ddd95",
  "ringkasan_rilis": {
   "tanggal_wib": "2026-12-29",
   "kalender": "tidak_tersedia",
   "rilis": 0,
-  "terdeteksi": 0,
-  "revisi": 0
+  "terdeteksi": 4,
+  "revisi": 10
  }
 }
