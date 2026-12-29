@@ -423,13 +423,21 @@
    "label": "berhasil, rilis/revisi baru diterbitkan",
    "ringkas": "5 seri berubah sidiknya; 67 observasi baru; 10 revisi; 0 peringatan validasi; cache 38 tarikan baru",
    "durasi_detik": 41
+  },
+  {
+   "waktu": "2026-12-29T17:14:32+00:00",
+   "pemicu": "jadwal otomatis",
+   "hasil": "berhasil_terbit",
+   "label": "berhasil, rilis/revisi baru diterbitkan",
+   "ringkas": "3 seri berubah sidiknya; 4 observasi baru; 0 revisi; 0 peringatan validasi; cache 38 tarikan baru",
+   "durasi_detik": 41
   }
  ],
  "kegagalan_terbuka": [],
  "gagal_beruntun": 0,
  "jadwal_cron": "17 */3 * * *",
  "batas_terlambat_jam": 4.5,
- "waktu_pemeriksaan_terakhir": "2026-12-29T07:01:42+00:00",
+ "waktu_pemeriksaan_terakhir": "2026-12-29T17:14:32+00:00",
  "hasil_pemeriksaan_terakhir": "berhasil_terbit",
  "label_hasil": "berhasil, rilis/revisi baru diterbitkan",
  "gagal_sejak": null,
@@ -441,9 +449,9 @@
   "baris_di_secret": 1
  },
  "temuan_validasi_terakhir": [],
- "sidik_data": "dfc4e73ac59dda9f",
- "sidik_makro": "677f87583153f882",
- "waktu_pembaruan_berhasil": "2026-12-29T07:01:42+00:00",
+ "sidik_data": "308fce1b1a3e81aa",
+ "sidik_makro": "bf60a9280b9f26c5",
+ "waktu_pembaruan_berhasil": "2026-12-29T17:14:32+00:00",
  "pemicu_terbit": "jadwal otomatis",
  "periode_data_terbaru": {
   "biz_conf": {
@@ -532,8 +540,8 @@
   },
   "policy": {
    "nama": "Suku bunga kebijakan",
-   "periode": "28 Des 2026",
-   "periode_iso": "2026-12-28",
+   "periode": "29 Des 2026",
+   "periode_iso": "2026-12-29",
    "negara_pada_periode_ini": 1,
    "negara_total": 20
   },
@@ -555,12 +563,12 @@
    "nama": "Tingkat pengangguran",
    "periode": "Nov 2026",
    "periode_iso": "2026-11-30",
-   "negara_pada_periode_ini": 8,
+   "negara_pada_periode_ini": 9,
    "negara_total": 20
   },
   "_pasar": {
    "nama": "Harga pasar",
-   "periode": "2026-12-29T07:01:58+00:00"
+   "periode": "2026-12-29T17:14:45.137000+00:00"
   }
  },
  "rilis_terlambat": [
@@ -569,12 +577,6 @@
    "indikator_id": "cons_conf",
    "periode_terakhir": "2026-06",
    "lewat_hari": 106
-  },
-  {
-   "negara_id": "BRA",
-   "indikator_id": "core_yoy",
-   "periode_terakhir": "2026-08",
-   "lewat_hari": 45
   },
   {
    "negara_id": "MYS",
@@ -615,50 +617,38 @@
  ],
  "seri_berubah": [
   {
-   "negara_id": "IDN",
-   "indikator": "Industrial Production",
-   "jenis": "rilis baru",
-   "periode": "2026-09-30"
-  },
-  {
-   "negara_id": "PHL",
-   "indikator": "Exports YoY",
-   "jenis": "rilis baru",
-   "periode": "2026-11-30"
-  },
-  {
-   "negara_id": "PHL",
-   "indikator": "Producer Prices Change",
-   "jenis": "rilis baru",
-   "periode": "2026-11-30"
-  },
-  {
-   "negara_id": "VNM",
-   "indikator": "Producer Prices Change",
-   "jenis": "rilis baru",
-   "periode": "2026-09-30"
-  },
-  {
    "negara_id": "SGP",
-   "indikator": "Producer Prices Change",
+   "indikator": "Interest Rate",
+   "jenis": "rilis baru",
+   "periode": "2026-12-29"
+  },
+  {
+   "negara_id": "BRA",
+   "indikator": "Core Inflation Rate",
+   "jenis": "rilis baru",
+   "periode": "2026-10-31"
+  },
+  {
+   "negara_id": "BRA",
+   "indikator": "Unemployment Rate",
    "jenis": "rilis baru",
    "periode": "2026-11-30"
   }
  ],
- "revisi_terdeteksi": 10,
- "observasi_baru": 67,
+ "revisi_terdeteksi": 0,
+ "observasi_baru": 4,
  "peringatan_sumber": [],
- "waktu_data_makro_berubah": "2026-12-29T07:01:42+00:00",
+ "waktu_data_makro_berubah": "2026-12-29T17:14:32+00:00",
  "narasi": [
   {
    "tab": "siklus",
    "hasil": "ai",
-   "keterangan": "baru (gpt-4.1-mini)"
+   "keterangan": "tersimpan (gpt-4.1-mini)"
   },
   {
    "tab": "inflasi",
    "hasil": "ai",
-   "keterangan": "tersimpan (gpt-4.1-mini)"
+   "keterangan": "baru (gpt-4.1-mini)"
   },
   {
    "tab": "keuangan",
@@ -667,12 +657,12 @@
   }
  ],
  "sidik_editorial": "8b03aaef39feff3338d1",
- "sidik_rilis": "471cc3e9149b557ddd95",
+ "sidik_rilis": "563dff7ad6fe41e48c07",
  "ringkasan_rilis": {
-  "tanggal_wib": "2026-12-29",
+  "tanggal_wib": "2026-12-30",
   "kalender": "tidak_tersedia",
   "rilis": 0,
-  "terdeteksi": 4,
-  "revisi": 10
+  "terdeteksi": 3,
+  "revisi": 0
  }
 }
