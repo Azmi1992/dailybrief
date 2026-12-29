@@ -120,7 +120,7 @@ IDN,debt_gdp,Government Debt to GDP,True,IMF,https://www.imf.org,percent of GDP,
 IDN,ca_gdp,Current Account to GDP,True,Bank Indonesia,https://www.bi.go.id,percent of GDP,Yearly,,IDNCA2GDP,2025-12-31T00:00:00
 KOR,gdp_qoq,GDP Growth Rate,True,The Bank of Korea,https://www.bok.or.kr,percent,Quarterly,SA,KOGDPQOQ,2026-09-30T00:00:00
 KOR,gdp_yoy,GDP Annual Growth Rate,True,The Bank of Korea,https://www.bok.or.kr,percent,Quarterly,"2020=100, SA",KOGDPYOY,2026-09-30T00:00:00
-KOR,ip_yoy,Industrial Production,True,Statistics Korea,http://kostat.go.kr,percent,Monthly,"2015=100, NSA",KOIPIY,2026-10-31T00:00:00
+KOR,ip_yoy,Industrial Production,True,Statistics Korea,http://kostat.go.kr,percent,Monthly,"2015=100, NSA",KOIPIY,2026-11-30T00:00:00
 KOR,rs_yoy,Retail Sales YoY,True,Statistics Korea,http://kostat.go.kr,percent,Monthly,"2020=100, NSA",KORRetailSalesYoY,2026-10-31T00:00:00
 KOR,pmi_mfg,Manufacturing PMI,False,,,,,,,
 KOR,pmi_svc,Services PMI,False,,,,,,,

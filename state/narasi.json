@@ -1,6 +1,6 @@
 {
  "siklus": {
-  "sidik": "1b4ad48fd948ff6d",
+  "sidik": "26663f78cfa79d6d",
   "model": "gpt-4.1-mini",
   "narasi": {
    "headline": "Pertumbuhan Indonesia menguat di tengah divergensi siklus ekonomi",
@@ -13,15 +13,15 @@
   }
  },
  "keuangan": {
-  "sidik": "d701d028705772d0",
+  "sidik": "042676d424979637",
   "model": "gpt-4.1-mini",
   "narasi": {
    "headline": "Kenaikan yield SBN menambah tekanan pada biaya penerbitan utang baru",
    "deck": "SBN 10Y 8,13%, naik 34 bps dalam sebulan.",
    "tiga": [
-    "Pergerakan obligasi pemerintah lintas negara memberi konteks bagi pembiayaan domestik. Yield naik di 10 dari 17 pasar obligasi yang dipantau dalam sebulan. US Treasury 10Y 5,06%, naik 10 bps dalam sebulan.",
-    "Depresiasi rupiah meningkatkan nilai kewajiban valas dalam rupiah. USD/IDR 18.466; rupiah melemah 0,39% terhadap USD dalam sebulan.",
-    "Kenaikan harga komoditas impor berpotensi menambah biaya produksi. Gandum (Impor pangan) naik 1,96% hari ini. Dampaknya bergantung pada kebutuhan impor dan kontrak pembelian."
+    "Pergerakan obligasi pemerintah lintas negara memberi konteks bagi pembiayaan domestik. Yield naik di 10 dari 17 pasar obligasi yang dipantau dalam sebulan. US Treasury 10Y 5,07%, naik 11 bps dalam sebulan.",
+    "Depresiasi rupiah meningkatkan nilai kewajiban valas dalam rupiah. USD/IDR 18.481; rupiah melemah 0,47% terhadap USD dalam sebulan.",
+    "Kenaikan harga komoditas impor berpotensi menambah biaya produksi. Gandum (Impor pangan) naik 1,91% hari ini. Dampaknya bergantung pada kebutuhan impor dan kontrak pembelian."
    ]
   }
  },
