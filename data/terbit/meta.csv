@@ -155,7 +155,7 @@ MYS,ca_gdp,Current Account to GDP,True,"Department of Statistics, Malaysia",http
 THA,gdp_qoq,GDP Growth Rate,True,"Nesdb, Thailand",https://www.nesdc.go.th/nesdb_en/main.php?filename=index,percent,Quarterly,,THG PQQ,2026-09-30T00:00:00
 THA,gdp_yoy,GDP Annual Growth Rate,True,"Nesdb, Thailand",https://www.nesdc.go.th/nesdb_en/main.php?filename=index,percent,Quarterly,,THG PQY,2026-09-30T00:00:00
 THA,ip_yoy,Industrial Production,True,"Office of Industrial Economics, Thailand",http://www.oie.go.th,percent,Monthly,2011=100,THMPIYOY,2026-11-30T00:00:00
-THA,rs_yoy,Retail Sales YoY,True,Bank of Thailand,https://www.bot.or.th,percent,Monthly,NSA,ThalandRetsYoY,2026-09-30T00:00:00
+THA,rs_yoy,Retail Sales YoY,True,Bank of Thailand,https://www.bot.or.th,percent,Monthly,NSA,ThalandRetsYoY,2026-10-31T00:00:00
 THA,pmi_mfg,Manufacturing PMI,False,,,,,,,
 THA,pmi_svc,Services PMI,False,,,,,,,
 THA,biz_conf,Business Confidence,True,Bank of Thailand,https://www.bot.or.th,points,Monthly,,ThailandBC,2026-11-30T00:00:00
@@ -217,7 +217,7 @@ SGP,cpi_yoy,Inflation Rate,True,Statistics Singapore,https://www.singstat.gov.sg
 SGP,cpi_mtm,Inflation Rate MoM,True,Statistics Singapore,https://www.singstat.gov.sg/,percent,Monthly,"2024=100, NSA",SINGAPOREINFRATMOM,2026-11-30T00:00:00
 SGP,core_yoy,Core Inflation Rate,True,Monetary Authority of Singapore,https://www.mas.gov.sg/,percent,Monthly,NSA,SGPCORECPIRATE,2026-11-30T00:00:00
 SGP,ppi_yoy,Producer Prices Change,True,Statistics Singapore,https://www.singstat.gov.sg/,percent,Monthly,"2023=100, NSA",SINGAPOREPROPRICHA,2026-11-30T00:00:00
-SGP,policy,Interest Rate,True,Monetary Authority of Singapore,https://www.mas.gov.sg/,percent,Daily,,SIBCON,2026-12-29T00:00:00
+SGP,policy,Interest Rate,True,Monetary Authority of Singapore,https://www.mas.gov.sg/,percent,Daily,,SIBCON,2026-12-30T00:00:00
 SGP,debt_gdp,Government Debt to GDP,True,Government of Singapore,https://www.gov.sg/,percent of GDP,Yearly,,SGPDebt2GDP,2025-12-31T00:00:00
 SGP,ca_gdp,Current Account to GDP,True,Statistics Singapore,https://www.singstat.gov.sg/,percent of GDP,Yearly,,SGPCA2GDP,2025-12-31T00:00:00
 AUS,gdp_qoq,GDP Growth Rate,True,Australian Bureau of Statistics,http://www.abs.gov.au,percent,Quarterly,,AUNAGDPC,2026-09-30T00:00:00
@@ -330,7 +330,7 @@ TUR,pmi_mfg,Manufacturing PMI,False,,,,,,,
 TUR,pmi_svc,Services PMI,False,,,,,,,
 TUR,biz_conf,Business Confidence,True,Central Bank of the Republic of Turkey,https://www.tcmb.gov.tr,points,Monthly,NSA,TurkeyBC,2026-12-31T00:00:00
 TUR,cons_conf,Consumer Confidence,True,Turkish Statistical Institute,https://www.tuik.gov.tr/,points,Monthly,SA,TurkeyCC,2026-12-31T00:00:00
-TUR,unemp,Unemployment Rate,True,Turkish Statistical Institute,https://www.tuik.gov.tr/Home/Index,percent,Monthly,SA,TUUNR,2026-10-31T00:00:00
+TUR,unemp,Unemployment Rate,True,Turkish Statistical Institute,https://www.tuik.gov.tr/Home/Index,percent,Monthly,SA,TUUNR,2026-11-30T00:00:00
 TUR,exp_yoy,Exports YoY,True,Trading Economics — diolah (yoy dari level),,,M,dihitung dari level Exports (yoy),,
 TUR,cpi_yoy,Inflation Rate,True,Turkish Statistical Institute,https://www.tuik.gov.tr/,percent,Monthly,"2025 =100, NSA",TUCPIY,2026-11-30T00:00:00
 TUR,cpi_mtm,Inflation Rate MoM,True,Turkish Statistical Institute,https://www.tuik.gov.tr/,percent,Monthly,"2025 =100, NSA",TURKEYINFRATMOM,2026-11-30T00:00:00
