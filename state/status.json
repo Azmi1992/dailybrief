@@ -1,14 +1,6 @@
 {
  "riwayat": [
   {
-   "waktu": "2026-12-17T11:26:17+00:00",
-   "pemicu": "tombol Perbarui Data (pengelola)",
-   "hasil": "gagal_sumber",
-   "label": "gagal: sumber tidak dapat diakses",
-   "ringkas": "percobaan 1 gagal: Katalog Amerika Serikat: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan.; Katalog Kawasan Euro: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan.; Katalog Tiongkok: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan.; Katalog Jepang: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan.; Katalog Inggris: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan. | percobaan 2 gagal: Katalog Amerika Serikat: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan.; Katalog Kawasan Euro: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan.; Katalog Tiongkok: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan.; Katalog Jepang: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan.; Katalog Inggris: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan. | percobaan 3 gagal: Katalog Amerika Serikat: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan.; Katalog Kawasan Euro: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan.; Katalog Tiongkok: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan.; Katalog Jepang: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan.; Katalog Inggris: Akses ditolak (401) untuk country. Periksa kunci API atau paket langganan.",
-   "durasi_detik": 365
-  },
-  {
    "waktu": "2026-12-17T11:43:58+00:00",
    "pemicu": "tombol Perbarui Data (pengelola)",
    "hasil": "berhasil_terbit",
@@ -479,15 +471,23 @@
    "label": "berhasil, rilis/revisi baru diterbitkan",
    "ringkas": "2 seri berubah sidiknya; 2 observasi baru; 0 revisi; 0 peringatan validasi; cache 35 tarikan baru",
    "durasi_detik": 35
+  },
+  {
+   "waktu": "2026-12-31T21:23:17+00:00",
+   "pemicu": "jadwal otomatis",
+   "hasil": "berhasil_terbit",
+   "label": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
+   "ringkas": "0 seri berubah sidiknya; 0 observasi baru; 0 revisi; 0 peringatan validasi; cache 29 tarikan baru",
+   "durasi_detik": 31
   }
  ],
  "kegagalan_terbuka": [],
  "gagal_beruntun": 0,
  "jadwal_cron": "17 */3 * * *",
  "batas_terlambat_jam": 4.5,
- "waktu_pemeriksaan_terakhir": "2026-12-31T14:34:07+00:00",
+ "waktu_pemeriksaan_terakhir": "2026-12-31T21:23:17+00:00",
  "hasil_pemeriksaan_terakhir": "berhasil_terbit",
- "label_hasil": "berhasil, rilis/revisi baru diterbitkan",
+ "label_hasil": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
  "gagal_sejak": null,
  "pesan_kegagalan": null,
  "diagnosis_kunci": {
@@ -497,9 +497,9 @@
   "baris_di_secret": 1
  },
  "temuan_validasi_terakhir": [],
- "sidik_data": "33a9062462315dbb",
+ "sidik_data": "e6c6be757c675677",
  "sidik_makro": "03784cc9f2583758",
- "waktu_pembaruan_berhasil": "2026-12-31T14:34:07+00:00",
+ "waktu_pembaruan_berhasil": "2026-12-31T21:23:17+00:00",
  "pemicu_terbit": "jadwal otomatis",
  "periode_data_terbaru": {
   "biz_conf": {
@@ -616,7 +616,7 @@
   },
   "_pasar": {
    "nama": "Harga pasar",
-   "periode": "2026-12-31T14:34:17.007000+00:00"
+   "periode": "2026-12-31T21:23:26.010000+00:00"
   }
  },
  "rilis_terlambat": [
@@ -651,22 +651,9 @@
    "lewat_hari": 16
   }
  ],
- "seri_berubah": [
-  {
-   "negara_id": "SGP",
-   "indikator": "Interest Rate",
-   "jenis": "rilis baru",
-   "periode": "2026-12-31"
-  },
-  {
-   "negara_id": "SAU",
-   "indikator": "Unemployment Rate",
-   "jenis": "rilis baru",
-   "periode": "2026-09-30"
-  }
- ],
+ "seri_berubah": [],
  "revisi_terdeteksi": 0,
- "observasi_baru": 2,
+ "observasi_baru": 0,
  "peringatan_sumber": [],
  "waktu_data_makro_berubah": "2026-12-31T14:34:07+00:00",
  "narasi": [
@@ -687,12 +674,12 @@
   }
  ],
  "sidik_editorial": "8b03aaef39feff3338d1",
- "sidik_rilis": "db85e0cb8ba101b79d5e",
+ "sidik_rilis": "540bf97d6c838835029b",
  "ringkasan_rilis": {
-  "tanggal_wib": "2026-12-31",
+  "tanggal_wib": "2027-01-01",
   "kalender": "tidak_tersedia",
   "rilis": 0,
-  "terdeteksi": 14,
-  "revisi": 28
+  "terdeteksi": 0,
+  "revisi": 0
  }
 }
