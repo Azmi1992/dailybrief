@@ -463,15 +463,23 @@
    "label": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
    "ringkas": "0 seri berubah sidiknya; 0 observasi baru; 0 revisi; 0 peringatan validasi; cache 29 tarikan baru",
    "durasi_detik": 37
+  },
+  {
+   "waktu": "2026-12-31T06:14:58+00:00",
+   "pemicu": "jadwal otomatis",
+   "hasil": "berhasil_terbit",
+   "label": "berhasil, rilis/revisi baru diterbitkan",
+   "ringkas": "4 seri berubah sidiknya; 12 observasi baru; 28 revisi; 0 peringatan validasi; cache 41 tarikan baru",
+   "durasi_detik": 44
   }
  ],
  "kegagalan_terbuka": [],
  "gagal_beruntun": 0,
  "jadwal_cron": "17 */3 * * *",
  "batas_terlambat_jam": 4.5,
- "waktu_pemeriksaan_terakhir": "2026-12-30T21:20:21+00:00",
+ "waktu_pemeriksaan_terakhir": "2026-12-31T06:14:58+00:00",
  "hasil_pemeriksaan_terakhir": "berhasil_terbit",
- "label_hasil": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
+ "label_hasil": "berhasil, rilis/revisi baru diterbitkan",
  "gagal_sejak": null,
  "pesan_kegagalan": null,
  "diagnosis_kunci": {
@@ -481,16 +489,16 @@
   "baris_di_secret": 1
  },
  "temuan_validasi_terakhir": [],
- "sidik_data": "0630c16ad25ae9c5",
- "sidik_makro": "5560aae662f7bb73",
- "waktu_pembaruan_berhasil": "2026-12-30T21:20:21+00:00",
+ "sidik_data": "82003deb96f95304",
+ "sidik_makro": "7891280fe57408bf",
+ "waktu_pembaruan_berhasil": "2026-12-31T06:14:58+00:00",
  "pemicu_terbit": "jadwal otomatis",
  "periode_data_terbaru": {
   "biz_conf": {
    "nama": "Kepercayaan bisnis",
-   "periode": "Nov 2026",
-   "periode_iso": "2026-11-30",
-   "negara_pada_periode_ini": 12,
+   "periode": "Des 2026",
+   "periode_iso": "2026-12-31",
+   "negara_pada_periode_ini": 9,
    "negara_total": 19
   },
   "ca_gdp": {
@@ -509,23 +517,23 @@
   },
   "core_yoy": {
    "nama": "Inflasi inti (yoy)",
-   "periode": "Nov 2026",
-   "periode_iso": "2026-11-30",
-   "negara_pada_periode_ini": 15,
+   "periode": "Des 2026",
+   "periode_iso": "2026-12-31",
+   "negara_pada_periode_ini": 1,
    "negara_total": 18
   },
   "cpi_mtm": {
    "nama": "Inflasi umum (mtm)",
-   "periode": "Nov 2026",
-   "periode_iso": "2026-11-30",
-   "negara_pada_periode_ini": 19,
+   "periode": "Des 2026",
+   "periode_iso": "2026-12-31",
+   "negara_pada_periode_ini": 1,
    "negara_total": 20
   },
   "cpi_yoy": {
    "nama": "Inflasi umum (yoy)",
-   "periode": "Nov 2026",
-   "periode_iso": "2026-11-30",
-   "negara_pada_periode_ini": 19,
+   "periode": "Des 2026",
+   "periode_iso": "2026-12-31",
+   "negara_pada_periode_ini": 1,
    "negara_total": 20
   },
   "debt_gdp": {
@@ -600,7 +608,7 @@
   },
   "_pasar": {
    "nama": "Harga pasar",
-   "periode": "2026-12-30T21:20:34.960000+00:00"
+   "periode": "2026-12-31T06:15:16.003000+00:00"
   }
  },
  "rilis_terlambat": [
@@ -608,44 +616,69 @@
    "negara_id": "SAU",
    "indikator_id": "cons_conf",
    "periode_terakhir": "2026-06",
-   "lewat_hari": 107
+   "lewat_hari": 108
   },
   {
    "negara_id": "MYS",
    "indikator_id": "cons_conf",
    "periode_terakhir": "2026-06",
-   "lewat_hari": 16
+   "lewat_hari": 17
   },
   {
    "negara_id": "SAU",
    "indikator_id": "unemp",
    "periode_terakhir": "2026-06",
-   "lewat_hari": 16
+   "lewat_hari": 17
   },
   {
    "negara_id": "CAN",
    "indikator_id": "ip_yoy",
    "periode_terakhir": "2026-09",
-   "lewat_hari": 15
+   "lewat_hari": 16
   },
   {
    "negara_id": "IND",
    "indikator_id": "rs_yoy",
    "periode_terakhir": "2026-09",
-   "lewat_hari": 15
+   "lewat_hari": 16
   },
   {
    "negara_id": "VNM",
    "indikator_id": "ppi_yoy",
    "periode_terakhir": "2026-09",
-   "lewat_hari": 15
+   "lewat_hari": 16
   }
  ],
- "seri_berubah": [],
- "revisi_terdeteksi": 0,
- "observasi_baru": 0,
+ "seri_berubah": [
+  {
+   "negara_id": "CHN",
+   "indikator": "Business Confidence",
+   "jenis": "rilis baru",
+   "periode": "2026-12-31"
+  },
+  {
+   "negara_id": "KOR",
+   "indikator": "Core Inflation Rate",
+   "jenis": "rilis baru",
+   "periode": "2026-12-31"
+  },
+  {
+   "negara_id": "KOR",
+   "indikator": "Inflation Rate",
+   "jenis": "rilis baru",
+   "periode": "2026-12-31"
+  },
+  {
+   "negara_id": "KOR",
+   "indikator": "Inflation Rate MoM",
+   "jenis": "rilis baru",
+   "periode": "2026-12-31"
+  }
+ ],
+ "revisi_terdeteksi": 28,
+ "observasi_baru": 12,
  "peringatan_sumber": [],
- "waktu_data_makro_berubah": "2026-12-30T14:27:32+00:00",
+ "waktu_data_makro_berubah": "2026-12-31T06:14:58+00:00",
  "narasi": [
   {
    "tab": "siklus",
@@ -655,7 +688,7 @@
   {
    "tab": "inflasi",
    "hasil": "ai",
-   "keterangan": "tersimpan (gpt-4.1-mini)"
+   "keterangan": "baru (gpt-4.1-mini)"
   },
   {
    "tab": "keuangan",
@@ -664,12 +697,12 @@
   }
  ],
  "sidik_editorial": "8b03aaef39feff3338d1",
- "sidik_rilis": "d98cf06f4a9da4daffea",
+ "sidik_rilis": "abd64dcffda2563e6b8c",
  "ringkasan_rilis": {
   "tanggal_wib": "2026-12-31",
   "kalender": "tidak_tersedia",
   "rilis": 0,
-  "terdeteksi": 0,
-  "revisi": 0
+  "terdeteksi": 12,
+  "revisi": 28
  }
 }

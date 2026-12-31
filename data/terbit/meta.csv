@@ -39,7 +39,7 @@ CHN,ip_yoy,Industrial Production,True,National Bureau of Statistics of China,htt
 CHN,rs_yoy,Retail Sales YoY,True,National Bureau of Statistics of China,http://www.stats.gov.cn/,percent,Monthly,"Current Prices, NSA",CHNRetailSalesYoY,2026-11-30T00:00:00
 CHN,pmi_mfg,Manufacturing PMI,False,,,,,,,
 CHN,pmi_svc,Services PMI,False,,,,,,,
-CHN,biz_conf,Business Confidence,True,National Bureau of Statistics of China,http://www.stats.gov.cn/,points,Monthly,,CHBUBCIN,2026-11-30T00:00:00
+CHN,biz_conf,Business Confidence,True,National Bureau of Statistics of China,http://www.stats.gov.cn/,points,Monthly,,CHBUBCIN,2026-12-31T00:00:00
 CHN,cons_conf,Consumer Confidence,True,Organisation for Economic Co-operation and Development,https://www.oecd.org/,points,Monthly,,CHCSCONF,2026-10-31T00:00:00
 CHN,unemp,Unemployment Rate,True,National Bureau of Statistics of China,http://www.stats.gov.cn/,percent,Monthly,,CNUERATE,2026-11-30T00:00:00
 CHN,exp_yoy,Exports YoY,True,General Administration of Customs,http://www.customs.gov.cn,percent,Monthly,NSA,CHNEXPYOY,2026-11-30T00:00:00
@@ -128,9 +128,9 @@ KOR,biz_conf,Business Confidence,True,The Bank of Korea,https://www.bok.or.kr,po
 KOR,cons_conf,Consumer Confidence,True,The Bank of Korea,https://www.bok.or.kr,points,Monthly,NSA,SKCOEXPC,2026-12-31T00:00:00
 KOR,unemp,Unemployment Rate,True,Statistics Korea,http://kostat.go.kr,percent,Monthly,SA,KOEAUERS,2026-11-30T00:00:00
 KOR,exp_yoy,Exports YoY,True,"Ministry of Trade, Industry & Energy (MOTIE)",http://english.motie.go.kr,percent,Monthly,,KOREXPYOY,2026-11-30T00:00:00
-KOR,cpi_yoy,Inflation Rate,True,Statistics Korea,http://kostat.go.kr,percent,Monthly,NSA,KOCPIYOY,2026-11-30T00:00:00
-KOR,cpi_mtm,Inflation Rate MoM,True,Statistics Korea,http://kostat.go.kr,percent,Monthly,NSA,SOUTHKOREINFRATMOM,2026-11-30T00:00:00
-KOR,core_yoy,Core Inflation Rate,True,Statistics Korea,http://kostat.go.kr,percent,Monthly,"2015=100, NSA",KORCORECPIRATE,2026-11-30T00:00:00
+KOR,cpi_yoy,Inflation Rate,True,Statistics Korea,http://kostat.go.kr,percent,Monthly,NSA,KOCPIYOY,2026-12-31T00:00:00
+KOR,cpi_mtm,Inflation Rate MoM,True,Statistics Korea,http://kostat.go.kr,percent,Monthly,NSA,SOUTHKOREINFRATMOM,2026-12-31T00:00:00
+KOR,core_yoy,Core Inflation Rate,True,Statistics Korea,http://kostat.go.kr,percent,Monthly,"2015=100, NSA",KORCORECPIRATE,2026-12-31T00:00:00
 KOR,ppi_yoy,Producer Prices Change,True,The Bank of Korea,https://www.bok.or.kr,percent,Monthly,"2020=100, NSA",SOUTHKOREPROPRICHA,2026-11-30T00:00:00
 KOR,policy,Interest Rate,True,The Bank of Korea,https://www.bok.or.kr,percent,Daily,,KORP7DR,2026-12-31T00:00:00
 KOR,debt_gdp,Government Debt to GDP,True,"Ministry of Strategy and Finance, South Korea",http://english.moef.go.kr/,percent of GDP,Yearly,,KORDebt2GDP,2025-12-31T00:00:00
