@@ -1,14 +1,6 @@
 {
  "riwayat": [
   {
-   "waktu": "2026-12-17T12:02:43+00:00",
-   "pemicu": "tombol Perbarui Data (pengelola)",
-   "hasil": "berhasil_terbit",
-   "label": "berhasil, rilis/revisi baru diterbitkan",
-   "ringkas": "2 seri berubah sidiknya; 2 observasi baru; 0 revisi; 0 peringatan validasi; cache 35 tarikan baru",
-   "durasi_detik": 90
-  },
-  {
    "waktu": "2026-12-17T12:15:59+00:00",
    "pemicu": "tombol Perbarui Data (pengelola)",
    "hasil": "berhasil_tanpa_perubahan",
@@ -479,15 +471,23 @@
    "label": "berhasil, rilis/revisi baru diterbitkan",
    "ringkas": "1 seri berubah sidiknya; 1 observasi baru; 0 revisi; 0 peringatan validasi; cache 32 tarikan baru",
    "durasi_detik": 34
+  },
+  {
+   "waktu": "2027-01-01T17:22:09+00:00",
+   "pemicu": "jadwal otomatis",
+   "hasil": "berhasil_terbit",
+   "label": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
+   "ringkas": "0 seri berubah sidiknya; 0 observasi baru; 0 revisi; 0 peringatan validasi; cache 29 tarikan baru",
+   "durasi_detik": 33
   }
  ],
  "kegagalan_terbuka": [],
  "gagal_beruntun": 0,
  "jadwal_cron": "17 */3 * * *",
  "batas_terlambat_jam": 4.5,
- "waktu_pemeriksaan_terakhir": "2027-01-01T06:49:31+00:00",
+ "waktu_pemeriksaan_terakhir": "2027-01-01T17:22:09+00:00",
  "hasil_pemeriksaan_terakhir": "berhasil_terbit",
- "label_hasil": "berhasil, rilis/revisi baru diterbitkan",
+ "label_hasil": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
  "gagal_sejak": null,
  "pesan_kegagalan": null,
  "diagnosis_kunci": {
@@ -497,9 +497,9 @@
   "baris_di_secret": 1
  },
  "temuan_validasi_terakhir": [],
- "sidik_data": "d0899a28dc6a31ea",
+ "sidik_data": "8e74f3d754c9bb70",
  "sidik_makro": "569939bea6abf820",
- "waktu_pembaruan_berhasil": "2027-01-01T06:49:31+00:00",
+ "waktu_pembaruan_berhasil": "2027-01-01T17:22:09+00:00",
  "pemicu_terbit": "jadwal otomatis",
  "periode_data_terbaru": {
   "biz_conf": {
@@ -616,7 +616,7 @@
   },
   "_pasar": {
    "nama": "Harga pasar",
-   "periode": "2027-01-01T06:49:44.147000+00:00"
+   "periode": "2027-01-01T17:22:16.287000+00:00"
   }
  },
  "rilis_terlambat": [
@@ -651,16 +651,9 @@
    "lewat_hari": 17
   }
  ],
- "seri_berubah": [
-  {
-   "negara_id": "KOR",
-   "indikator": "Exports YoY",
-   "jenis": "rilis baru",
-   "periode": "2026-12-31"
-  }
- ],
+ "seri_berubah": [],
  "revisi_terdeteksi": 0,
- "observasi_baru": 1,
+ "observasi_baru": 0,
  "peringatan_sumber": [],
  "waktu_data_makro_berubah": "2027-01-01T06:49:31+00:00",
  "narasi": [
@@ -681,12 +674,12 @@
   }
  ],
  "sidik_editorial": "8b03aaef39feff3338d1",
- "sidik_rilis": "d6b37973c6987c0c0014",
+ "sidik_rilis": "87920a2f7e6b993ff87f",
  "ringkasan_rilis": {
-  "tanggal_wib": "2027-01-01",
+  "tanggal_wib": "2027-01-02",
   "kalender": "tidak_tersedia",
   "rilis": 0,
-  "terdeteksi": 1,
+  "terdeteksi": 0,
   "revisi": 0
  }
 }
