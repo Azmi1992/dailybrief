@@ -763,6 +763,25 @@
    "acara": "Kepercayaan bisnis"
   },
   {
+   "negara_id": "KOR",
+   "negara": "Korea Selatan",
+   "indikator_id": "exp_yoy",
+   "indikator": "Ekspor (nilai, yoy)*",
+   "satuan": "percent",
+   "sumber": "Ministry of Trade, Industry & Energy (MOTIE)",
+   "url": "http://english.motie.go.kr",
+   "terdeteksi_utc": "2027-01-01T06:49:31+00:00",
+   "id": "deteksi|2027-01-01|KOR|exp_yoy|2026-12-31T00:00:00|103.3",
+   "jenis": "deteksi",
+   "tanggal_utc": "2027-01-01T06:49:31+00:00",
+   "nilai": 103.3,
+   "sebelumnya": 100.3,
+   "nilai_lama": null,
+   "referensi": "Des 2026",
+   "periode": "2026-12-31T00:00:00",
+   "acara": "Ekspor (nilai, yoy)*"
+  },
+  {
    "negara_id": "IND",
    "negara": "India",
    "indikator_id": "ip_yoy",
@@ -1793,7 +1812,27 @@
   "hari": "2027-01-01",
   "cakupan": "tidak_tersedia",
   "rilis": [],
-  "deteksi": [],
+  "deteksi": [
+   {
+    "negara_id": "KOR",
+    "negara": "Korea Selatan",
+    "indikator_id": "exp_yoy",
+    "indikator": "Ekspor (nilai, yoy)*",
+    "satuan": "percent",
+    "sumber": "Ministry of Trade, Industry & Energy (MOTIE)",
+    "url": "http://english.motie.go.kr",
+    "terdeteksi_utc": "2027-01-01T06:49:31+00:00",
+    "id": "deteksi|2027-01-01|KOR|exp_yoy|2026-12-31T00:00:00|103.3",
+    "jenis": "deteksi",
+    "tanggal_utc": "2027-01-01T06:49:31+00:00",
+    "nilai": 103.3,
+    "sebelumnya": 100.3,
+    "nilai_lama": null,
+    "referensi": "Des 2026",
+    "periode": "2026-12-31T00:00:00",
+    "acara": "Ekspor (nilai, yoy)*"
+   }
+  ],
   "revisi": [],
   "mode": "te"
  }
