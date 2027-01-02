@@ -1,14 +1,6 @@
 {
  "riwayat": [
   {
-   "waktu": "2026-12-17T12:32:44+00:00",
-   "pemicu": "push",
-   "hasil": "berhasil_terbit",
-   "label": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
-   "ringkas": "0 seri berubah sidiknya; 0 observasi baru; 0 revisi; 0 peringatan validasi; cache 20 tarikan baru",
-   "durasi_detik": 35
-  },
-  {
    "waktu": "2026-12-17T12:37:29+00:00",
    "pemicu": "push",
    "hasil": "berhasil_terbit",
@@ -479,13 +471,21 @@
    "label": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
    "ringkas": "0 seri berubah sidiknya; 0 observasi baru; 0 revisi; 0 peringatan validasi; cache 29 tarikan baru",
    "durasi_detik": 32
+  },
+  {
+   "waktu": "2027-01-02T13:39:05+00:00",
+   "pemicu": "jadwal otomatis",
+   "hasil": "berhasil_terbit",
+   "label": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
+   "ringkas": "0 seri berubah sidiknya; 0 observasi baru; 0 revisi; 0 peringatan validasi; cache 29 tarikan baru",
+   "durasi_detik": 32
   }
  ],
  "kegagalan_terbuka": [],
  "gagal_beruntun": 0,
  "jadwal_cron": "17 */3 * * *",
  "batas_terlambat_jam": 4.5,
- "waktu_pemeriksaan_terakhir": "2027-01-02T06:04:58+00:00",
+ "waktu_pemeriksaan_terakhir": "2027-01-02T13:39:05+00:00",
  "hasil_pemeriksaan_terakhir": "berhasil_terbit",
  "label_hasil": "berhasil, harga pasar diperbarui (tanpa rilis makro baru)",
  "gagal_sejak": null,
@@ -497,9 +497,9 @@
   "baris_di_secret": 1
  },
  "temuan_validasi_terakhir": [],
- "sidik_data": "df3543a5633894c3",
+ "sidik_data": "5fa39a42a50cfc75",
  "sidik_makro": "569939bea6abf820",
- "waktu_pembaruan_berhasil": "2027-01-02T06:04:58+00:00",
+ "waktu_pembaruan_berhasil": "2027-01-02T13:39:05+00:00",
  "pemicu_terbit": "jadwal otomatis",
  "periode_data_terbaru": {
   "biz_conf": {
@@ -616,7 +616,7 @@
   },
   "_pasar": {
    "nama": "Harga pasar",
-   "periode": "2027-01-02T06:05:07.367000+00:00"
+   "periode": "2027-01-02T13:39:14.760000+00:00"
   }
  },
  "rilis_terlambat": [
